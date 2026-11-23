@@ -27,9 +27,7 @@ fn update(model : Model, msg : Msg) -> (Model, @minimoon.Cmd) {
     OpenDetails =>
       @minimoon.with_cmd(
         model,
-        @minimoon.navigate_to(
-          @routes.details.target(model.name),
-        ),
+        @minimoon.navigate_to(@routes.details.target(model.name)),
       )
     PageShown => @minimoon.no_cmd({ ..model, visits: model.visits + 1, })
   }

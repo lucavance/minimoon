@@ -8,6 +8,8 @@ async fn run_suite(root : String, suite : String) -> Unit {
     "quality" => quality_suite(root)
     "api" => api_suite(root)
     "codegen" => codegen_suite(root)
+    "replay" => competition_suite(root)
+    "comparison" => comparison_suite(root)
     "generator" => generator_suite(root)
     "host" => host_suite(root)
     "http-live" => http_live_suite(root)
@@ -57,6 +59,7 @@ async fn run_checks(root : String, args : Array[String]) -> Unit {
       } else {
         run_suite(root, "release")
       }
+      run_suite(root, "replay")
       println("\nMinimoon " + scope + " checks passed")
     }
   }

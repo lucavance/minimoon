@@ -24,6 +24,7 @@ pub fn docs_check_source() -> String {
     #|  { name: "minimoon_ui_showcase", directory: "ui/examples/showcase" },
     #|]
     #|// The independently published UI module retains its reviewed core dependency.
+    #|const publishedCoreVersion = "0.3.3"
     #|const uiCoreDependency = "0.3.0"
     #|const currentUiVersions = { "lampclaw/minimoon": uiCoreDependency, "lampclaw/minimoon_ui": "0.2.0" }
     #|
@@ -964,7 +965,7 @@ pub fn docs_check_source() -> String {
     #|    "docs/README.md", "docs/guides/miniapp_quickstart.md", "docs/project_status.md", "docs/roadmap.md",
     #|    "docs/architecture.md", "docs/operations/release_candidate_handoff.md", "docs/guides/http.md",
     #|    "docs/guides/shared_state.md", "docs/guides/native_navigation.md",
-    #|    `moon install lampclaw/minimoon/cmd/minimoon@${productVersion}`, "minimoon init my-app", "minimoon verify . --candidate", "my-app/dist/",
+    #|    `moon install lampclaw/minimoon/cmd/minimoon@${publishedCoreVersion}`, "minimoon init my-app", "minimoon verify . --candidate", "my-app/dist/",
     #|    "src/pages/home/page.mbt", 'name: "My App"', "Hello My App", "create_variable", "count.view",
     #|  ]) {
     #|    if (!content.includes(token)) fail(readme + ": missing onboarding fact: " + token)

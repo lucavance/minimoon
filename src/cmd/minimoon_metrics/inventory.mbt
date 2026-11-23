@@ -43,6 +43,18 @@ fn embedded_inventory(
     entries.push(embedded_entry(file, name, "excluded", Excluded, reason~))
   }
   let inline_test = "src/internal_host_js/inline_wbtest.mbt"
+  let competition = "src/cmd/minimoon_check/competition.mbt"
+  if sources.any(source => source.0 == competition) {
+    add(
+      competition,
+      "fn:competition_replays",
+      "validation",
+      SelectedLiterals(false, [("App({})", 1)]),
+    )
+    exclude(
+      competition, "fn:packaged_replay_gate", "MoonBit source edits and a JSON replay scenario",
+    )
+  }
   if sources.any(source => source.0 == inline_test) {
     add(inline_test, "extern:test_inline_protocol", "test", RawLiterals)
   }
@@ -68,6 +80,21 @@ fn embedded_inventory(
       (
         "src/cmd/minimoon_check/performance_consumers.mbt", "fn:performance_consumers",
         "MoonBit performance consumer source and package metadata, not JavaScript",
+      ),
+      (
+        "src/cmd/minimoon/add.mbt", "fn:page_source", "Generated MoonBit page source",
+      ),
+      (
+        "src/cmd/minimoon/replay.mbt", "fn:run_replay", "Forwards the inventoried replay program to managed Bun",
+      ),
+      (
+        "src/cmd/minimoon/upgrade.mbt", "fn:upgrade_module", "TOML dependency token matching",
+      ),
+      (
+        "src/cmd/minimoon_check/dev_regression.mbt", "fn:dev_regression_gate", "Generated artifact names used in watcher checks",
+      ),
+      (
+        "src/tooling_minimoon_build/build.mbt", "fn:compile_styles", "Runs the separately inventoried Tailwind adapter",
       ),
       ("ui/src/resources/nova.mbt", "fn:nova_rules", "WXSS"),
       ("ui/src/resources/markdown.mbt", "fn:markdown_rules", "WXSS"),
@@ -117,6 +144,7 @@ fn embedded_inventory(
     entry in [
       ("application_bridge.mbt", "application_host_bridge", "production"),
       ("host_effects.mbt", "host_effect_invoker", "production"),
+      ("replay.mbt", "replay_source", "tooling"),
       ("host_layout.mbt", "host_layout_reader", "production"),
       ("protocol_bridge.mbt", "shared_protocol_bridge", "production"),
       (
@@ -149,6 +177,7 @@ fn embedded_inventory(
   }
   for
     entry in [
+      ("native_reference.mbt", "native_reference_page"),
       ("application_smoke.mbt", "application_host_smoke_source"),
       ("docs_validation.mbt", "docs_check_source"),
       ("http_probe.mbt", "http_probe_source"),

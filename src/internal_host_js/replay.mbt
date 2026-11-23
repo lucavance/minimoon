@@ -6,7 +6,7 @@ pub fn replay_source() -> String {
     #|const fs = require("node:fs"), path = require("node:path")
     #|const [dist, file] = process.argv.slice(1)
     #|const report = {schemaVersion: 1, host: "simulated-setData", ok: false, page: "", steps: [], checks: [], writes: 0, bytes: 0}
-    #|let host, step, index = -1, definition, unloadedAt
+    #|let host, step, index = -1, stepStart = 0, definition, unloadedAt
     #|const calls = new Map(), writes = [], errors = [], storage = new Map()
     #|const flush = () => new Promise(resolve => setImmediate(resolve))
     #|const requireEqual = (expected, actual, label) => {
@@ -128,8 +128,8 @@ pub fn replay_source() -> String {
     #|    }
     #|    default: throw new Error("unknown assertion " + s.check)
     #|  }
+    #|  report.checks.push({index, check:s.check, expected:s.expected, actual})
     #|  requireEqual(s.expected, actual, s.check)
-    #|  report.checks.push({check:s.check, actual})
     #|}
     #|;(async () => {
     #|  try {
@@ -155,7 +155,7 @@ pub fn replay_source() -> String {
     #|    host = {...definition, data:structuredClone(definition.data), setData}
     #|    console.error = (...items) => errors.push(items.map(String).join(" "))
     #|    for ([index, step] of scenario.steps.entries()) {
-    #|      const start = writes.length
+    #|      stepStart = writes.length
     #|      switch (step.op) {
     #|        case "load": host.onLoad(step.input || {}); host.onShow?.(); host.onReady?.(); break
     #|        case "advance": await advance(step.ms); break
@@ -171,7 +171,9 @@ pub fn replay_source() -> String {
     #|      }
     #|      await flush()
     #|      if (errors.length) throw new Error(errors.join("\n"))
-    #|      report.steps.push({index,op:step.op,writes:writes.slice(start)})
+    #|      const detail = {index, op:step.op, writes:writes.slice(stepStart)}
+    #|      if (step.op === "assert") detail.assertion = report.checks.at(-1)
+    #|      report.steps.push(detail)
     #|    }
     #|    if (unloadedAt === undefined) host.onUnload?.()
     #|    disposeApplications()
@@ -180,6 +182,7 @@ pub fn replay_source() -> String {
     #|    report.ok = true
     #|  } catch (error) {
     #|    report.failure = {index,page:report.page,op:step?.op || "setup",message:error.message,expected:error.expected ?? null,actual:error.actual ?? null}
+    #|    if (step && report.steps.at(-1)?.index !== index) report.steps.push({index, op:step.op, writes:writes.slice(stepStart), failure:report.failure})
     #|  }
     #|  process.stdout.write(JSON.stringify(report) + "\n", () => process.exit(report.ok ? 0 : 1))
     #|})()

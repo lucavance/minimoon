@@ -6,6 +6,13 @@ tags.
 
 ## [Unreleased]
 
+### Core 0.4.0 candidate
+
+- Share typed page entry and navigation through `RouteSpec`. The Starter and Draft Workbench editor use the same route definition at both ends.
+- Diagnose app environments with `minimoon doctor`, preview or apply Starter upgrades with `minimoon upgrade`, and replay JSON scenarios against the built CommonJS app with `minimoon replay`.
+- Rebuild styles in an existing dev session without compiling the MoonBit pages. Drain application commands using a deque and reuse stable subtrees during page projection.
+- Exercise five Workbench flows against a native reference page in CI. Published core 0.3.3 and UI 0.2.0 have separate registry receipts.
+
 ## [0.3.3]
 
 - Pin Developer Tools to Babel compilation to avoid invalid UI runtime label

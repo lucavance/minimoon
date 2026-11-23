@@ -103,3 +103,5 @@ sizes are measured without project-imposed ceilings or reserves.
 
 Durable third-party attribution remains in `THIRD_PARTY_NOTICES.md` and the
 adapted source files.
+
+[比赛演示、基准与交互回放](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)

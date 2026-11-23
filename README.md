@@ -8,7 +8,7 @@ or `setData` is needed.
 
 ## Project status
 
-Core `lampclaw/minimoon 0.3.3` and optional `lampclaw/minimoon_ui 0.2.0`
+Core `lampclaw/minimoon 0.4.0` and optional `lampclaw/minimoon_ui 0.2.0`
 are pre-1.0. See
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 for registry availability and release evidence.
@@ -153,3 +153,5 @@ evidence are not prerequisites for writing your first application.
 
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 for licensing and Rabbita/RUI provenance.
+
+The source candidate is 0.4.0. The registry install command uses the published 0.3.3 CLI. See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.

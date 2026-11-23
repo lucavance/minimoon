@@ -461,6 +461,7 @@ async fn distribution_package_gate(root : String, temp : String) -> Unit {
     ["verify", consumer, "--candidate"],
     cwd=consumer,
   )
+  packaged_replay_gate(root, package_executable, consumer)
   ui_distribution_package_gate(root, distribution, package_executable)
 }
 

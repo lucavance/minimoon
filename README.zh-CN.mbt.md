@@ -7,7 +7,7 @@
 
 ## 项目状态
 
-核心 `lampclaw/minimoon 0.3.3` 与可选的 `lampclaw/minimoon_ui 0.2.0`
+核心 `lampclaw/minimoon 0.4.0` 与可选的 `lampclaw/minimoon_ui 0.2.0`
 仍处于 1.0 之前的阶段。
 [项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 记录注册表可用性与发布证据。
@@ -147,3 +147,5 @@ UI 是可选依赖；业务后端、凭据和生产请求域名由应用自行�
 
 许可证与 Rabbita／RUI 来源见 [LICENSE](LICENSE) 和
 [第三方声明](THIRD_PARTY_NOTICES.md)。
+
+当前源码是 0.4.0 候选版。下方注册表安装命令对应已发布的 0.3.3。参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。

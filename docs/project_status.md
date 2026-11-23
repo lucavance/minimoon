@@ -41,9 +41,9 @@ native UI and Markdown resources. Rejecting an unknown resource preserved the
 previous output. The [published UI archive](https://download.mooncakes.io/user/lampclaw/minimoon_ui/0.2.0.zip)
 has SHA-256 `388d5657b9c5a74fd5b212cd5fdf1bd75710404f3b0b177425b497c4d62068a9`.
 
-## Current source dependency refresh (2026-11-18)
+## Core 0.3.3 dependency refresh (2026-11-18)
 
-Current source targets `moon` / `moonrun 0.1.20261117` (`eb64713`) and
+The 0.3.3 source targets `moon` / `moonrun 0.1.20261117` (`eb64713`) and
 `moonc v0.10.21+06da1ed44`. CI verifies both official archive SHA-256 values
 and all three exact tool versions. Source uses vp `1.7.0`, managed Node
 `26` with compatibility floor `>=26.13.1`, and Bun `1.4.4`. CI pins Node

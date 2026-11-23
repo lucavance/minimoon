@@ -27,6 +27,7 @@ devtools.evidence.json
 /AGENTS.md
 /README.zh-CN.mbt.md
 /bun.lock
+/docs/competition/
 /docs/code-analysis/
 /docs/project_status.md
 /docs/reference/performance_baseline.md
