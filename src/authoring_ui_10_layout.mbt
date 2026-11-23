@@ -26,7 +26,7 @@ pub fn keyed_fragment(children : Array[KeyedNode]) -> Node {
   for child in children {
     raw.push(@ui.keyed(child.key, child.node.raw))
     if child.node.bindings.length() > 0 {
-      bindings.push(NestedBindings(child.node.bindings))
+      bindings.push(NestedBindings(child.node.id, child.node.bindings))
     }
   }
   wrap_node(@ui.keyed_fragment(raw), bindings)

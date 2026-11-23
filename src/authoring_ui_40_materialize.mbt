@@ -21,6 +21,7 @@ fn encoded_path_segment(value : String) -> String {
 fn index_bindings(
   bindings : Array[NodeBinding],
   output : Map[String, @renderer.PageEvent[Cmd]],
+  bound : Set[Int32],
 ) -> Unit {
   for binding in bindings {
     match binding {
@@ -30,7 +31,10 @@ fn index_bindings(
         }
         output[event.key()] = event
       }
-      NestedBindings(children) => index_bindings(children, output)
+      NestedBindings(id, children) => {
+        bound.add(id)
+        index_bindings(children, output, bound)
+      }
     }
   }
 }
@@ -49,16 +53,84 @@ fn materialized_event_key(
 }
 
 ///|
+priv struct CachedMaterialization {
+  raw : @ui.Node
+  tree : @ui.Node
+  first : Int32
+  end : Int32
+}
+
+///|
+priv struct Materialization {
+  nodes : Map[(Int32, String), CachedMaterialization]
+  // The log contains marker strings only. No page handler survives disposal.
+  registrations : Array[(String, String)]
+}
+
+///|
+fn Materialization::new() -> Materialization {
+  { nodes: Map([]), registrations: [], }
+}
+
+///|
+priv struct Projection {
+  previous : Materialization
+  next : Materialization
+  bindings : Map[String, @renderer.PageEvent[Cmd]]
+  bound : Set[Int32]
+  events : @renderer.Events[GraphMessage]
+}
+
+///|
+fn Projection::register(
+  self : Projection,
+  key : String,
+  marker : String,
+) -> Unit {
+  let binding = self.bindings[marker]
+  self.next.registrations.push((key, marker))
+  ignore(
+    self.events.custom(key, binding.kind(), payload => {
+      match binding.decode(payload) {
+        Ok(command) => Ok(GraphCommand(command))
+        Err(error) => Err(error)
+      }
+    }),
+  )
+}
+
+///|
 fn materialize_node(
   node : @ui.Node,
   path : String,
-  bindings : Map[String, @renderer.PageEvent[Cmd]],
-  events : @renderer.Events[GraphMessage],
+  projection : Projection,
 ) -> @ui.Node {
   match node {
     @ui.Text(_) | @ui.Empty => node
-    @ui.Retained(identity, child) =>
-      @ui.retained(identity, materialize_node(child, path, bindings, events))
+    @ui.Retained(identity, child) => {
+      if !projection.bound.contains(identity) {
+        return node
+      }
+      let cache_key = (identity, path)
+      let first = projection.next.registrations.length()
+      let tree = if projection.previous.nodes.get(cache_key) is Some(hit) &&
+        physical_equal(node, hit.raw) {
+        for index in hit.first..<hit.end {
+          let (key, marker) = projection.previous.registrations[index]
+          projection.register(key, marker)
+        }
+        hit.tree
+      } else {
+        @ui.retained(identity, materialize_node(child, path, projection))
+      }
+      projection.next.nodes[cache_key] = {
+        raw: node,
+        tree,
+        first,
+        end: projection.next.registrations.length(),
+      }
+      tree
+    }
     @ui.Fragment(children) => {
       let output : Array[@ui.Node] = []
       for index = 0; index < children.length(); index = index + 1 {
@@ -66,8 +138,7 @@ fn materialize_node(
           materialize_node(
             children[index],
             path + "/i:" + index.to_string(),
-            bindings,
-            events,
+            projection,
           ),
         )
       }
@@ -82,8 +153,7 @@ fn materialize_node(
             materialize_node(
               child.node(),
               path + "/k:" + encoded_path_segment(child.key()),
-              bindings,
-              events,
+              projection,
             ),
           ),
         )
@@ -93,18 +163,13 @@ fn materialize_node(
     @ui.Element(tag, attrs, children) => {
       let next_attrs = attrs.map(attr => {
         if attr.name.has_prefix("on_") && attr.value.has_prefix("$minimoon:") {
-          let binding = bindings
+          let binding = projection.bindings
             .get(attr.value)
             .unwrap_or_else(fn() {
               abort("missing event binding: " + attr.value)
             })
           let key = materialized_event_key(binding, path)
-          let _ = events.custom(key, binding.kind(), payload => {
-            match binding.decode(payload) {
-              Ok(command) => Ok(GraphCommand(command))
-              Err(error) => Err(error)
-            }
-          })
+          projection.register(key, attr.value)
           @ui.attr(attr.name, key)
         } else {
           attr
@@ -116,8 +181,7 @@ fn materialize_node(
           materialize_node(
             children[index],
             path + "/i:" + index.to_string(),
-            bindings,
-            events,
+            projection,
           ),
         )
       }
@@ -130,8 +194,20 @@ fn materialize_node(
 fn materialize(
   node : Node,
   events : @renderer.Events[GraphMessage],
+  previous : Materialization,
+  next : Materialization,
 ) -> @ui.Node {
+  if node.bindings.is_empty() {
+    return node.raw
+  }
   let bindings : Map[String, @renderer.PageEvent[Cmd]] = Map([])
-  index_bindings(node.bindings, bindings)
-  materialize_node(node.raw, "root", bindings, events)
+  let bound : Set[Int32] = Set([node.id])
+  index_bindings(node.bindings, bindings, bound)
+  materialize_node(node.raw, "root", {
+    previous,
+    next,
+    bindings,
+    bound,
+    events,
+  })
 }

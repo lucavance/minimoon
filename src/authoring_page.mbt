@@ -616,6 +616,7 @@ fn[Input] make_page(
         }
       })
     })
+    let committed = Ref(Materialization::new())
     let initial_command = graph.take_initial_command()
     let program = @renderer.page_program(
       id~,
@@ -628,10 +629,17 @@ fn[Input] make_page(
       projection_guard=(previous, next) => previous != next,
       view=(events, _) => {
         graph.run(fn() {
-          events.on_candidate_commit(fn() { graph.commit() })
+          let next = Materialization::new()
+          events.on_candidate_commit(fn() {
+            graph.commit()
+            committed.val = next
+          })
           events.on_candidate_rollback(fn() { graph.rollback() })
-          events.on_scope_cleanup("$minimoon:graph", fn() { graph.dispose() })
-          materialize(root.0.read(), events)
+          events.on_scope_cleanup("$minimoon:graph", fn() {
+            committed.val = Materialization::new()
+            graph.dispose()
+          })
+          materialize(root.0.read(), events, committed.val, next)
         })
       },
       capabilities=capabilities.map(capability => capability.to_core()),

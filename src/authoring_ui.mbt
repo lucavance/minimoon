@@ -14,7 +14,7 @@ struct Node {
 ///|
 priv enum NodeBinding {
   DirectBinding(@renderer.PageEvent[Cmd])
-  NestedBindings(Array[NodeBinding])
+  NestedBindings(Int32, Array[NodeBinding])
 }
 
 ///|
@@ -328,7 +328,7 @@ fn child_bindings(children : Array[Node]) -> Array[NodeBinding] {
   let output : Array[NodeBinding] = []
   for child in children {
     if child.bindings.length() > 0 {
-      output.push(NestedBindings(child.bindings))
+      output.push(NestedBindings(child.id, child.bindings))
     }
   }
   output
