@@ -4,6 +4,7 @@ package "lampclaw/minimoon/val_runtime"
 import {
   "lampclaw/minimoon/internal_duplix",
   "lampclaw/minimoon/internal_slotmap",
+  "moonbitlang/core/deque",
   "moonbitlang/core/immut/vector",
   "moonbitlang/core/json",
   "moonbitlang/core/ref",
@@ -62,7 +63,7 @@ pub fn switch_tab(String) -> Cmd
 pub struct Application {
   address : @internal_slotmap.Id
   graph : Graph
-  messages : Array[Cmd]
+  messages : @deque.Deque[Cmd]
   pages : Array[Graph]
   wake : @ref.Ref[() -> Unit]
   started : @ref.Ref[Bool]

@@ -30,3 +30,32 @@ test "application disposal frees page bindings stores subscriptions and registry
     owner.dispose()
   }
 }
+
+///|
+test "command inbox keeps nested batches FIFO across partial drains and reentrant delivery" {
+  let app = Application::new()
+  let seen : Array[Int32] = []
+  let cmd = fn(i) {
+    CmdMessage(fn() {
+      seen.push(i)
+      CmdNone
+    })
+  }
+  app.enqueue(CmdBatch([cmd(1), CmdBatch([cmd(2), cmd(3)])]))
+  assert_true(app.next() is None)
+  app.start()
+  if app.next() is Some(CmdMessage(run)) {
+    ignore(run())
+  }
+  app.enqueue(cmd(4))
+  while app.next() is Some(CmdMessage(run)) {
+    ignore(run())
+  }
+  assert_eq(seen, [1, 2, 3, 4])
+  app.set_wake(fn() { if app.next() is Some(CmdMessage(run)) { ignore(run()) } })
+  app.enqueue(cmd(5))
+  assert_eq(seen, [1, 2, 3, 4, 5])
+  app.dispose()
+  app.enqueue(cmd(6))
+  assert_eq(app.pending_count(), 0)
+}

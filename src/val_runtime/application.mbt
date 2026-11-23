@@ -4,7 +4,7 @@
 pub struct Application {
   address : @slotmap.Id
   graph : Graph
-  messages : Array[Cmd]
+  messages : @deque.Deque[Cmd]
   pages : Array[Graph]
   wake : Ref[() -> Unit]
   started : Ref[Bool]
@@ -25,7 +25,7 @@ pub fn Application::new() -> Application {
   let owner = {
     address,
     graph,
-    messages: [],
+    messages: @deque.Deque([]),
     pages: [],
     wake: Ref(fn() { () }),
     started: Ref(false),
@@ -80,7 +80,7 @@ pub fn Application::enqueue(self : Application, command : Cmd) -> Unit {
         self.enqueue(command)
       }
     _ => {
-      self.messages.push(command)
+      self.messages.push_back(command)
       if self.started.val {
         (self.wake.val)()
       }
@@ -93,7 +93,10 @@ pub fn Application::next(self : Application) -> Cmd? {
   if !self.started.val || self.is_disposed() || self.messages.is_empty() {
     None
   } else {
-    Some(self.messages.remove(0))
+    let command = self.messages[0]
+    self.messages[0] = CmdNone
+    ignore(self.messages.pop_front())
+    Some(command)
   }
 }
 
@@ -123,6 +126,7 @@ pub fn Application::dispose(self : Application) -> Unit {
   self.started.val = false
   self.wake.val = fn() { () }
   self.messages.clear()
+  self.messages.release_unused(placeholder=CmdNone)
   for page in self.pages.copy() {
     (page.shared_dispose.val)()
     page.dispose()
