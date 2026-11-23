@@ -347,25 +347,23 @@ pub async fn build_session(
     @fs.remove(diagnostics_file)
   }
   let outcome = try {
-    let generated = @miniapp_tooling.generate_staged(
+    let generated = @miniapp_tooling.generate_prepared(
       prepared,
       mode,
-      join(transaction, "next"),
+      Some(join(transaction, "next")),
     )
-    generate_tailwind(generated)
-    @miniapp_tooling.write_release_summary(generated, mode)
+    compile_styles(StylesheetBuild::from_build(generated))
+    generated.write_summary(mode)
+    let entries = build_replacements(generated.paths)
     // Recheck destination kinds after subprocesses finish, before any promotion.
-    for entry in build_replacements(generated) {
+    for entry in entries {
       @miniapp_tooling.validate_output_path(
         app_root,
         Path::relative(entry.target, base=app_root).to_string(),
-        entry.target == string(generated, "distDirFinalAbs"),
+        entry.target == generated.paths.final_dist,
       )
     }
-    promote_build_outputs(
-      build_replacements(generated),
-      join(transaction, "backup"),
-    )
+    promote_build_outputs(entries, join(transaction, "backup"))
     Ok(generated)
   } catch {
     error => Err(error)
@@ -389,20 +387,20 @@ pub async fn build_session(
     }
   }
   cleanup_build_transaction(transaction)
-  let dist = string(generated, "distDirFinalAbs")
+  let dist = generated.paths.final_dist
   if session is Some(state) && mode == "dev" {
     state.remember({
-      ..StylesheetBuild::from_generated(generated),
-      source: string(generated, "sourceWxssFinalAbs"),
+      ..StylesheetBuild::from_build(generated),
+      source: generated.paths.final_source,
       dist,
       routes: [],
     })
   }
   println(
     "MiniApp " +
-    string(generated, "name", fallback="app") +
+    generated.name +
     " generated from App Contract v" +
-    field(generated, "schemaVersion").stringify() +
+    @versions.app_contract_version().to_string() +
     " in " +
     mode +
     " mode at " +

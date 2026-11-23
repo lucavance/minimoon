@@ -170,15 +170,17 @@ async test "successful promotion removes obsolete dist files and leaves unowned 
 
 ///|
 test "source WXSS inside dist is committed once and metadata selection excludes local evidence" {
-  let generated = Json::object({
-    "fixtureDirAbs": Json::string("/app"),
-    "distDirAbs": Json::string("/stage/dist"),
-    "distDirFinalAbs": Json::string("/app/output"),
-    "sourceWxssAbs": Json::string("/stage/dist/app.wxss"),
-    "sourceWxssFinalAbs": Json::string("/app/output/app.wxss"),
-    "generatedDirAbs": Json::string("/stage/generated"),
-  })
-  let entries = build_replacements(generated)
+  let paths : @miniapp_tooling.BuildOutputs = {
+    config: "/app/config.json",
+    app_root: "/app",
+    input: "/app/styles/input.css",
+    dist: "/stage/dist",
+    final_dist: "/app/output",
+    source: "/stage/dist/app.wxss",
+    final_source: "/app/output/app.wxss",
+    generated: "/stage/generated",
+  }
+  let entries = build_replacements(paths)
   assert_eq(entries.length(), 6)
   assert_eq(entries[0].target, "/app/output")
   assert_false(

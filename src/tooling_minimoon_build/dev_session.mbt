@@ -25,6 +25,21 @@ fn StylesheetBuild::from_generated(build : Json) -> StylesheetBuild {
 }
 
 ///|
+fn StylesheetBuild::from_build(
+  build : @miniapp_tooling.GeneratedBuild,
+) -> StylesheetBuild {
+  {
+    config: build.paths.config,
+    input: build.paths.input,
+    source: build.paths.source,
+    dist: build.paths.dist,
+    theme: build.theme,
+    resources: build.resources_wxss,
+    routes: build.routes.map(Json::string),
+  }
+}
+
+///|
 priv struct StyleCheckpoint {
   style : StylesheetBuild
   outputs : Map[String, (Int64, Int32)]

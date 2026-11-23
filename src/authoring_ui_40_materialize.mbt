@@ -18,25 +18,23 @@ fn encoded_path_segment(value : String) -> String {
 }
 
 ///|
-fn index_bindings(
-  bindings : Array[NodeBinding],
-  output : Map[String, @renderer.PageEvent[Cmd]],
-  bound : Set[Int32],
-) -> Unit {
+priv struct BindingScope {
+  direct : Map[String, @renderer.PageEvent[Cmd]]
+  children : Map[Int32, Array[NodeBinding]]
+}
+
+///|
+/// Index only this authoring node. Its retained children own their bindings.
+fn BindingScope::new(bindings : Array[NodeBinding]) -> BindingScope {
+  let direct = Map([])
+  let children = Map([])
   for binding in bindings {
     match binding {
-      DirectBinding(event) => {
-        guard !output.contains(event.key()) else {
-          abort("duplicate event binding marker: " + event.key())
-        }
-        output[event.key()] = event
-      }
-      NestedBindings(id, children) => {
-        bound.add(id)
-        index_bindings(children, output, bound)
-      }
+      DirectBinding(event) => direct[event.key()] = event
+      NestedBindings(id, nested) => children[id] = nested
     }
   }
+  { direct, children, }
 }
 
 ///|
@@ -63,8 +61,8 @@ priv struct CachedMaterialization {
 ///|
 priv struct Materialization {
   nodes : Map[(Int32, String), CachedMaterialization]
-  // The log contains marker strings only. No page handler survives disposal.
-  registrations : Array[(String, String)]
+  // Entries belong to this page generation and are dropped on rollback or unload.
+  registrations : Array[(String, @renderer.PageEvent[Cmd])]
 }
 
 ///|
@@ -76,8 +74,6 @@ fn Materialization::new() -> Materialization {
 priv struct Projection {
   previous : Materialization
   next : Materialization
-  bindings : Map[String, @renderer.PageEvent[Cmd]]
-  bound : Set[Int32]
   events : @renderer.Events[GraphMessage]
 }
 
@@ -85,10 +81,9 @@ priv struct Projection {
 fn Projection::register(
   self : Projection,
   key : String,
-  marker : String,
+  binding : @renderer.PageEvent[Cmd],
 ) -> Unit {
-  let binding = self.bindings[marker]
-  self.next.registrations.push((key, marker))
+  self.next.registrations.push((key, binding))
   ignore(
     self.events.custom(key, binding.kind(), payload => {
       match binding.decode(payload) {
@@ -100,37 +95,55 @@ fn Projection::register(
 }
 
 ///|
+fn materialize_retained(
+  node : @ui.Node,
+  identity : Int32,
+  child : @ui.Node,
+  path : String,
+  bindings : Array[NodeBinding],
+  projection : Projection,
+) -> @ui.Node {
+  let cache_key = (identity, path)
+  let first = projection.next.registrations.length()
+  let tree = if projection.previous.nodes.get(cache_key) is Some(hit) &&
+    physical_equal(node, hit.raw) {
+    for index in hit.first..<hit.end {
+      let (key, binding) = projection.previous.registrations[index]
+      projection.register(key, binding)
+    }
+    hit.tree
+  } else {
+    @ui.retained(
+      identity,
+      materialize_node(child, path, BindingScope::new(bindings), projection),
+    )
+  }
+  projection.next.nodes[cache_key] = {
+    raw: node,
+    tree,
+    first,
+    end: projection.next.registrations.length(),
+  }
+  tree
+}
+
+///|
 fn materialize_node(
   node : @ui.Node,
   path : String,
+  scope : BindingScope,
   projection : Projection,
 ) -> @ui.Node {
   match node {
     @ui.Text(_) | @ui.Empty => node
-    @ui.Retained(identity, child) => {
-      if !projection.bound.contains(identity) {
-        return node
+    @ui.Retained(identity, child) =>
+      match scope.children.get(identity) {
+        Some(bindings) =>
+          materialize_retained(
+            node, identity, child, path, bindings, projection,
+          )
+        None => node
       }
-      let cache_key = (identity, path)
-      let first = projection.next.registrations.length()
-      let tree = if projection.previous.nodes.get(cache_key) is Some(hit) &&
-        physical_equal(node, hit.raw) {
-        for index in hit.first..<hit.end {
-          let (key, marker) = projection.previous.registrations[index]
-          projection.register(key, marker)
-        }
-        hit.tree
-      } else {
-        @ui.retained(identity, materialize_node(child, path, projection))
-      }
-      projection.next.nodes[cache_key] = {
-        raw: node,
-        tree,
-        first,
-        end: projection.next.registrations.length(),
-      }
-      tree
-    }
     @ui.Fragment(children) => {
       let output : Array[@ui.Node] = []
       for index = 0; index < children.length(); index = index + 1 {
@@ -138,6 +151,7 @@ fn materialize_node(
           materialize_node(
             children[index],
             path + "/i:" + index.to_string(),
+            scope,
             projection,
           ),
         )
@@ -153,6 +167,7 @@ fn materialize_node(
             materialize_node(
               child.node(),
               path + "/k:" + encoded_path_segment(child.key()),
+              scope,
               projection,
             ),
           ),
@@ -163,13 +178,13 @@ fn materialize_node(
     @ui.Element(tag, attrs, children) => {
       let next_attrs = attrs.map(attr => {
         if attr.name.has_prefix("on_") && attr.value.has_prefix("$minimoon:") {
-          let binding = projection.bindings
+          let binding = scope.direct
             .get(attr.value)
             .unwrap_or_else(fn() {
               abort("missing event binding: " + attr.value)
             })
           let key = materialized_event_key(binding, path)
-          projection.register(key, attr.value)
+          projection.register(key, binding)
           @ui.attr(attr.name, key)
         } else {
           attr
@@ -181,6 +196,7 @@ fn materialize_node(
           materialize_node(
             children[index],
             path + "/i:" + index.to_string(),
+            scope,
             projection,
           ),
         )
@@ -200,14 +216,12 @@ fn materialize(
   if node.bindings.is_empty() {
     return node.raw
   }
-  let bindings : Map[String, @renderer.PageEvent[Cmd]] = Map([])
-  let bound : Set[Int32] = Set([node.id])
-  index_bindings(node.bindings, bindings, bound)
-  materialize_node(node.raw, "root", {
+  guard node.raw is @ui.Retained(identity, child) else {
+    abort("authoring node must retain its binding scope")
+  }
+  materialize_retained(node.raw, identity, child, "root", node.bindings, {
     previous,
     next,
-    bindings,
-    bound,
     events,
   })
 }

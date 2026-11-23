@@ -15,7 +15,7 @@ fn devtools_checks(raw : Json) -> Array[String] {
 
 ///|
 pub async fn generate(config_path : String, mode : String) -> Json {
-  generate_prepared(prepare_build(config_path), mode, None)
+  generate_prepared(prepare_build(config_path), mode, None).metadata()
 }
 
 ///|
@@ -24,15 +24,15 @@ pub async fn generate_staged(
   mode : String,
   staging_root : String,
 ) -> Json {
-  generate_prepared(prepared, mode, Some(staging_root))
+  generate_prepared(prepared, mode, Some(staging_root)).metadata()
 }
 
 ///|
-async fn generate_prepared(
+pub async fn generate_prepared(
   prepared : PreparedBuild,
   mode : String,
   staging_root : String?,
-) -> Json {
+) -> GeneratedBuild {
   let config_file = prepared.config_file
   let app_root = prepared.app_root
   let document = prepared.document
@@ -164,12 +164,12 @@ async fn generate_prepared(
   )
   let app_runtime_bytes = @utf8.encode(app_runtime).length()
   let component_theme = string(raw, "componentTheme")
-  let final_dist = join(app_root, prepared.dist)
-  let dist = match staging_root {
-    Some(root) => join(root, "dist")
-    None => final_dist
-  }
-  let original_private_config = join(final_dist, "project.private.config.json")
+  let paths = prepared.outputs(staging_root)
+  let dist = paths.dist
+  let original_private_config = join(
+    paths.final_dist,
+    "project.private.config.json",
+  )
   let private_config_file = join(dist, "project.private.config.json")
   let private_config = if @fs.exists(original_private_config) {
     Some(@fs.read_file(original_private_config).binary())
@@ -229,7 +229,7 @@ async fn generate_prepared(
   for index = 0; index < contracts.length(); index = index + 1 {
     write_page(dist, contracts[index], index)
   }
-  let generated = join(staging_root.unwrap_or(app_root), "generated")
+  let generated = paths.generated
   let shared_modules = [
     Json::string("minimoon.runtime.js"),
     Json::string("minimoon.host.js"),
@@ -298,52 +298,48 @@ async fn generate_prepared(
       "checks": Json::array(smoke_checks),
     }),
   )
-  let final_source_wxss = join(app_root, prepared.source_wxss)
-  let source_wxss = match staging_root {
-    None => final_source_wxss
-    Some(root) =>
-      if contains_path(prepared.dist, prepared.source_wxss) {
-        join(
-          dist,
-          Path::relative(final_source_wxss, base=final_dist).to_string(),
-        )
-      } else {
-        join(root, "source.wxss")
-      }
+  {
+    paths,
+    name,
+    theme: component_theme,
+    resources_wxss: string(resources, "wxss"),
+    routes,
+    contracts,
+    manifest,
   }
-  Json::object({
-    "schemaVersion": json_int(@versions.app_contract_version()),
-    "name": Json::string(name),
-    "configPath": Json::string(config_file),
-    "fixtureDirAbs": Json::string(app_root),
-    "distDirAbs": Json::string(dist),
-    "distDirFinalAbs": Json::string(final_dist),
-    "generatedDirAbs": Json::string(generated),
-    "tailwindInputAbs": Json::string(join(app_root, prepared.tailwind_input)),
-    "sourceWxssAbs": Json::string(source_wxss),
-    "sourceWxssFinalAbs": Json::string(final_source_wxss),
-    "componentTheme": Json::string(component_theme),
-    "resourcesWxss": field(resources, "wxss"),
-    "appMetadata": Json::object({
-      "pages": Json::array(
-        contracts.map(contract => {
-          Json::object({ "route": field(contract, "route") })
-        }),
-      ),
-    }),
-    "contracts": Json::array(contracts),
-    "manifest": manifest,
-  })
 }
 
 ///|
 pub async fn write_release_summary(build : Json, mode : String) -> Unit {
-  let app_root = string(build, "fixtureDirAbs")
-  write_json(
-    join(
-      string(build, "generatedDirAbs", fallback=join(app_root, "generated")),
-      "release_summary.json",
+  write_summary(
+    string(
+      build,
+      "generatedDirAbs",
+      fallback=join(string(build, "fixtureDirAbs"), "generated"),
     ),
+    string(build, "name"),
+    array(build, "contracts").length(),
+    mode,
+  )
+}
+
+///|
+pub async fn GeneratedBuild::write_summary(
+  self : GeneratedBuild,
+  mode : String,
+) -> Unit {
+  write_summary(self.paths.generated, self.name, self.contracts.length(), mode)
+}
+
+///|
+async fn write_summary(
+  directory : String,
+  name : String,
+  pages : Int32,
+  mode : String,
+) -> Unit {
+  write_json(
+    join(directory, "release_summary.json"),
     Json::object({
       "schemaVersion": json_int(@versions.app_contract_version()),
       "runtimeApiVersion": json_int(@versions.runtime_api_version()),
@@ -355,14 +351,11 @@ pub async fn write_release_summary(build : Json, mode : String) -> Unit {
         "maxHostWrites": Json::number(32.0, repr="32"),
       }),
       "rendererStats": renderer_stats_manifest(),
-      "name": field(build, "name"),
+      "name": Json::string(name),
       "mode": Json::string(mode),
       "automated": Json::object({
         "status": Json::string("pending"),
-        "pageCount": Json::number(
-          array(build, "contracts").length().to_double(),
-          repr=array(build, "contracts").length().to_string(),
-        ),
+        "pageCount": json_int(pages),
       }),
       "devtools": Json::object({
         "status": Json::string("pending"),

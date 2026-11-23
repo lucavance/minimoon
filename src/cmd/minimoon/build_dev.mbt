@@ -168,6 +168,10 @@ async fn run_dev(cwd : String, target : String?, debounce_ms : Int32) -> Unit {
       }
     })
     if changed.length() > 0 {
+      if !renamed_directories.is_empty() ||
+        paths.any(parent => changed.any(child => child.has_prefix(parent + "/"))) {
+        session.invalidate()
+      }
       build_once(changed)
     }
   }

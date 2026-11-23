@@ -48,6 +48,27 @@ async fn dev_regression_gate(root : String, executable : String) -> Unit {
   write_ui_consumer_file(
     app, "styles/palette.css", ".watch-probe { color: #123456; }\n",
   )
+  // Count real compiler driver invocations in this watcher and its children.
+  let drivers = join(temp, "drivers")
+  let trace = join(temp, "moon.calls")
+  let moon = performance_command(root, "sh", ["-c", "command -v moon"])
+  @fs.mkdir(drivers, permission=0o700)
+  @fs.write_file(
+    join(drivers, "moon"),
+    (
+      #|#!/bin/sh
+      #|printf '1\n' >> "$MINIMOON_TEST_MOON_LOG"
+      #|exec "$MINIMOON_TEST_MOON" "$@"
+    ) +
+    "\n",
+    create_mode=CreateNew,
+    permission=0o755,
+  )
+  let driver_env = {
+    "PATH": drivers + ":" + @env.get_env_var("PATH").unwrap_or(""),
+    "MINIMOON_TEST_MOON": moon,
+    "MINIMOON_TEST_MOON_LOG": trace,
+  }
   let (output, redirect) = @process.read_from_process()
   defer output.close()
   let (errors, error_redirect) = @process.read_from_process()
@@ -59,6 +80,7 @@ async fn dev_regression_gate(root : String, executable : String) -> Unit {
       executable,
       ["dev", join(app, selected), "--debounce-ms", "20"],
       cwd=app,
+      extra_env=driver_env,
       stdout=redirect,
       stderr=error_redirect,
       cancel_handler=@process.graceful_cancel(timeout=5000),
@@ -85,6 +107,10 @@ async fn dev_regression_gate(root : String, executable : String) -> Unit {
     require_text(app, "output/mini app/app.wxss", "#234567")
     let runtime = join(app, "output/mini app/minimoon.runtime.js")
     let compiled = @fs.mtime(runtime)
+    let calls = @fs.read_file(trace).text()
+    guard calls != "" else {
+      raise Failure("initial build did not invoke MoonBit")
+    }
     let build = Ref(2)
     let finish = async fn(status : String) {
       build.val += 1
@@ -104,20 +130,34 @@ async fn dev_regression_gate(root : String, executable : String) -> Unit {
     )
     finish("ready")
     require_text(app, "output/mini app/app.wxss", "#345678")
-    guard @fs.mtime(runtime) == compiled else {
+    guard @fs.mtime(runtime) == compiled && @fs.read_file(trace).text() == calls else {
       raise Failure("stylesheet edit recompiled the runtime")
     }
-    let stylesheet = @fs.read_file(join(app, "styles/compiled.wxss")).text()
-    let wxml = @fs.read_file(join(app, "output/mini app/pages/home/home.wxml")).text()
-    run(app, "Compare clean dev build with stylesheet-only build", executable, [
-      "build", selected, "--mode", "dev",
-    ])
-    guard stylesheet ==
-      @fs.read_file(join(app, "output/mini app/app.wxss")).text() &&
-      wxml ==
-      @fs.read_file(join(app, "output/mini app/pages/home/home.wxml")).text() else {
+    let outputs = build_output_snapshot(
+      app,
+      dist="output/mini app",
+      source_wxss="styles/compiled.wxss",
+    )
+    // Rebuild from the same bytes through the watcher. Starting an independent
+    // compiler here also delivers its temporary MoonBit packages to the watcher.
+    let home_page = "src/pages/home/page.mbt"
+    write_ui_consumer_file(
+      app,
+      home_page,
+      @fs.read_file(join(app, home_page)).text() + "\n",
+    )
+    finish("ready")
+    guard @fs.read_file(trace).text() != calls else {
+      raise Failure("MoonBit source edit must recompile")
+    }
+    guard outputs ==
+      build_output_snapshot(
+        app,
+        dist="output/mini app",
+        source_wxss="styles/compiled.wxss",
+      ) else {
       raise Failure(
-        "stylesheet-only output differs from a complete development build",
+        "stylesheet-only outputs differ from a complete development build",
       )
     }
     write_config("{ broken")

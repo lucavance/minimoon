@@ -11,6 +11,89 @@ struct PreparedBuild {
 }
 
 ///|
+/// Physical paths for a single generation, including the destinations of a staged build.
+pub(all) struct BuildOutputs {
+  config : String
+  app_root : String
+  input : String
+  dist : String
+  final_dist : String
+  generated : String
+  source : String
+  final_source : String
+}
+
+///|
+fn PreparedBuild::outputs(
+  self : PreparedBuild,
+  staging_root : String?,
+) -> BuildOutputs {
+  let app_root = self.app_root
+  let final_dist = join(app_root, self.dist)
+  let final_source = join(app_root, self.source_wxss)
+  let dist = match staging_root {
+    Some(root) => join(root, "dist")
+    None => final_dist
+  }
+  let source = match staging_root {
+    None => final_source
+    Some(root) =>
+      if contains_path(self.dist, self.source_wxss) {
+        join(dist, Path::relative(final_source, base=final_dist).to_string())
+      } else {
+        join(root, "source.wxss")
+      }
+  }
+  {
+    config: self.config_file,
+    app_root,
+    input: join(app_root, self.tailwind_input),
+    dist,
+    final_dist,
+    generated: join(staging_root.unwrap_or(app_root), "generated"),
+    source,
+    final_source,
+  }
+}
+
+///|
+pub struct GeneratedBuild {
+  paths : BuildOutputs
+  name : String
+  theme : String
+  resources_wxss : String
+  routes : Array[String]
+  contracts : Array[Json]
+  manifest : Json
+}
+
+///|
+fn GeneratedBuild::metadata(self : GeneratedBuild) -> Json {
+  let paths = self.paths
+  Json::object({
+    "schemaVersion": json_int(@versions.app_contract_version()),
+    "name": Json::string(self.name),
+    "configPath": Json::string(paths.config),
+    "fixtureDirAbs": Json::string(paths.app_root),
+    "distDirAbs": Json::string(paths.dist),
+    "distDirFinalAbs": Json::string(paths.final_dist),
+    "generatedDirAbs": Json::string(paths.generated),
+    "tailwindInputAbs": Json::string(paths.input),
+    "sourceWxssAbs": Json::string(paths.source),
+    "sourceWxssFinalAbs": Json::string(paths.final_source),
+    "componentTheme": Json::string(self.theme),
+    "resourcesWxss": Json::string(self.resources_wxss),
+    "appMetadata": Json::object({
+      "pages": Json::array(
+        self.routes.map(route => Json::object({ "route": Json::string(route) })),
+      ),
+    }),
+    "contracts": Json::array(self.contracts),
+    "manifest": self.manifest,
+  })
+}
+
+///|
 pub fn PreparedBuild::app_root(self : PreparedBuild) -> String {
   self.app_root
 }

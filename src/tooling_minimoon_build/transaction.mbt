@@ -42,13 +42,14 @@ async fn new_build_transaction(base : String) -> String {
 }
 
 ///|
-fn build_replacements(generated : Json) -> Array[BuildReplacement] {
-  let app_root = string(generated, "fixtureDirAbs")
-  let dist = string(generated, "distDirFinalAbs")
-  let source = string(generated, "sourceWxssFinalAbs")
-  let entries = [{ staged: string(generated, "distDirAbs"), target: dist, }]
+fn build_replacements(
+  paths : @miniapp_tooling.BuildOutputs,
+) -> Array[BuildReplacement] {
+  let dist = paths.final_dist
+  let source = paths.final_source
+  let entries = [{ staged: paths.dist, target: dist, }]
   if !source.has_prefix(dist + "/") {
-    entries.push({ staged: string(generated, "sourceWxssAbs"), target: source, })
+    entries.push({ staged: paths.source, target: source, })
   }
   for
     name in [
@@ -56,8 +57,8 @@ fn build_replacements(generated : Json) -> Array[BuildReplacement] {
       "diagnostics.json",
     ] {
     entries.push({
-      staged: join(string(generated, "generatedDirAbs"), name),
-      target: join(app_root, "generated/" + name),
+      staged: join(paths.generated, name),
+      target: join(paths.app_root, "generated/" + name),
     })
   }
   entries

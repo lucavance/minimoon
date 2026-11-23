@@ -196,3 +196,33 @@ test "keyed layer reordering preserves local state and disposal cancels saved em
   assert_true(runtime.snapshot().contains("a:0"))
   let _ = runtime.dispose()
 }
+
+///|
+test "a committed retained subtree reuses its projection and reinstalls each event without visiting descendants" {
+  for size in [100, 500, 2000] {
+    let subtree = div(
+      Array::makei(size, i => {
+        button(on_tap=none, event_key="row-" + i.to_string(), "row")
+      }),
+    )
+    let previous = Materialization::new()
+    let initial_events = @renderer.events()
+    let initial = materialize(
+      subtree,
+      initial_events,
+      Materialization::new(),
+      previous,
+    )
+    let next = Materialization::new()
+    let events = @renderer.events()
+    let hit = materialize(subtree, events, previous, next)
+    assert_true(physical_equal(initial, hit))
+    assert_eq(previous.nodes.length(), size + 1)
+    assert_eq(next.nodes.length(), 1)
+    assert_eq(
+      events.entries().map(e => e.key()),
+      initial_events.entries().map(e => e.key()),
+    )
+    assert_eq(events.entries().length(), size)
+  }
+}

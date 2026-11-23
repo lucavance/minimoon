@@ -70,9 +70,15 @@ pub fn[C : IsChildren] layer_root(
   let ids : Map[String, Bool] = Map([])
   let body = children.map(child => collect_layers(child.raw, layers, ids))
   let keyed_layers : Array[@ui.KeyedNode] = []
+  let lifted : Set[Int32] = Set([])
   for layer in layers {
     let mut key = ""
-    if layer is @ui.Element(_, attrs, _) {
+    if layer is @ui.Element(_, attrs, children) {
+      for child in children {
+        if child is @ui.Retained(id, _) {
+          lifted.add(id)
+        }
+      }
       for attr in attrs {
         if attr.name == "id" {
           key = attr.value
@@ -82,6 +88,27 @@ pub fn[C : IsChildren] layer_root(
     keyed_layers.push(@ui.keyed(key, layer))
   }
   body.push(@ui.keyed_fragment(keyed_layers))
+  let bindings = child_bindings(children)
+  // Lifted content is a direct host child of the root, while its Val owner
+  // stays at the original site. Give that second position the same binding scope.
+  if !lifted.is_empty() {
+    let moved : Array[NodeBinding] = []
+    fn collect(items : Array[NodeBinding]) -> Unit {
+      for item in items {
+        if item is NestedBindings(id, nested) {
+          if lifted.contains(id) {
+            moved.push(item)
+            lifted.remove(id)
+          }
+          if !lifted.is_empty() {
+            collect(nested)
+          }
+        }
+      }
+    }
+    collect(bindings)
+    bindings.append(moved)
+  }
   wrap_node(
     @ui.element(
       "view",
@@ -90,6 +117,6 @@ pub fn[C : IsChildren] layer_root(
       attrs=raw_element_attrs(style, "layer-root"),
       children=body,
     ),
-    child_bindings(children),
+    bindings,
   )
 }

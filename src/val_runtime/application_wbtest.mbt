@@ -59,3 +59,39 @@ test "command inbox keeps nested batches FIFO across partial drains and reentran
   app.enqueue(cmd(6))
   assert_eq(app.pending_count(), 0)
 }
+
+///|
+test "a handler can enqueue and dispose while the wake callback is draining" {
+  let app = Application::new()
+  let seen : Array[Int32] = []
+  let command = fn(value) {
+    CmdMessage(fn() {
+      seen.push(value)
+      CmdNone
+    })
+  }
+  app.enqueue(
+    CmdMessage(fn() {
+      seen.push(1)
+      app.enqueue(command(3))
+      CmdNone
+    }),
+  )
+  app.enqueue(
+    CmdMessage(fn() {
+      seen.push(2)
+      app.dispose()
+      CmdNone
+    }),
+  )
+  app.start()
+  app.set_wake(fn() {
+    while app.next() is Some(CmdMessage(run)) {
+      ignore(run())
+    }
+  })
+  app.enqueue(command(4))
+  assert_eq(seen, [1, 2])
+  assert_eq(app.pending_count(), 0)
+  assert_true(app.next() is None)
+}
