@@ -214,7 +214,7 @@ fn api_product_series(version : String) -> String? {
 fn api_baseline_series(version : String) -> String? {
   match api_product_series(version) {
     Some(series) =>
-      if series == "0.1" || series == "0.2" || series == "0.3" {
+      if ["0.1", "0.2", "0.3", "0.4"].contains(series) {
         Some(series)
       } else {
         None
@@ -293,7 +293,7 @@ async fn api_suite(root : String, refresh~ : Bool = true) -> Unit {
       "testing", "src/testing/pkg.generated.mbti", "testing.mbti", "additive", false,
     ),
   ]
-  if product_series == "0.2" || product_series == "0.3" {
+  if ["0.2", "0.3", "0.4"].contains(product_series) {
     package_snapshots.push(
       ("http", "src/http/pkg.generated.mbti", "http.mbti", "exact", true),
     )
@@ -304,7 +304,7 @@ async fn api_suite(root : String, refresh~ : Bool = true) -> Unit {
       ),
     )
   }
-  if product_series == "0.3" {
+  if ["0.3", "0.4"].contains(product_series) {
     package_snapshots.push(
       ("query", "src/query/pkg.generated.mbti", "query.mbti", "exact", true),
     )
@@ -320,7 +320,7 @@ async fn api_suite(root : String, refresh~ : Bool = true) -> Unit {
     require_file(root, source)
     let baseline_path = baseline_dir + "/" + snapshot
     require_file(root, baseline_path)
-    let violations = if product_series == "0.3" {
+    let violations = if ["0.3", "0.4"].contains(product_series) {
       api_compatibility_violations(
         @fs.read_file(join(root, baseline_path)).text(),
         @fs.read_file(join(root, source)).text(),

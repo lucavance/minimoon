@@ -27,7 +27,7 @@ pub fn program(deps : @app_state.Deps) -> @minimoon.Page {
               @workbench.action(
                 "drafts/new",
                 "新建草稿",
-                @workbench.editor("drafts", mode="new"),
+                @workbench.editor("drafts", mode=NewDraft),
                 disabled=model.storage != @app_state.Ready,
               ),
               @workbench.status(model, deps.send),
@@ -63,11 +63,7 @@ pub fn program(deps : @app_state.Deps) -> @minimoon.Page {
                           @workbench.action(
                             "drafts/edit-" + record.id.to_string(),
                             "编辑",
-                            @workbench.editor(
-                              "drafts",
-                              mode="edit",
-                              id=record.id,
-                            ),
+                            @workbench.editor("drafts", mode=Edit(record.id)),
                             disabled=model.storage != @app_state.Ready,
                           ),
                           @workbench.action(

@@ -1,67 +1,29 @@
 ///|
-priv struct Input {
-  source : String
-  intent : @application.Intent?
-}
-
-///|
 priv enum Msg {
   Send(@application.Buffer)
   Finished(Int32, Result[@application.DraftEcho, Error])
 }
 
 ///|
-fn decode_input(
-  fields : Map[String, String],
-) -> Result[Input, @minimoon.DecodeError] {
-  guard fields.get("from") is Some(source) && source != "" else {
-    return Err(
-      @minimoon.decode_error("draft_editor requires a non-empty from parameter"),
-    )
-  }
-  let intent = match fields.get("mode").unwrap_or("resume") {
-    "resume" => None
-    "new" => Some(@application.New)
-    "edit" => {
-      let id = @strconv.parse_int(fields.get("id").unwrap_or("")) catch {
-        _ =>
-          return Err(
-            @minimoon.decode_error("draft_editor requires a positive id"),
-          )
-      }
-      if id <= 0 {
-        return Err(
-          @minimoon.decode_error("draft_editor requires a positive id"),
-        )
-      }
-      Some(@application.Open(id))
-    }
-    _ => return Err(@minimoon.decode_error("unknown editor mode"))
-  }
-  Ok({ source, intent, })
-}
-
-///|
 pub fn program(deps : @application.Deps) -> @minimoon.Page {
-  @minimoon.page_with_input(
+  @routes.editor.page(
     id="draft_editor",
-    route=@minimoon.route("pages/draft_editor/draft_editor"),
     title="草稿编辑",
     capabilities=[
       @minimoon.NavigateBack,
       @minimoon.SwitchTab,
       @minimoon.Request,
     ],
-    preview_input=() => { source: "preview", intent: None, },
-    decode_input~,
     build=(context, input) => {
       let (work, _) = @minimoon.create_state_with_init(
         init=_ => {
           (
             (),
-            match input.intent {
-              Some(intent) => (deps.send)(@application.Choose(intent))
-              None => @minimoon.none
+            match input.mode {
+              NewDraft => (deps.send)(@application.Choose(@application.New))
+              Edit(id) =>
+                (deps.send)(@application.Choose(@application.Open(id)))
+              Resume => @minimoon.none
             },
           )
         },

@@ -3,6 +3,7 @@ package "lampclaw/miniapp_draft_workbench/components/workbench"
 
 import {
   "lampclaw/miniapp_draft_workbench/app",
+  "lampclaw/miniapp_draft_workbench/routes",
   "lampclaw/minimoon",
 }
 
@@ -13,7 +14,7 @@ pub fn confirmation(@app.Workbench, @minimoon.Emit[@app.WorkMsg]) -> @minimoon.N
 
 pub fn echo_panel(@app.EchoModel, Int32) -> @minimoon.Node
 
-pub fn editor(String, mode? : String, id? : Int32) -> @minimoon.Cmd
+pub fn editor(String, mode? : @routes.EditorMode) -> @minimoon.Cmd
 
 pub fn status(@app.Workbench, @minimoon.Emit[@app.WorkMsg]) -> @minimoon.Node
 

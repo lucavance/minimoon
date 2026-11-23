@@ -289,3 +289,17 @@ per page. Declare `MeasureNodes` on pages using anchored surfaces or measured
 touch controls. Native substitutions, consolidated public APIs and remaining
 verification obligations are recorded in the
 [UI migration map](https://github.com/lucavance/minimoon/blob/main/ui/docs/migration.md).
+
+## Source candidate 0.4.0
+
+Build the candidate CLI from this checkout. Run `minimoon upgrade <app>` to
+preview the core dependency and managed frontend pins for a 0.3.2 or 0.3.3
+Starter. `--apply` writes the two manifests after checking for custom pins.
+Run `vp install` to refresh the app lockfile. While 0.4.0 is a local candidate,
+resolve core through a workspace containing the candidate source or its
+extracted package. `minimoon doctor <app> --json` diagnoses the resulting
+environment.
+
+New pages can share a `RouteSpec[Input]` between their navigation target and
+their entry decoder. See the [Starter route](../../templates/starter/src/routes/details.mbt)
+and [workbench editor route](../../examples/miniapp_draft_workbench/src/routes/editor.mbt).

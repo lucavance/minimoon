@@ -1,0 +1,6 @@
+import {
+  "lampclaw/minimoon",
+  "moonbitlang/core/string" @strconv,
+}
+
+supported_targets = "js"

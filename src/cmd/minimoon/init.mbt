@@ -244,42 +244,7 @@ fn create_init_manifest(plan : InitPlan) -> InitManifest {
       plan.local_root is Some(_),
     ),
   })
-  files.push({
-    path: "package.json",
-    content: "{\n" +
-    "  \"private\": true,\n" +
-    "  \"engines\": {\n" +
-    "    \"node\": \">=26.13.1\"\n" +
-    "  },\n" +
-    "  \"devDependencies\": {\n" +
-    "    \"@tailwindcss/cli\": \"4.3.5\",\n" +
-    "    \"postcss\": \"8.5.33\",\n" +
-    "    \"tailwindcss\": \"4.3.5\",\n" +
-    "    \"weapp-tailwindcss\": " +
-    json_string(@versions.weapp_tailwindcss_version) +
-    "\n" +
-    "  },\n" +
-    "  \"devEngines\": {\n" +
-    "    \"runtime\": {\n" +
-    "      \"name\": \"node\",\n" +
-    "      \"version\": \"26\",\n" +
-    "      \"onFail\": \"download\"\n" +
-    "    },\n" +
-    "    \"packageManager\": {\n" +
-    "      \"name\": \"bun\",\n" +
-    "      \"version\": " +
-    json_string(@versions.bun_version) +
-    ",\n" +
-    "      \"onFail\": \"download\"\n" +
-    "    }\n" +
-    "  },\n" +
-    "  \"overrides\": {\n" +
-    "    \"picomatch\": \"npm:@ryotsu/picomatch@4.0.7-a\",\n" +
-    "    \"postcss\": \"8.5.33\",\n" +
-    "    \"source-map-js\": \"1.2.2\"\n" +
-    "  }\n" +
-    "}\n",
-  })
+  files.push({ path: "package.json", content: starter_package_json(), })
   files.push({
     path: ".gitignore",
     content: "_build/\n" +
@@ -334,3 +299,40 @@ async fn run_init(
 }
 
 ///|
+
+///|
+fn starter_package_json() -> String {
+  "{\n" +
+  "  \"private\": true,\n" +
+  "  \"engines\": {\n" +
+  "    \"node\": \">=26.13.1\"\n" +
+  "  },\n" +
+  "  \"devDependencies\": {\n" +
+  "    \"@tailwindcss/cli\": \"4.3.5\",\n" +
+  "    \"postcss\": \"8.5.33\",\n" +
+  "    \"tailwindcss\": \"4.3.5\",\n" +
+  "    \"weapp-tailwindcss\": " +
+  json_string(@versions.weapp_tailwindcss_version) +
+  "\n" +
+  "  },\n" +
+  "  \"devEngines\": {\n" +
+  "    \"runtime\": {\n" +
+  "      \"name\": \"node\",\n" +
+  "      \"version\": \"26\",\n" +
+  "      \"onFail\": \"download\"\n" +
+  "    },\n" +
+  "    \"packageManager\": {\n" +
+  "      \"name\": \"bun\",\n" +
+  "      \"version\": " +
+  json_string(@versions.bun_version) +
+  ",\n" +
+  "      \"onFail\": \"download\"\n" +
+  "    }\n" +
+  "  },\n" +
+  "  \"overrides\": {\n" +
+  "    \"picomatch\": \"npm:@ryotsu/picomatch@4.0.7-a\",\n" +
+  "    \"postcss\": \"8.5.33\",\n" +
+  "    \"source-map-js\": \"1.2.2\"\n" +
+  "  }\n" +
+  "}\n"
+}

@@ -17,16 +17,9 @@ pub fn action(
 ///|
 pub fn editor(
   from : String,
-  mode~ : String = "resume",
-  id? : Int32,
+  mode~ : @routes.EditorMode = Resume,
 ) -> @minimoon.Cmd {
-  let query = [@minimoon.query("from", from), @minimoon.query("mode", mode)]
-  if id is Some(id) {
-    query.push(@minimoon.query("id", id.to_string()))
-  }
-  @minimoon.navigate_to(
-    @minimoon.route("pages/draft_editor/draft_editor").with_query(query),
-  )
+  @minimoon.navigate_to(@routes.editor.target({ source: from, mode, }))
 }
 
 ///|

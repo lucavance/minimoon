@@ -50,7 +50,7 @@ pub fn program(deps : @application.Deps) -> @minimoon.Page {
                   @work_ui.action(
                     "workbench/new",
                     "新建草稿",
-                    @work_ui.editor("workbench", mode="new"),
+                    @work_ui.editor("workbench", mode=NewDraft),
                     disabled=model.storage != @application.Ready,
                   ),
                   @work_ui.action(

@@ -1,0 +1,149 @@
+///|
+fn upgrade_module(source : String, changes : Array[String]) -> String raise {
+  let versions = ["0.3.2", "0.3.3", @versions.product_version()]
+  let lines : Array[String] = []
+  let mut found = false
+  let mut imports = false
+  for line in source.split("\n") {
+    let code = line.split("#").next().unwrap_or("").trim()
+    if code == "import {" {
+      imports = true
+    }
+    if code == "}" {
+      imports = false
+    }
+    let mut updated = line.to_owned()
+    if imports && code.has_prefix("\"lampclaw/minimoon@") {
+      guard !found else { raise Failure("moon.mod: multiple core imports") }
+      found = true
+      let version = versions
+        .iter()
+        .filter(v => {
+          let token = ("lampclaw/minimoon@" + v).escape()
+          code == token || code == token + ","
+        })
+        .next()
+        .unwrap_or("")
+      guard version != "" else {
+        raise Failure(
+          "moon.mod: custom or unsupported core import " + code.to_owned(),
+        )
+      }
+      if version != @versions.product_version() {
+        updated = updated.replace(
+          old=("lampclaw/minimoon@" + version).escape(),
+          new=("lampclaw/minimoon@" + @versions.product_version()).escape(),
+        )
+        changes.push(
+          "moon.mod lampclaw/minimoon " +
+          version +
+          " -> " +
+          @versions.product_version(),
+        )
+      }
+    }
+    lines.push(updated)
+  }
+  guard found else {
+    raise Failure(
+      "moon.mod: expected a Starter core dependency in import { ... }",
+    )
+  }
+  lines.join("\n")
+}
+
+///|
+fn upgrade_package(source : String, changes : Array[String]) -> String raise {
+  let parsed = @json.parse(source)
+  let target = @json.parse(starter_package_json())
+  let initial = changes.length()
+  let old : Map[String, String] = {
+    "engines.node": ">=26.12.1",
+    "devDependencies.@tailwindcss/cli": "4.3.3",
+    "devDependencies.tailwindcss": "4.3.3",
+    "devDependencies.postcss": "8.5.32",
+    "overrides.postcss": "8.5.32",
+    "devDependencies.weapp-tailwindcss": "5.6.3",
+    "devEngines.runtime.version": "26.12.1",
+    "devEngines.packageManager.version": "1.4.4",
+  }
+  fn merge(actual : Json, expected : Json, parent : String) -> Unit raise {
+    guard actual is Object(fields) && expected is Object(template) else {
+      raise Failure("package.json: expected an object at " + parent)
+    }
+    for key, next in template {
+      if parent == "" && key == "private" {
+        continue
+      }
+      let name = if parent == "" { key } else { parent + "." + key }
+      let current = fields.get(key)
+      if current == Some(next) {
+        continue
+      }
+      match (current, next) {
+        (Some(Object(_) as nested), Object(_)) => merge(nested, next, name)
+        (Some(String(value)), String(_)) if old.get(name) == Some(value) ||
+          (name == "devDependencies.weapp-tailwindcss" && value == "5.7.5") => {
+          fields[key] = next
+          changes.push(
+            "package.json " + name + " " + value + " -> " + next.stringify(),
+          )
+        }
+        (None, _) if name == "overrides.picomatch" => {
+          fields[key] = next
+          changes.push("package.json " + name + " -> " + next.stringify())
+        }
+        _ =>
+          raise Failure(
+            "package.json conflict at " +
+            name +
+            ": " +
+            current.map(v => v.stringify()).unwrap_or("(missing)") +
+            ", expected Starter value or " +
+            next.stringify(),
+          )
+      }
+    }
+  }
+  merge(parsed, target, "")
+  if changes.length() == initial {
+    source
+  } else {
+    parsed.stringify(indent=2) + "\n"
+  }
+}
+
+///|
+async fn run_upgrade(cwd : String, target : String?, apply : Bool) -> Unit {
+  let app = resolve_from(cwd, target.unwrap_or("."))
+  let changes : Array[String] = []
+  try {
+    let module_source = @fs.read_file(join_path(app, "moon.mod")).text()
+    let package_source = @fs.read_file(join_path(app, "package.json")).text()
+    let next_module = upgrade_module(module_source, changes)
+    let next_package = upgrade_package(package_source, changes)
+    if changes.is_empty() {
+      println("Starter dependencies are current.")
+      return
+    }
+    for change in changes {
+      println(change)
+    }
+    if apply {
+      @build.replace_manifests(app, [
+        ("moon.mod", module_source, next_module),
+        ("package.json", package_source, next_package),
+      ])
+      println("Applied. Run vp install to refresh bun.lock, then rebuild.")
+    } else {
+      println(
+        "Dry run. Run minimoon upgrade with --apply to write these changes.",
+      )
+    }
+  } catch {
+    error => {
+      println("minimoon upgrade: \{error}")
+      @sys.exit(1)
+    }
+  }
+}

@@ -126,6 +126,8 @@ pub fn request_payment(PaymentParams, Emit[Result[Unit, HostError]]) -> Cmd
 
 pub fn route(String) -> Route
 
+pub fn[Input] route_spec(Route, encode~ : (Input) -> Array[Query], decode~ : (Map[String, String]) -> Result[Input, DecodeError], preview~ : () -> Input) -> RouteSpec[Input]
+
 pub fn runtime_api_version() -> Int32
 
 pub fn[C : IsChildren] scroll_view(scroll_x? : Bool, scroll_y? : Bool, scroll_top? : Int32, scroll_left? : Int32, scroll_top_px? : Double, scroll_left_px? : Double, scroll_into_view? : String, upper_threshold? : Int32, lower_threshold? : Int32, on_scroll? : Emit[ScrollDetail], scroll_key? : String, on_upper? : Cmd, upper_key? : String, on_lower? : Cmd, lower_key? : String, id? : String, class? : String, style? : String, data_section? : String, C) -> Node
@@ -482,6 +484,10 @@ pub fn Route::has_query(Self) -> Bool
 pub fn Route::path(Self) -> String
 pub fn Route::url(Self) -> String
 pub fn Route::with_query(Self, Array[Query]) -> Self
+
+type RouteSpec[Input]
+pub fn[Input] RouteSpec::page(Self[Input], id~ : String, title~ : String, capabilities? : Array[Capability], build~ : (PageContext, Input) -> Val[Node]) -> Page
+pub fn[Input] RouteSpec::target(Self[Input], Input) -> Route
 
 pub struct ScrollDetail {
   scroll_left : Double

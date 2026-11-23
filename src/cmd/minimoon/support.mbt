@@ -16,7 +16,7 @@ struct Template {
 let starter_template_files : ReadOnlyArray[String] = [
   "src/pages/home/page.mbt", "src/pages/home/page_test.mbt", "src/pages/home/moon.pkg",
   "src/pages/details/page.mbt", "src/pages/details/page_test.mbt", "src/pages/details/moon.pkg",
-  "styles/tailwind.css",
+  "src/routes/moon.pkg", "src/routes/details.mbt", "styles/tailwind.css",
 ]
 
 ///|
@@ -24,6 +24,7 @@ fn usage() -> String {
   (
     #|Usage:
     #|  minimoon --version
+    #|  minimoon upgrade <appDir> [--apply]
     #|  minimoon doctor [appDir|config.json] [--json]
     #|  minimoon init <appDir> [--name <app_name>] [--template starter] [--minimoon-root <path>]
     #|  minimoon build [appDir|miniapp.minimoon.json] [--mode dev|release]

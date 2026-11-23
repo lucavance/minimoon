@@ -88,25 +88,11 @@ fn app(
 }
 
 ///|
-fn decode_input(
-  fields : Map[String, String],
-) -> Result[String, @minimoon.DecodeError] {
-  match fields.get("from") {
-    Some(source) if source != "" => Ok(source)
-    _ =>
-      Err(@minimoon.decode_error("details requires a non-empty from parameter"))
-  }
-}
-
-///|
 pub fn program() -> @minimoon.Page {
-  @minimoon.page_with_input(
+  @routes.details.page(
     id="details",
-    route=@minimoon.route("pages/details/details"),
     title="Details",
     capabilities=[@minimoon.NavigateBack, @minimoon.RedirectTo],
-    preview_input=() => "Home",
-    decode_input~,
     build=app,
   )
 }

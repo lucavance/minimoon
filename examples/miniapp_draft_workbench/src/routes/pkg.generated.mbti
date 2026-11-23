@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lampclaw/miniapp_draft_workbench/routes"
+
+import {
+  "lampclaw/minimoon",
+}
+
+// Values
+pub let editor : @minimoon.RouteSpec[EditorInput]
+
+// Errors
+
+// Types and methods
+pub(all) struct EditorInput {
+  source : String
+  mode : EditorMode
+}
+
+pub(all) enum EditorMode {
+  Resume
+  NewDraft
+  Edit(Int32)
+}
+
+// Type aliases
+
+// Traits

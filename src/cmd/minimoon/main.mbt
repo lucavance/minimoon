@@ -81,6 +81,14 @@ async fn main {
     "minimoon",
     subcommands=[
       Command(
+        "upgrade",
+        positionals=[
+          PositionArg("target", about="Starter application directory."),
+        ],
+        flags=[FlagArg("apply", about="Apply managed changes.")],
+        about="Preview or apply a Starter dependency upgrade.",
+      ),
+      Command(
         "doctor",
         positionals=[
           PositionArg("target", about="App directory or configuration file."),
@@ -208,6 +216,12 @@ async fn main {
     return
   }
   match command {
+    "upgrade" =>
+      run_upgrade(
+        cwd,
+        match_value(matches.values, "target"),
+        raw_args.contains("--apply"),
+      )
     "doctor" =>
       run_doctor(
         cwd,

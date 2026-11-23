@@ -13,7 +13,7 @@ struct TemplateSource {
 let starter_files : Array[String] = [
   "src/pages/home/page.mbt", "src/pages/home/page_test.mbt", "src/pages/home/moon.pkg",
   "src/pages/details/page.mbt", "src/pages/details/page_test.mbt", "src/pages/details/moon.pkg",
-  "styles/tailwind.css",
+  "src/routes/moon.pkg", "src/routes/details.mbt", "styles/tailwind.css",
 ]
 
 ///|

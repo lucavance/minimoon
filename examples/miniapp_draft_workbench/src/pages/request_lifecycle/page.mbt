@@ -77,18 +77,14 @@ fn scene(
         action(
           "open-editor",
           @minimoon.navigate_to(
-            @minimoon.route("pages/draft_editor/draft_editor").with_query([
-              @minimoon.query("from", "request_lifecycle"),
-            ]),
+            @routes.editor.target({ source: "request_lifecycle", mode: Resume, }),
           ),
           "打开编辑页（保留本页）",
         ),
         action(
           "replace-editor",
           @minimoon.redirect_to(
-            @minimoon.route("pages/draft_editor/draft_editor").with_query([
-              @minimoon.query("from", "redirect"),
-            ]),
+            @routes.editor.target({ source: "redirect", mode: Resume, }),
           ),
           "替换为编辑页（卸载本页）",
         ),

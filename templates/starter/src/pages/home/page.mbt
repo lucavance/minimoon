@@ -28,9 +28,7 @@ fn update(model : Model, msg : Msg) -> (Model, @minimoon.Cmd) {
       @minimoon.with_cmd(
         model,
         @minimoon.navigate_to(
-          @minimoon.route("pages/details/details").with_query([
-            @minimoon.query("from", model.name),
-          ]),
+          @routes.details.target(model.name),
         ),
       )
     PageShown => @minimoon.no_cmd({ ..model, visits: model.visits + 1, })
@@ -93,18 +91,14 @@ fn view(model : Model, emit : @minimoon.Emit[Msg]) -> @minimoon.Node {
 
 ///|
 pub fn program() -> @minimoon.Page {
-  @minimoon.page(
+  @minimoon.elmish_page(
     id="home",
     route=@minimoon.route("pages/home/home"),
     title="Home",
     capabilities=[@minimoon.NavigateTo],
-    build=context => {
-      let (model, emit) = @minimoon.create_state(
-        { count: 0, name: "Minimoon", visits: 0, },
-        update=(current, message, _) => update(current, message),
-        subscriptions=(_, emit) => context.on_show(emit(PageShown)),
-      )
-      model.view(current => view(current, emit))
-    },
+    model={ count: 0, name: "Minimoon", visits: 0, },
+    update=(current, message, _) => update(current, message),
+    subscriptions=(context, _, emit) => context.on_show(emit(PageShown)),
+    view~,
   )
 }

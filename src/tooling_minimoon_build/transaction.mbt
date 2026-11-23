@@ -187,3 +187,53 @@ async fn cleanup_build_transaction(directory : String) -> Unit nocancel {
       )
   }
 }
+
+///|
+/// Commit reviewed manifest replacements under one app lock. Re-read the
+/// originals after acquiring it so competing upgrades cannot silently win.
+pub async fn replace_manifests(
+  app : String,
+  changes : Array[(String, String, String)],
+) -> Unit {
+  if changes.is_empty() {
+    return
+  }
+  let base = join(app, "_build/minimoon-upgrade")
+  @fs.mkdir(base, permission=0o700, recursive=true)
+  let lock = @fs.open(
+    join(base, "upgrade.lock"),
+    mode=ReadWrite,
+    create_mode=OpenOrCreate,
+    permission=0o600,
+  )
+  defer lock.close()
+  guard lock.try_lock(Exclusive) else {
+    raise Failure("another upgrade is running")
+  }
+  let transaction = new_build_transaction(base)
+  let keep = Ref(false)
+  defer (if !keep.val { cleanup_build_transaction(transaction) })
+  let entries : Array[BuildReplacement] = []
+  for (name, before, after) in changes {
+    guard name == "moon.mod" || name == "package.json" else {
+      raise Failure("unexpected upgrade target: " + name)
+    }
+    let target = join(app, name)
+    guard @fs.kind(target, follow_symlink=false) == @fs.Regular &&
+      @fs.read_file(target).text() == before else {
+      raise Failure("manifest changed during upgrade: " + name)
+    }
+    if before != after {
+      let staged = join(transaction, name)
+      write(staged, after)
+      entries.push({ staged, target, })
+    }
+  }
+  promote_build_outputs(entries, join(transaction, "backup")) catch {
+    BuildRecoveryError(message) => {
+      keep.val = true
+      raise BuildRecoveryError(message)
+    }
+    error => raise error
+  }
+}

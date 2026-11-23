@@ -138,3 +138,51 @@ pub fn[C : IsChildren] navigator(
     child_bindings(children),
   )
 }
+
+///|
+/// Define page entry and navigation together. Preview input is created afresh
+/// for tooling. A real entry always decodes the supplied host fields.
+struct RouteSpec[Input] {
+  route : Route
+  encode : (Input) -> Array[Query]
+  decode : (Map[String, String]) -> Result[Input, DecodeError]
+  preview : () -> Input
+}
+
+///|
+pub fn[Input] route_spec(
+  route : Route,
+  encode~ : (Input) -> Array[Query],
+  decode~ : (Map[String, String]) -> Result[Input, DecodeError],
+  preview~ : () -> Input,
+) -> RouteSpec[Input] {
+  guard !route.has_query() else { abort("route_spec requires a base route") }
+  { route, encode, decode, preview, }
+}
+
+///|
+pub fn[Input] RouteSpec::target(
+  self : RouteSpec[Input],
+  input : Input,
+) -> Route {
+  self.route.with_query((self.encode)(input))
+}
+
+///|
+pub fn[Input] RouteSpec::page(
+  self : RouteSpec[Input],
+  id~ : String,
+  title~ : String,
+  capabilities~ : Array[Capability] = [],
+  build~ : (PageContext, Input) -> Val[Node],
+) -> Page {
+  page_with_input(
+    id~,
+    route=self.route,
+    title~,
+    capabilities~,
+    preview_input=self.preview,
+    decode_input=self.decode,
+    build~,
+  )
+}

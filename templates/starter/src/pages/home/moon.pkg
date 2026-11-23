@@ -1,5 +1,6 @@
 import {
   "lampclaw/minimoon",
+  "lampclaw/minimoon_starter_app/routes",
 }
 
 supported_targets = "js"

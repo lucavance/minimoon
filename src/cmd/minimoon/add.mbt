@@ -49,29 +49,23 @@ fn page_source(
   title : String,
   application~ : Bool = false,
 ) -> String {
-  "///|\n" +
-  "fn app(_context : @minimoon.PageContext) -> @minimoon.Val[@minimoon.Node] {\n" +
-  "  @minimoon.Val::constant(@minimoon.div([@minimoon.h1(" +
-  title.escape() +
-  ")]))\n" +
-  "}\n\n" +
-  "///|\n" +
-  "pub fn program(" +
-  (if application { "_deps : @application.Deps" } else { "" }) +
-  ") -> @minimoon.Page {\n" +
-  "  @minimoon.page(\n" +
-  "    id=" +
-  name.escape() +
-  ",\n" +
-  "    route=@minimoon.route(" +
-  route.escape() +
-  "),\n" +
-  "    title=" +
-  title.escape() +
-  ",\n" +
-  "    build=app,\n" +
-  "  )\n" +
-  "}\n"
+  let parameter = if application { "_deps : @application.Deps" } else { "" }
+  (
+    $|///|
+    $|pub fn page_route() -> @minimoon.RouteSpec[String?] {
+    $|  @minimoon.route_spec(@minimoon.route(\{route.escape()}),
+    $|    encode=source => match source { Some(value) => [@minimoon.query("from", value)]; None => [] },
+    $|    decode=fields => Ok(fields.get("from")), preview=() => None)
+    $|}
+    $|
+    $|///|
+    $|pub fn program(\{parameter}) -> @minimoon.Page {
+    $|  page_route().page(id=\{name.escape()}, title=\{title.escape()}, build=(_, _source) => {
+    $|    @minimoon.Val::constant(@minimoon.div([@minimoon.h1(\{title.escape()})]))
+    $|  })
+    $|}
+  ) +
+  "\n"
 }
 
 ///|
