@@ -40,9 +40,9 @@ To edit source or create your own Starter, prepare the development environment b
 
 ## Before you start
 
-Use `moon 0.1.20261117` / `moonc v0.10.21+06da1ed44`, Node `>=26.13.1`,
+Use `moon 0.1.20261119` / `moonc v0.10.22+124d61d05`, Node `>=26.13.1`,
 global `vp 1.7.0` for current source and WeChat Developer Tools with Skyline support.
-`vp` manages Node and Bun `1.4.4`; a separate Bun installation is unnecessary.
+`vp` manages Node and Bun `1.4.5`; a separate Bun installation is unnecessary.
 See [environment setup](docs/guides/miniapp_quickstart.md#prerequisites) for
 version checks and the optional Git-based source workflow.
 

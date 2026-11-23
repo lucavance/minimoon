@@ -81,6 +81,14 @@ async fn main {
     "minimoon",
     subcommands=[
       Command(
+        "doctor",
+        positionals=[
+          PositionArg("target", about="App directory or configuration file."),
+        ],
+        flags=[FlagArg("json", about="Print machine-readable diagnostics.")],
+        about="Check the compiler, managed environment, frontend dependencies and app configuration.",
+      ),
+      Command(
         "init",
         positionals=[PositionArg("app-dir", about="Directory for the new app.")],
         options=[
@@ -200,6 +208,12 @@ async fn main {
     return
   }
   match command {
+    "doctor" =>
+      run_doctor(
+        cwd,
+        match_value(matches.values, "target"),
+        raw_args.contains("--json"),
+      )
     "init" => {
       let target = match_value(matches.values, "app-dir").unwrap_or_else(fn() {
         fail("init requires an app directory")

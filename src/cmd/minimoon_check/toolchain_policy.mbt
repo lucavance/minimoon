@@ -117,7 +117,7 @@ async fn vp_toolchain_policy(root : String) -> Unit {
     token in [
       "version: 1.7.0", "vp install --frozen-lockfile", "vp env current --json",
       "vp run --no-cache check:coverage", "vp run --no-cache check:candidate", "sha256sum --check --strict",
-      "name: Setup MoonBit", "MOON_VERSION: 0.1.20261117 (eb64713 2026-11-17)", "MOONC_VERSION: v0.10.21+06da1ed44 (2026-11-16)",
+      "name: Setup MoonBit", "MOON_VERSION: 0.1.20261119 (738607b 2026-11-19)", "MOONC_VERSION: v0.10.22+124d61d05 (2026-11-19)",
       "\"moon $MOON_VERSION\"", "\"moonrun $MOON_VERSION\"", "\"moonc $MOONC_VERSION\"",
     ] {
     require_text(root, workflow_path, token)

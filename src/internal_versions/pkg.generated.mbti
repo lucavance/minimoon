@@ -4,11 +4,19 @@ package "lampclaw/minimoon/internal_versions"
 // Values
 pub fn app_contract_version() -> Int32
 
+pub let bun_version : String
+
+pub let moon_version : String
+
+pub let moonc_version : String
+
 pub fn product_version() -> String
 
 pub fn renderer_protocol_version() -> Int32
 
 pub fn runtime_api_version() -> Int32
+
+pub let weapp_tailwindcss_version : String
 
 // Errors
 

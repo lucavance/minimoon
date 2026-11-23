@@ -18,12 +18,12 @@ jobs:
     timeout-minutes: 45
     env:
       VP_NODE_VERSION: 26.13.1
-      VP_PACKAGE_MANAGER: bun@1.4.4
-      MOON_RELEASE: 0.10.21+06da1ed44
-      MOON_VERSION: 0.1.20261117 (eb64713 2026-11-17)
-      MOONC_VERSION: v0.10.21+06da1ed44 (2026-11-16)
-      MOON_ARCHIVE_SHA256: 32f74e33538911313acba366d4a06e7678296aa7737945f678ff1fbc7f9f7f82
-      MOON_CORE_SHA256: 358728a14c7bbb5d1861fb48845cd1785da495b7b1836e484af499a679e328c2
+      VP_PACKAGE_MANAGER: bun@1.4.5
+      MOON_RELEASE: 0.10.22+124d61d05
+      MOON_VERSION: 0.1.20261119 (738607b 2026-11-19)
+      MOONC_VERSION: v0.10.22+124d61d05 (2026-11-19)
+      MOON_ARCHIVE_SHA256: aeb78ded1d5e25185ed788328cacef5e843a9ab923145523b7652e8d082f74fb
+      MOON_CORE_SHA256: a22977f3d346e4a189fe521b2d265b2fbb6c00e3ff80342246fb6f8f26c9f156
 
     defaults:
       run:
@@ -70,7 +70,7 @@ jobs:
       - name: Install JS tooling
         run: |
           vp --version
-          vp env current --json | jq -e --arg node "$VP_NODE_VERSION" '.node.version == $node and .package_manager.name == "bun" and .package_manager.version == "1.4.4"'
+          vp env current --json | jq -e --arg node "$VP_NODE_VERSION" '.node.version == $node and .package_manager.name == "bun" and .package_manager.version == "1.4.5"'
           vp install --frozen-lockfile
 
       - name: MoonBit environment
@@ -138,9 +138,9 @@ jobs:
           core_version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' moon.mod)"
           ui_version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' ui/moon.mod)"
           # Freeze the core-only candidate and UI's immutable core declaration.
-          if [ "$core_version" != "0.3.3" ] || [ "$ui_version" != "0.2.0" ] ||
+          if [ "$core_version" != "0.4.0" ] || [ "$ui_version" != "0.2.0" ] ||
              ! grep -Fq '"lampclaw/minimoon@0.3.0"' ui/moon.mod; then
-            echo "CI handoff requires the reviewed core 0.3.3 / UI 0.2.0 pair and UI core 0.3.0 dependency" >&2
+            echo "CI handoff requires the reviewed core 0.4.0 / UI 0.2.0 pair and UI core 0.3.0 dependency" >&2
             exit 1
           fi
           moon_version="$(moon version --all)"

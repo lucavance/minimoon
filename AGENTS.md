@@ -159,14 +159,14 @@ the user explicitly authorizes that action.
   whitespace and trailing commas when the exact formatting is not the behavior
   under test.
 
-- The current toolchain is `moon 0.1.20261117` with `moonc v0.10.21+06da1ed44`
-  and `moonrun 0.1.20261117`. CI pins that official prebuilt release and checks
+- The current toolchain is `moon 0.1.20261119` with `moonc v0.10.22+124d61d05`
+  and `moonrun 0.1.20261119`. CI pins that official prebuilt release and checks
   both archive SHA-256 values and all exact tool versions. The repository targets
   this current MoonBit release; older compatibility jobs are not maintained.
   `moon check` writes `.mbti` files by default, so read-only checks use
   `--no-mbti`; `moon info` remains the explicit interface step. Rust is not
   required. JavaScript tooling requires Node `>=26.13.1`; global `vp 1.7.0`
-  manages Bun `1.4.4`. The repository and Starters generated from current source
+  manages Bun `1.4.5`. The repository and Starters generated from current source
   select Node `26` through `devEngines.runtime`; CI pins `26.13.1`.
   No `.node-version` is committed or generated. Updating the toolchain pin requires review and
   regeneration/validation of affected artifacts.
@@ -176,7 +176,7 @@ the user explicitly authorizes that action.
   deprecated by this compiler. Keep generated sources on the same syntax.
   The aggregate gate requires `moon check` to be warning-free.
 
-- The current source pair is core `0.3.3` / UI `0.2.0`, with Contract 11,
+- The current source pair is core `0.4.0` / UI `0.2.0`, with Contract 11,
   runtime ABI 13 and renderer protocol 9. Registry availability is recorded
   in [project status](docs/project_status.md#current-published-package-availability).
   Current source uses async `0.22.9`, x `0.5.7`, UI cmark `0.4.17` and explicit

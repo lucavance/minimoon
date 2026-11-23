@@ -69,9 +69,9 @@ consumer gates for another pair.
 
 ## Toolchain compatibility
 
-Current source, carrying core `0.3.3` / UI `0.2.0` version metadata, targets
-`moon 0.1.20261117` with
-`moonc v0.10.21+06da1ed44` and `moonrun 0.1.20261117`. CI pins the official
+Current source, carrying core `0.4.0` / UI `0.2.0` version metadata, targets
+`moon 0.1.20261119` with
+`moonc v0.10.22+124d61d05` and `moonrun 0.1.20261119`. CI pins the official
 prebuilt release, verifies both archive SHA-256 values and all exact tool
 versions, and does not maintain older MoonBit compatibility jobs. No Rust is
 required. Direct dependencies are
@@ -94,7 +94,7 @@ delegation; repository compiler diagnostics still pass `--deny-warn`.
 Application imports remain on the declared `moonbitlang/async` packages.
 
 Repository and generated-starter JavaScript tooling require Node `>=26.13.1`.
-Current source uses global `vp 1.7.0` to manage pinned Bun `1.4.4`;
+Current source uses global `vp 1.7.0` to manage pinned Bun `1.4.5`;
 `devEngines.runtime` selects the Node `26` series without adding `.node-version`.
 CI pins Node `26.13.1` for reproducible validation.
 Update CI, the package consumer gate, starter guidance and compatibility notes
@@ -193,7 +193,7 @@ checks use `vp run --no-cache <task>`. Preserve the native MoonBit build pipelin
 Vite+ built-ins `vp build`, `vp test` and `vp check` do not run Minimoon tasks.
 Bun remains the package-manager/runtime backend and `bun.lock` remains tracked.
 Internal Bun tools execute through the shared launcher using
-`vp env exec bun <arguments>` with process-local `VP_BUN_VERSION=1.4.4`.
+`vp env exec bun <arguments>` with process-local `VP_BUN_VERSION=1.4.5`.
 Bun management must be enabled (`vp env on bun`); the direct managed launch
 preserves process termination and cancellation. The stylesheet adapter uses
 `vp node` because weapp-tailwindcss requires Node's `findPackageJSON`.
@@ -226,7 +226,7 @@ and regenerate all host output for protocol 9.
 4. Update an existing application's `package.json` to the current style
    versions above, set `engines.node: ">=26.13.1"` and the PostCSS override, and set
    `devEngines.runtime` to `{ "name": "node", "version": "26" }` alongside
-   `devEngines.packageManager: { "name": "bun", "version": "1.4.4" }`. Run
+   `devEngines.packageManager: { "name": "bun", "version": "1.4.5" }`. Run
    `vp install` to update its lockfile. Rebuilding does not rewrite an existing
    manifest. Subsequent reproducible installs use `vp install --frozen-lockfile`.
 5. Apply explicit package qualification and public derived-method extensions

@@ -24,6 +24,7 @@ fn usage() -> String {
   (
     #|Usage:
     #|  minimoon --version
+    #|  minimoon doctor [appDir|config.json] [--json]
     #|  minimoon init <appDir> [--name <app_name>] [--template starter] [--minimoon-root <path>]
     #|  minimoon build [appDir|miniapp.minimoon.json] [--mode dev|release]
     #|  minimoon build --config <miniapp.minimoon.json> [--mode dev|release]
