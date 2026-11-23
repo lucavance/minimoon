@@ -13,7 +13,7 @@ async fn run_replay(
     let dist = if @fs.exists(join_path(directory, "app.json")) {
       directory
     } else {
-      let config = resolve_config_path(cwd, Some(app))
+      let config = lookup_config_path(cwd, Some(app))
       let layout = @miniapp_tooling.watch_layout(config)
       join_path(layout.app_root, layout.dist)
     }

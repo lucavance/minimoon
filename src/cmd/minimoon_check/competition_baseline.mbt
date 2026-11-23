@@ -9,6 +9,9 @@ async fn competition_checkout(
 ) -> String {
   let archive = join(temp, revision + ".zip")
   let checkout = join(temp, revision)
+  if @fs.exists(checkout) {
+    return checkout
+  }
   run(root, "Read frozen source " + revision, "git", [
     "archive", "--format=zip", "-o", archive, revision,
   ])

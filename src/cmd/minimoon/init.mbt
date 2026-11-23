@@ -1,5 +1,13 @@
 ///|
 async fn resolve_config_path(cwd : String, target : String?) -> String {
+  lookup_config_path(cwd, target) catch {
+    Failure(message) => fail(message)
+    error => raise error
+  }
+}
+
+///|
+async fn lookup_config_path(cwd : String, target : String?) -> String {
   let source = match target {
     Some(value) => resolve_from(cwd, value)
     None => join_path(cwd, "miniapp.minimoon.json")
@@ -9,20 +17,23 @@ async fn resolve_config_path(cwd : String, target : String?) -> String {
       Directory => {
         let config = join_path(source, "miniapp.minimoon.json")
         if !@fs.exists(config) {
-          fail(
+          raise Failure(
             "app directory does not contain miniapp.minimoon.json: " + source,
           )
         }
         config
       }
       Regular => source
-      _ => fail("build target is not a file or directory: " + source)
+      _ => raise Failure("build target is not a file or directory: " + source)
     }
   } else {
     match target {
-      Some(_) => fail("config path or app directory does not exist: " + source)
+      Some(_) =>
+        raise Failure("config path or app directory does not exist: " + source)
       None =>
-        fail("miniapp.minimoon.json was not found in current directory: " + cwd)
+        raise Failure(
+          "miniapp.minimoon.json was not found in current directory: " + cwd,
+        )
     }
   }
 }

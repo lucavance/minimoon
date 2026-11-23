@@ -62,6 +62,10 @@ async fn competition_replays(
       @host_validation.native_reference_page(),
     )
   }
+  let frozen = join(
+    competition_checkout(root, temp, competition_baseline),
+    workbench + "/dist",
+  )
   let comparisons : Array[Json] = []
   for
     name in [
@@ -70,10 +74,17 @@ async fn competition_replays(
     let scenario = join(root, workbench + "/scenarios/" + name + ".json")
     let actual = replay_report(executable, join(root, workbench), scenario)
     let reference = replay_report(executable, native, scenario)
-    guard json_field(actual, "checks") == json_field(reference, "checks") else {
+    let baseline = replay_report(executable, frozen, scenario)
+    guard json_field(actual, "checks") == json_field(reference, "checks") &&
+      json_field(actual, "checks") == json_field(baseline, "checks") else {
       raise Failure("logical replay mismatch: " + name)
     }
-    for (label, result) in [("candidate", actual), ("native", reference)] {
+    for
+      (label, result) in [
+        ("candidate", actual),
+        ("baseline", baseline),
+        ("native", reference),
+      ] {
       write_ui_consumer_file(
         reports,
         label + "-" + name + ".json",
@@ -83,6 +94,8 @@ async fn competition_replays(
     comparisons.push({
       "scenario": Json::string(name),
       "candidateWrites": json_field(actual, "writes"),
+      "baselineWrites": json_field(baseline, "writes"),
+      "baselineBytes": json_field(baseline, "bytes"),
       "nativeWrites": json_field(reference, "writes"),
       "candidateBytes": json_field(actual, "bytes"),
       "nativeBytes": json_field(reference, "bytes"),
@@ -254,6 +267,24 @@ async fn packaged_replay_gate(
   let first = replay_report(executable, app, scenario)
   guard first == replay_report(executable, app, scenario) else {
     raise Failure("archive replay changed on repetition")
+  }
+  let from_guest = "guest.json"
+  write_ui_consumer_file(
+    app,
+    from_guest,
+    (
+      #|{"schemaVersion":1,"page":"pages/archive_demo/archive_demo","steps":[{"op":"load","input":{}},{"op":"assert","check":"text","text":"访客","expected":true}]}
+    ),
+  )
+  ignore(replay_report(executable, app, join(app, from_guest)))
+  let (code, output, _) = @toolchain.collect_output(
+    executable,
+    ["replay", join(app, "missing-app"), scenario, "--json"],
+    cwd=app,
+  )
+  let failure = json_field(@json.parse(output.text()), "failure")
+  guard code != 0 && json_string(failure, "op") == "setup" else {
+    raise Failure("missing replay app must produce a JSON setup error")
   }
   let distribution = Path::dirname(app).to_string()
   let replay_app = join(distribution, "workbench-replay")
