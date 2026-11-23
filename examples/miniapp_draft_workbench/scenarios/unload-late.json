@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "page": "pages/draft_editor/draft_editor",
+  "steps": [
+    {
+      "op": "load",
+      "input": {
+        "from": "replay"
+      }
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": "草稿甲"
+      }
+    },
+    {
+      "op": "event",
+      "kind": "tap",
+      "key": "draft_editor/notes"
+    },
+    {
+      "op": "event",
+      "kind": "tap",
+      "key": "draft_editor/page-send"
+    },
+    {
+      "op": "assert",
+      "check": "calls",
+      "method": "request",
+      "expected": 1
+    },
+    {
+      "op": "lifecycle",
+      "hook": "onUnload"
+    },
+    {
+      "op": "assert",
+      "check": "aborted",
+      "method": "request",
+      "expected": true
+    },
+    {
+      "op": "complete",
+      "method": "request",
+      "index": 0,
+      "outcome": "success",
+      "result": {
+        "statusCode": 200,
+        "data": {
+          "json": {
+            "title": "草稿甲",
+            "note": "笔记"
+          },
+          "origin": "test"
+        }
+      }
+    },
+    {
+      "op": "assert",
+      "check": "writesAfterUnload",
+      "expected": 0
+    }
+  ]
+}

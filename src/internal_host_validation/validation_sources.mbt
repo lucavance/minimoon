@@ -836,7 +836,7 @@ pub fn navigation_host_smoke_source() -> String {
     #|dispatch(probeDefinition, probe, "request_lifecycle/name", { value: "Retained lifecycle marker" })
     #|if (!JSON.stringify(probe.data).includes("Retained lifecycle marker")) throw new Error("probe did not increment before navigation")
     #|dispatch(probeDefinition, probe, "request_lifecycle/open-editor")
-    #|assertLastCall("navigateTo", { url: "/pages/draft_editor/draft_editor?from=request_lifecycle" })
+    #|assertLastCall("navigateTo", { url: "/pages/draft_editor/draft_editor?from=request_lifecycle&mode=resume" })
     #|probeDefinition.onHide.call(probe)
     #|const details = start(detailsDefinition, { from: "request_lifecycle" })
     #|dispatch(detailsDefinition, details, "Back")
@@ -866,7 +866,7 @@ pub fn navigation_host_smoke_source() -> String {
     #|dispatch(probeDefinition, probe, "request_lifecycle/back")
     #|assertLastCall("switchTab", { url: "/pages/workbench/workbench" })
     #|dispatch(probeDefinition, probe, "request_lifecycle/replace-editor")
-    #|assertLastCall("redirectTo", { url: "/pages/draft_editor/draft_editor?from=redirect" })
+    #|assertLastCall("redirectTo", { url: "/pages/draft_editor/draft_editor?from=redirect&mode=resume" })
     #|probeDefinition.onUnload.call(probe)
     #|pageStack.length = 0
     #|const firstLab = start(labDefinition, { instance: "first" })

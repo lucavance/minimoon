@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "page": "pages/draft_editor/draft_editor",
+  "steps": [
+    {
+      "op": "load",
+      "input": {
+        "from": "replay"
+      }
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": "草稿甲"
+      }
+    },
+    {
+      "op": "event",
+      "kind": "tap",
+      "key": "draft_editor/save-draft"
+    },
+    {
+      "op": "assert",
+      "check": "calls",
+      "method": "setStorage",
+      "expected": 1
+    },
+    {
+      "op": "complete",
+      "method": "setStorage",
+      "index": 0,
+      "outcome": "fail",
+      "result": {
+        "errMsg": "quota"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "text",
+      "text": "本地写入失败",
+      "expected": true
+    },
+    {
+      "op": "event",
+      "kind": "tap",
+      "key": "draft_editor/save-draft"
+    },
+    {
+      "op": "assert",
+      "check": "calls",
+      "method": "setStorage",
+      "expected": 2
+    },
+    {
+      "op": "complete",
+      "method": "setStorage",
+      "index": 1,
+      "outcome": "success",
+      "result": {}
+    },
+    {
+      "op": "assert",
+      "check": "text",
+      "text": "当前内容已保存到本地",
+      "expected": true
+    }
+  ]
+}

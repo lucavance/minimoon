@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "page": "pages/runtime_lab/runtime_lab",
+  "steps": [
+    {
+      "op": "load"
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "dynamic/name",
+      "detail": {
+        "value": "光标保持"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "keys",
+      "key": "dynamic/name",
+      "expected": [
+        "k:focus-probe",
+        "k:a",
+        "k:b",
+        "k:c"
+      ]
+    },
+    {
+      "op": "event",
+      "kind": "tap",
+      "key": "dynamic/arm-focused-reorder"
+    },
+    {
+      "op": "advance",
+      "ms": 10000
+    },
+    {
+      "op": "assert",
+      "check": "keys",
+      "key": "dynamic/name",
+      "expected": [
+        "k:focus-probe",
+        "k:c",
+        "k:a",
+        "k:b"
+      ]
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "dynamic/name",
+      "expected": "光标保持"
+    }
+  ]
+}

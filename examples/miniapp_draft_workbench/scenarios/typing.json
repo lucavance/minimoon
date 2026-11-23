@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "page": "pages/draft_editor/draft_editor",
+  "steps": [
+    {
+      "op": "load",
+      "input": {
+        "from": "replay"
+      }
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": "草"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "draft_editor/draft-title",
+      "expected": "草"
+    },
+    {
+      "op": "assert",
+      "check": "inputWrites",
+      "key": "draft_editor/draft-title",
+      "expected": [
+        "props.value"
+      ]
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": "草稿"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "draft_editor/draft-title",
+      "expected": "草稿"
+    },
+    {
+      "op": "assert",
+      "check": "inputWrites",
+      "key": "draft_editor/draft-title",
+      "expected": [
+        "props.value"
+      ]
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": "草稿甲"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "draft_editor/draft-title",
+      "expected": "草稿甲"
+    },
+    {
+      "op": "assert",
+      "check": "inputWrites",
+      "key": "draft_editor/draft-title",
+      "expected": [
+        "props.value"
+      ]
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": "草甲"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "draft_editor/draft-title",
+      "expected": "草甲"
+    },
+    {
+      "op": "assert",
+      "check": "inputWrites",
+      "key": "draft_editor/draft-title",
+      "expected": [
+        "props.value"
+      ]
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-title",
+      "detail": {
+        "value": ""
+      }
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "draft_editor/draft-title",
+      "expected": ""
+    },
+    {
+      "op": "assert",
+      "check": "inputWrites",
+      "key": "draft_editor/draft-title",
+      "expected": [
+        "props.value"
+      ]
+    },
+    {
+      "op": "event",
+      "kind": "input",
+      "key": "draft_editor/draft-note",
+      "detail": {
+        "value": "中文输入"
+      }
+    },
+    {
+      "op": "assert",
+      "check": "controlValue",
+      "key": "draft_editor/draft-note",
+      "expected": "中文输入"
+    },
+    {
+      "op": "assert",
+      "check": "inputWrites",
+      "key": "draft_editor/draft-note",
+      "expected": [
+        "props.value"
+      ]
+    }
+  ]
+}

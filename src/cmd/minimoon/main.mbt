@@ -81,6 +81,15 @@ async fn main {
     "minimoon",
     subcommands=[
       Command(
+        "replay",
+        positionals=[
+          PositionArg("target", about="Built MiniApp directory."),
+          PositionArg("scenario", about="Versioned JSON scenario."),
+        ],
+        flags=[FlagArg("json", about="Print the complete trace.")],
+        about="Replay page interactions against generated CommonJS in a deterministic mock host.",
+      ),
+      Command(
         "upgrade",
         positionals=[
           PositionArg("target", about="Starter application directory."),
@@ -159,7 +168,7 @@ async fn main {
         options=[
           OptionArg(
             "suite",
-            about="static, docs, metrics, quality, api, codegen, generator, host, coverage, candidate, release, or perf.",
+            about="static, docs, metrics, quality, api, codegen, generator, host, replay, coverage, candidate, release, or perf.",
           ),
         ],
         about="Run native Minimoon validation suites.",
@@ -216,6 +225,13 @@ async fn main {
     return
   }
   match command {
+    "replay" =>
+      run_replay(
+        cwd,
+        match_value(matches.values, "target"),
+        match_value(matches.values, "scenario"),
+        raw_args.contains("--json"),
+      )
     "upgrade" =>
       run_upgrade(
         cwd,

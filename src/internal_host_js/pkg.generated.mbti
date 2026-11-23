@@ -12,6 +12,8 @@ pub fn host_smoke_source(Array[String], inputs? : Array[@json.Json]) -> String
 
 pub fn native_tab_host_source(Array[String], Array[String], dist_dir? : String) -> String
 
+pub fn replay_source() -> String
+
 pub fn shared_host_bridge(application? : Bool, tab_routes? : Array[String]) -> String
 
 pub fn shared_protocol_bridge() -> String
