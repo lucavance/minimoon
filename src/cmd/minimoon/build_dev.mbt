@@ -86,6 +86,7 @@ async fn run_dev(cwd : String, target : String?, debounce_ms : Int32) -> Unit {
     },
   )
   dev_log("minimoon dev watching " + relative_to(app_dir, cwd))
+  let session = @build.DevSession::new()
   let build_number = Ref(0)
   let build_once = async fn(changed : Array[String]) {
     build_number.val = build_number.val + 1
@@ -96,13 +97,22 @@ async fn run_dev(cwd : String, target : String?, debounce_ms : Int32) -> Unit {
       dev_log(label + " initial")
     }
     let result = try {
-      let _ = @build.build(cwd, config_path, "dev")
+      let _ = @build.build_session(
+        cwd,
+        config_path,
+        "dev",
+        Some(session),
+        changed,
+      )
       None
     } catch {
       error => Some("\{error}")
     }
     match result {
-      Some(error) => dev_log(label + " failed\n" + error)
+      Some(error) => {
+        session.invalidate()
+        dev_log(label + " failed\n" + error)
+      }
       None => dev_log(label + " ready")
     }
   }

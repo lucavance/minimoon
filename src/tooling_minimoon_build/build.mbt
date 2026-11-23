@@ -152,7 +152,12 @@ async fn run_checked(
 
 ///|
 pub async fn generate_tailwind(loaded : Json) -> Unit {
-  let config_path = string(loaded, "configPath")
+  compile_styles(StylesheetBuild::from_generated(loaded))
+}
+
+///|
+async fn compile_styles(style : StylesheetBuild) -> Unit {
+  let config_path = style.config
   let app_dir = Path::dirname(config_path).to_string()
   let temp_root = join(app_dir, ".minimoon-tmp")
   if @fs.exists(temp_root) {
@@ -162,7 +167,7 @@ pub async fn generate_tailwind(loaded : Json) -> Unit {
   let temp_dir = join(temp_root, "tailwind")
   defer cleanup_build_transaction(temp_root)
   @fs.mkdir(temp_dir, permission=0o700, recursive=true)
-  let input = string(loaded, "tailwindInputAbs")
+  let input = style.input
   let resolved_input = join(
     Path::dirname(input).to_string(),
     ".minimoon-tailwind-input.css",
@@ -193,9 +198,6 @@ pub async fn generate_tailwind(loaded : Json) -> Unit {
   })
   defer cleanup_build_transaction(resolved_input)
   write(adapter, adapter_source())
-  let routes = array(field(loaded, "appMetadata"), "pages").map(page => {
-    field(page, "route")
-  })
   let result = try {
     run_checked(
       join(node_root, "node_modules/.bin/tailwindcss"),
@@ -210,23 +212,23 @@ pub async fn generate_tailwind(loaded : Json) -> Unit {
         adapter,
         raw_css,
         input,
-        string(loaded, "sourceWxssAbs"),
-        string(loaded, "distDirAbs"),
-        Json::array(routes).stringify(),
+        style.source,
+        style.dist,
+        Json::array(style.routes).stringify(),
       ],
       node_root,
       "weapp-tailwindcss conversion",
     )
-    let theme = string(loaded, "componentTheme")
-    let resources_css = string(loaded, "resourcesWxss")
+    let theme = style.theme
+    let resources_css = style.resources
     if theme != "" || resources_css != "" {
       let theme_css = if theme == "" {
         ""
       } else {
         @miniapp_tooling.component_theme_css(theme)
       }
-      let source_wxss = string(loaded, "sourceWxssAbs")
-      let dist_wxss = join(string(loaded, "distDirAbs"), "app.wxss")
+      let source_wxss = style.source
+      let dist_wxss = join(style.dist, "app.wxss")
       let generated_css = @fs.read_file(source_wxss).text()
       let themed_css = resources_css + theme_css + generated_css
       write(source_wxss, themed_css)
@@ -247,6 +249,17 @@ pub async fn build(
   root : String,
   config_path : String,
   mode : String,
+) -> String {
+  build_session(root, config_path, mode, None, [])
+}
+
+///|
+pub async fn build_session(
+  root : String,
+  config_path : String,
+  mode : String,
+  session : DevSession?,
+  changed : Array[String],
 ) -> String {
   let config_file = if Path::is_absolute(config_path) {
     Path::normalize(config_path).to_string()
@@ -275,6 +288,57 @@ pub async fn build(
   let transaction = new_build_transaction(base)
   let preserve_backup = Ref(false)
   errdefer (if !preserve_backup.val { cleanup_build_transaction(transaction) })
+  if mode == "dev" && session is Some(state) && state.previous is Some(previous) {
+    state.previous = None
+    if previous.style.config == config_file &&
+      !changed.is_empty() &&
+      changed.all(path => {
+        path.has_suffix(".css") || join(app_root, path) == previous.style.input
+      }) &&
+      previous.valid() {
+      let attempt = try {
+        let style = previous.style
+        let staging = join(transaction, "styles")
+        @fs.mkdir(staging, permission=0o700)
+        let staged = {
+          ..style,
+          source: join(transaction, "source.wxss"),
+          dist: staging,
+          routes: [],
+        }
+        compile_styles(staged)
+        let css = join(style.dist, "app.wxss")
+        let entries = [{ staged: join(staging, "app.wxss"), target: css, }]
+        if css != style.source {
+          entries.push({ staged: staged.source, target: style.source, })
+        }
+        for entry in entries {
+          @miniapp_tooling.validate_output_path(
+            app_root,
+            Path::relative(entry.target, base=app_root).to_string(),
+            false,
+          )
+        }
+        promote_build_outputs(entries, join(transaction, "backup"))
+        state.remember(style)
+        cleanup_build_transaction(transaction)
+        println("minimoon dev styles: reused generated pages and runtime")
+        Ok(style.dist)
+      } catch {
+        error => Err(error)
+      }
+      match attempt {
+        Ok(dist) => return dist
+        Err(error) => {
+          if error is BuildRecoveryError(_) {
+            preserve_backup.val = true
+          }
+          @miniapp_tooling.write_build_failure(config_file, "\{error}")
+          raise error
+        }
+      }
+    }
+  }
   let diagnostics_file = join(app_root, "generated/diagnostics.json")
   // Diagnostics describe this attempt independently of committed artifacts.
   // Clearing under the lock avoids stale errors and preserves repeated precise
@@ -326,6 +390,14 @@ pub async fn build(
   }
   cleanup_build_transaction(transaction)
   let dist = string(generated, "distDirFinalAbs")
+  if session is Some(state) && mode == "dev" {
+    state.remember({
+      ..StylesheetBuild::from_generated(generated),
+      source: string(generated, "sourceWxssFinalAbs"),
+      dist,
+      routes: [],
+    })
+  }
   println(
     "MiniApp " +
     string(generated, "name", fallback="app") +

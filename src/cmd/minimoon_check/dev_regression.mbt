@@ -83,6 +83,8 @@ async fn dev_regression_gate(root : String, executable : String) -> Unit {
     )
     watch_wait(log, "build #2 ready")
     require_text(app, "output/mini app/app.wxss", "#234567")
+    let runtime = join(app, "output/mini app/minimoon.runtime.js")
+    let compiled = @fs.mtime(runtime)
     let build = Ref(2)
     let finish = async fn(status : String) {
       build.val += 1
@@ -102,6 +104,22 @@ async fn dev_regression_gate(root : String, executable : String) -> Unit {
     )
     finish("ready")
     require_text(app, "output/mini app/app.wxss", "#345678")
+    guard @fs.mtime(runtime) == compiled else {
+      raise Failure("stylesheet edit recompiled the runtime")
+    }
+    let stylesheet = @fs.read_file(join(app, "styles/compiled.wxss")).text()
+    let wxml = @fs.read_file(join(app, "output/mini app/pages/home/home.wxml")).text()
+    run(app, "Compare clean dev build with stylesheet-only build", executable, [
+      "build", selected, "--mode", "dev",
+    ])
+    guard stylesheet ==
+      @fs.read_file(join(app, "output/mini app/app.wxss")).text() &&
+      wxml ==
+      @fs.read_file(join(app, "output/mini app/pages/home/home.wxml")).text() else {
+      raise Failure(
+        "stylesheet-only output differs from a complete development build",
+      )
+    }
     write_config("{ broken")
     finish("failed")
     fields["distDir"] = Json::string("dist")
