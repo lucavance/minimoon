@@ -38,8 +38,8 @@
 
 ## 开始之前
 
-准备 `moon 0.1.20261119`／`moonc v0.10.22+124d61d05`、Node `>=26.13.1`、
-全局 `vp 1.7.0`（当前源码环境），以及支持 Skyline 的微信开发者工具。
+准备 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`、Node `>=26.13.1`、
+全局 `vp 1.8.0`（当前源码环境），以及支持 Skyline 的微信开发者工具。
 `vp` 管理 Node 和内部使用的 Bun `1.4.5`，无需单独安装 Bun。
 [环境说明](docs/guides/miniapp_quickstart.md#prerequisites)（英文）包含版本检查与可选的 Git 源码流程。
 

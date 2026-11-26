@@ -25,7 +25,7 @@ fn validate_tab_items(items : Array[TabItem]) -> Unit {
     guard !keys.contains(item.key) else {
       abort("duplicate tab key: " + item.key)
     }
-    keys.add(item.key)
+    keys.insert(item.key)
   }
 }
 

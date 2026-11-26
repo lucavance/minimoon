@@ -13,7 +13,6 @@ import {
   "moonbitlang/core/argparse",
   "moonbitlang/core/json",
   "moonbitlang/x/path",
-  "moonbitlang/x/sys",
 }
 
 supported_targets = "native"

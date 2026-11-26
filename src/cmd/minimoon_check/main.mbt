@@ -83,7 +83,7 @@ async fn main {
       ["--internal-check-worker", ..args[1:]],
     )
     if code != 0 {
-      @sys.exit(if code < 0 { 128 - code } else { code })
+      @env.exit(if code < 0 { 128 - code } else { code })
     }
   }
 }

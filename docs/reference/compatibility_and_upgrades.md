@@ -70,12 +70,12 @@ consumer gates for another pair.
 ## Toolchain compatibility
 
 Current source, carrying core `0.4.0` / UI `0.2.0` version metadata, targets
-`moon 0.1.20261119` with
-`moonc v0.10.22+124d61d05` and `moonrun 0.1.20261119`. CI pins the official
+`moon 0.1.20261126` with
+`moonc v1.0.0-rc1+3c0520448` and `moonrun 0.1.20261126`. CI pins the official
 prebuilt release, verifies both archive SHA-256 values and all exact tool
 versions, and does not maintain older MoonBit compatibility jobs. No Rust is
 required. Direct dependencies are
-`moonbitlang/async@0.22.9` and `moonbitlang/x@0.5.7`.
+`moonbitlang/async@0.22.10` and `moonbitlang/x@0.5.8`.
 Source UI metadata explicitly constrains `moonbit-community/ucd@0.5.2` for cmark/charclass;
 cmark is `0.4.17`; casefold `0.1.7` and charclass `0.1.4` are unchanged.
 
@@ -94,7 +94,7 @@ delegation; repository compiler diagnostics still pass `--deny-warn`.
 Application imports remain on the declared `moonbitlang/async` packages.
 
 Repository and generated-starter JavaScript tooling require Node `>=26.13.1`.
-Current source uses global `vp 1.7.0` to manage pinned Bun `1.4.5`;
+Current source uses global `vp 1.8.0` to manage pinned Bun `1.4.5`;
 `devEngines.runtime` selects the Node `26` series without adding `.node-version`.
 CI pins Node `26.13.1` for reproducible validation.
 Update CI, the package consumer gate, starter guidance and compatibility notes
@@ -183,7 +183,7 @@ vulnerable upstream `picomatch` package. The
 records the withdrawal of the former `braces` advisory.
 
 Only the repository needs `acorn 8.19.0` and `eslint-scope 9.1.2` for validation.
-Use `vp 1.7.0` for current source. Follow the
+Use `vp 1.8.0` for current source. Follow the
 [quickstart](../guides/miniapp_quickstart.md#prerequisites); separate Bun and
 local `vite-plus`, Vite or Vitest packages are unnecessary. The
 missing-local-`vite-plus` notice is expected.
@@ -214,7 +214,7 @@ and regenerate all host output for protocol 9.
    [UI changelog](https://github.com/lucavance/minimoon/blob/main/ui/CHANGELOG.md)
    when applicable, and [publication status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
    Use the source workflow if the target versions are not available yet.
-2. Use the current MoonBit release above and global `vp 1.7.0`.
+2. Use the current MoonBit release above and global `vp 1.8.0`.
    After registry availability is recorded, install
    `moon install lampclaw/minimoon/cmd/minimoon@0.3.3`. Before publication, use the
    [source workflow](../guides/miniapp_quickstart.md#create-from-the-current-source).

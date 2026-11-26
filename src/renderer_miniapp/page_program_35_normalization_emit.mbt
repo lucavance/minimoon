@@ -85,7 +85,7 @@ fn[Msg] checked_normalize_keyed_children(
     if keys.contains(key) {
       return Err("duplicate MiniApp render sibling key: " + key)
     }
-    keys.add(key)
+    keys.insert(key)
     match
       checked_normalize_node(
         child.node(),
@@ -113,7 +113,7 @@ fn[Msg] checked_normalize_node(
     @ui.Retained(node_id, child) => {
       let key = retained_cache_key(node_id, path)
       cache_children.push(key)
-      context.reached.add(key)
+      context.reached.insert(key)
       match context.updates.get(key) {
         Some(entry) => {
           context.cache_hits.val += 1

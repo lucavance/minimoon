@@ -38,7 +38,7 @@ fn resize_sizes(
       pane.minimum <= pane.maximum else {
       abort("resizable pane keys and constraints are invalid")
     }
-    keys.add(pane.key)
+    keys.insert(pane.key)
     minimum += pane.minimum
     maximum += pane.maximum
   }

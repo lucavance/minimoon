@@ -54,7 +54,7 @@ fn[Msg] checked_tree_props(
     if names.contains(attr.name) {
       return Err("duplicate MiniApp render attribute: " + attr.name)
     }
-    names.add(attr.name)
+    names.insert(attr.name)
     if !supported_tree_attr(tag, attr.name) {
       return Err("unsupported MiniApp render attribute: " + attr.name)
     }

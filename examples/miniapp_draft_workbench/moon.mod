@@ -4,7 +4,7 @@ version = "0.2.0"
 
 import {
   "lampclaw/minimoon@0.4.0",
-  "moonbitlang/async@0.22.9",
+  "moonbitlang/async@0.22.10",
 }
 
 readme = "README.md"

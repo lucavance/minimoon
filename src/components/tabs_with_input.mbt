@@ -27,7 +27,7 @@ fn[Input] validate_tab_items_with_input(
     guard !keys.contains(item.key) else {
       abort("duplicate tab key: " + item.key)
     }
-    keys.add(item.key)
+    keys.insert(item.key)
   }
 }
 

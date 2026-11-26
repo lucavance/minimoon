@@ -142,7 +142,7 @@ pub fn menubar_controlled(
     guard group.key != "" && !keys.contains(group.key) else {
       abort("menubar keys must be unique and nonempty")
     }
-    keys.add(group.key)
+    keys.insert(group.key)
   }
   stack(
     groups.map(group => {

@@ -138,7 +138,7 @@ pub fn measure_nodes(
         "measure_nodes requires unique nonempty alphanumeric, underscore or hyphen IDs",
       )
     }
-    seen.add(id)
+    seen.insert(id)
     requested.push(id)
   }
   host_effect(

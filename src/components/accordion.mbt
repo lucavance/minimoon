@@ -25,7 +25,7 @@ fn validate_accordion_items(items : Array[AccordionItem]) -> Unit {
     guard !keys.contains(item.key) else {
       abort("duplicate accordion item key: " + item.key)
     }
-    keys.add(item.key)
+    keys.insert(item.key)
   }
 }
 

@@ -46,7 +46,7 @@ fn resource_config_issues(raw : Json) -> Array[(String, String)] {
                     (pointer + "/package", "duplicate resource provider"),
                   )
                 }
-                packages.add(package_path)
+                packages.insert(package_path)
               }
               _ =>
                 issues.push(
@@ -247,7 +247,7 @@ async fn compile_resources(app_root : String, raw : Json) -> Json {
         guard !bundle_ids.contains(id) else {
           raise Failure::Failure("duplicate resource bundle id: " + id)
         }
-        bundle_ids.add(id)
+        bundle_ids.insert(id)
         let wxss = string(bundle, "wxss")
         if wxss != "" {
           styles.push(wxss)

@@ -52,7 +52,7 @@ async fn run_replay(
     }
   }
   if code != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
 }
 
@@ -82,5 +82,5 @@ fn replay_setup_error(message : String, json~ : Bool) -> Unit {
   } else {
     println("minimoon replay: " + message)
   }
-  @sys.exit(1)
+  @env.exit(1)
 }

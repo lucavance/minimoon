@@ -23,7 +23,7 @@ fn diff_keyed_children(
     match tree_child_identity(child) {
       Some(identity) => {
         next_indices[identity] = next_ids.length()
-        next_id_set.add(identity)
+        next_id_set.insert(identity)
         next_ids.push(identity)
       }
       None => return false
@@ -51,7 +51,7 @@ fn diff_keyed_children(
   let keep : Set[String] = Set([])
   let (keep_identities, _) = keyed_lis_identities_with_work(working, next_ids)
   for identity in keep_identities {
-    keep.add(identity)
+    keep.insert(identity)
   }
   let moved : Set[String] = Set([])
   let inserted : Set[String] = Set([])
@@ -79,7 +79,7 @@ fn diff_keyed_children(
         ]),
       )
       working.insert(anchor, identity)
-      inserted.add(identity)
+      inserted.insert(identity)
       reindex_string_positions(working, working_positions, anchor)
     } else if !keep.contains(identity) {
       // MoveTreeChild removes first, so an anchor to the right shifts left.
@@ -102,7 +102,7 @@ fn diff_keyed_children(
       )
       let value = working.remove(current)
       working.insert(destination, value)
-      moved.add(identity)
+      moved.insert(identity)
       let start = if current < destination { current } else { destination }
       reindex_string_positions(working, working_positions, start)
     }

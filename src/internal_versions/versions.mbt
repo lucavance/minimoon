@@ -19,13 +19,19 @@ pub fn renderer_protocol_version() -> Int32 {
 }
 
 ///|
-pub let moon_version = "0.1.20261119 (738607b 2026-11-19)"
+pub let moon_release = "1.0.0-rc1+3c0520448"
 
 ///|
-pub let moonc_version = "v0.10.22+124d61d05 (2026-11-19)"
+pub let moon_version = "0.1.20261126 (ccd306a 2026-11-26)"
+
+///|
+pub let moonc_version = "v1.0.0-rc1+3c0520448 (2026-11-26)"
+
+///|
+pub let vp_version = "1.8.0"
 
 ///|
 pub let bun_version = "1.4.5"
 
 ///|
-pub let weapp_tailwindcss_version = "5.7.6"
+pub let weapp_tailwindcss_version = "5.7.8"

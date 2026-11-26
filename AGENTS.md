@@ -115,7 +115,7 @@ Before starting a task:
 4. Inspect the relevant source, tests, generated artifacts, and documentation
    before proposing or implementing a change.
 
-Install global `vp 1.7.0` and initialize its managed environment
+Install global `vp 1.8.0` and initialize its managed environment
 as documented in `docs/guides/miniapp_quickstart.md`. For a fresh checkout,
 prepare the pinned environment with:
 
@@ -159,13 +159,13 @@ the user explicitly authorizes that action.
   whitespace and trailing commas when the exact formatting is not the behavior
   under test.
 
-- The current toolchain is `moon 0.1.20261119` with `moonc v0.10.22+124d61d05`
-  and `moonrun 0.1.20261119`. CI pins that official prebuilt release and checks
+- The current toolchain is `moon 0.1.20261126` with `moonc v1.0.0-rc1+3c0520448`
+  and `moonrun 0.1.20261126`. CI pins that official prebuilt release and checks
   both archive SHA-256 values and all exact tool versions. The repository targets
   this current MoonBit release; older compatibility jobs are not maintained.
   `moon check` writes `.mbti` files by default, so read-only checks use
   `--no-mbti`; `moon info` remains the explicit interface step. Rust is not
-  required. JavaScript tooling requires Node `>=26.13.1`; global `vp 1.7.0`
+  required. JavaScript tooling requires Node `>=26.13.1`; global `vp 1.8.0`
   manages Bun `1.4.5`. The repository and Starters generated from current source
   select Node `26` through `devEngines.runtime`; CI pins `26.13.1`.
   No `.node-version` is committed or generated. Updating the toolchain pin requires review and
@@ -179,9 +179,9 @@ the user explicitly authorizes that action.
 - The current source pair is core `0.4.0` / UI `0.2.0`, with Contract 11,
   runtime ABI 13 and renderer protocol 9. Registry availability is recorded
   in [project status](docs/project_status.md#current-published-package-availability).
-  Current source uses async `0.22.9`, x `0.5.7`, UI cmark `0.4.17` and explicit
+  Current source uses async `0.22.10`, x `0.5.8`, UI cmark `0.4.17` and explicit
   UI ucd `0.5.2`. Source Starter pins are Tailwind `4.3.5`, PostCSS `8.5.33`
-  and weapp-tailwindcss `5.7.5`; the current Starter pins the MIT security fork
+  and weapp-tailwindcss `5.7.8`; the current Starter pins the MIT security fork
   `npm:@ryotsu/picomatch@4.0.7-a` because upstream has no fixed npm release.
   Documentation diagrams use Mermaid CLI `11.17.1`.
   Registry CLI `0.3.1` retains Node `26.11.1`, PostCSS `8.5.30`,

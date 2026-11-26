@@ -18,7 +18,7 @@ async fn nova_recipe_gate(root : String) -> Unit {
   for index, value in quoted {
     let name = value.to_owned()
     if index % 2 == 1 && !["form", "theme", "markdown"].contains(name) {
-      expected.add(name)
+      expected.insert(name)
     }
   }
   guard expected.length() == 64 &&
@@ -32,7 +32,7 @@ async fn nova_recipe_gate(root : String) -> Unit {
     guard expected.contains(name) && !seen.contains(name) else {
       abort("missing or duplicate Nova recipe family: " + name)
     }
-    seen.add(name)
+    seen.insert(name)
     guard json_string(family, "upstream_path") ==
       "rui/" + name.replace_all(old="-", new="_") + ".mbt" &&
       json_string(family, "upstream_sha256").length() == 64 &&

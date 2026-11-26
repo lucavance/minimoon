@@ -28,7 +28,7 @@ fn render_block(
         unique = label + "-" + suffix.to_string()
         suffix += 1
       }
-      context.heading_labels.add(unique)
+      context.heading_labels.insert(unique)
       let id = anchor_id(context.id, unique)
       let heading = Heading::{
         level: node.v.level,

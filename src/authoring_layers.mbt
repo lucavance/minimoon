@@ -76,7 +76,7 @@ pub fn[C : IsChildren] layer_root(
     if layer is @ui.Element(_, attrs, children) {
       for child in children {
         if child is @ui.Retained(id, _) {
-          lifted.add(id)
+          lifted.insert(id)
         }
       }
       for attr in attrs {

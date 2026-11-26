@@ -87,7 +87,7 @@ pub fn navigation_menu_item(
   guard value != "" && !scope.keys.contains(value) else {
     abort("navigation items require unique nonempty values")
   }
-  scope.keys.add(value)
+  scope.keys.insert(value)
   ui_container(
     "navigation-menu-item",
     class~,

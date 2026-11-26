@@ -3,8 +3,8 @@ name = "lampclaw/minimoon"
 version = "0.4.0"
 
 import {
-  "moonbitlang/async@0.22.9",
-  "moonbitlang/x@0.5.7",
+  "moonbitlang/async@0.22.10",
+  "moonbitlang/x@0.5.8",
 }
 
 readme = "README.mbt.md"

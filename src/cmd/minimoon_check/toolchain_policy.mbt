@@ -107,7 +107,7 @@ async fn vp_toolchain_policy(root : String) -> Unit {
     }) else {
     abort("the CI job must pin the reviewed setup-vp action")
   }
-  for setting in ["version: 1.7.0", "run-install: false"] {
+  for setting in ["version: 1.8.0", "run-install: false"] {
     guard workflow.split("\n").filter(line => line.trim() == setting).count() ==
       1 else {
       abort("the CI job must explicitly set " + setting)
@@ -115,9 +115,9 @@ async fn vp_toolchain_policy(root : String) -> Unit {
   }
   for
     token in [
-      "version: 1.7.0", "vp install --frozen-lockfile", "vp env current --json",
+      "version: 1.8.0", "vp install --frozen-lockfile", "vp env current --json",
       "vp run --no-cache check:coverage", "vp run --no-cache check:candidate", "sha256sum --check --strict",
-      "name: Setup MoonBit", "MOON_VERSION: 0.1.20261119 (738607b 2026-11-19)", "MOONC_VERSION: v0.10.22+124d61d05 (2026-11-19)",
+      "name: Setup MoonBit", "MOON_VERSION: 0.1.20261126 (ccd306a 2026-11-26)", "MOONC_VERSION: v1.0.0-rc1+3c0520448 (2026-11-26)",
       "\"moon $MOON_VERSION\"", "\"moonrun $MOON_VERSION\"", "\"moonc $MOONC_VERSION\"",
     ] {
     require_text(root, workflow_path, token)

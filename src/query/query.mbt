@@ -65,7 +65,7 @@ fn[Q : Eq, T, Cursor] update(
           state: {
             ..model.state,
             query,
-            items: @vector.new(),
+            items: @vector.Vector::empty(),
             has_loaded: false,
             has_more: false,
           },
@@ -171,7 +171,7 @@ pub fn[Q : Eq, T, Cursor] create_infinite_query(
         {
           state: {
             query: initial_query,
-            items: @vector.new(),
+            items: @vector.Vector::empty(),
             phase: Idle,
             has_loaded: false,
             has_more: false,

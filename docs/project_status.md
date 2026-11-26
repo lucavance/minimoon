@@ -2,7 +2,7 @@
 
 ## Candidate source 0.4.0
 
-The local candidate pairs core 0.4.0 with UI 0.2.0. Its toolchain is moon 0.1.20261119, moonc v0.10.22+124d61d05, Node >=26.13.1, managed Bun 1.4.5 and weapp-tailwindcss 5.7.6. The registry receipt below describes the published 0.3.3 archive.
+The local candidate pairs core 0.4.0 with UI 0.2.0. Its toolchain is moon 0.1.20261126, moonc v1.0.0-rc1+3c0520448, Node >=26.13.1, managed Bun 1.4.5 and weapp-tailwindcss 5.7.8. The registry receipt below describes the published 0.3.3 archive.
 
 ## Core 0.3.3 publication
 

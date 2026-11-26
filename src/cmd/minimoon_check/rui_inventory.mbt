@@ -38,7 +38,7 @@ fn rui_inventory_violations(
     if seen.contains(key) {
       problems.push("duplicate RUI symbol: " + key)
     }
-    seen.add(key)
+    seen.insert(key)
     if expected.get(key) != Some(json_string(entry, "signature")) {
       problems.push("RUI declaration mismatch: " + key)
     }

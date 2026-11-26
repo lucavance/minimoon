@@ -397,7 +397,7 @@ fn touch_points(
         if ids.contains(point.identifier) {
           return Err(decode_error("duplicate touch identifier"))
         }
-        ids.add(point.identifier)
+        ids.insert(point.identifier)
         points.push(point)
       }
       Err(error) => return Err(error)

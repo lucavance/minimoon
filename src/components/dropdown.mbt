@@ -161,7 +161,7 @@ fn validate_menu_entries(
   for entry in entries {
     let key = entry.key()
     guard !keys.contains(key) else { abort("duplicate menu entry key: " + key) }
-    keys.add(key)
+    keys.insert(key)
     match entry {
       Submenu(_, _, children, _) => validate_menu_entries(children, keys)
       _ => ()

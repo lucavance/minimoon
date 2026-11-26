@@ -88,7 +88,7 @@ fn[A] with_scope(f : (@slotmap.Id) -> A) -> A {
   })
   let result = current_scope.protect(id, () => f(id))
   if global_scopes.get(current_scope.val) is Some(scope) {
-    scope.sub_scopes.add(id)
+    scope.sub_scopes.insert(id)
   }
   result
 }

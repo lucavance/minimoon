@@ -369,7 +369,7 @@ fn pull_value(node : &ErasedNode) -> Unit {
     if expanded {
       recomputes.push(x)
     } else if !seen.contains(id) {
-      seen.add(id)
+      seen.insert(id)
       stack.push((x, true))
 
       for child in x.childs() {

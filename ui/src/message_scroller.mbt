@@ -69,7 +69,7 @@ fn message_signature(items : Array[MessageItem], revision : Int32) -> String {
     guard item.key != "" && !seen.contains(item.key) else {
       abort("message scroller requires unique stable item keys")
     }
-    seen.add(item.key)
+    seen.insert(item.key)
     parts.push(item.key.length().to_string() + ":" + item.key)
   }
   parts.join("|")

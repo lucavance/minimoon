@@ -2,6 +2,15 @@
 
 ## Near-term priorities
 
+### MoonBit 1.0 RC and dependency refresh (2026-11-27)
+
+Current source and CI target the official MoonBit 1.0.0-rc1 toolchain, with
+`moon` / `moonrun 0.1.20261126` and `moonc v1.0.0-rc1+3c0520448`. The managed
+Vite+ CLI is `1.8.0`, Bun remains `1.4.5`, and direct MoonBit dependencies are
+async `0.22.10` and x `0.5.8`. The current Starter uses Tailwind/CLI `4.3.5`,
+PostCSS `8.5.33` and weapp-tailwindcss `5.7.8`. Generated artifacts require
+regeneration and candidate validation under this toolchain.
+
 ### Core 0.3.3 released
 
 Core `0.3.3` incorporates the current toolchain, Babel settings and internal

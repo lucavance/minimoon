@@ -54,7 +54,7 @@ fn[A] fail(message : String) -> A {
   println("minimoon: " + message)
   println("")
   println(usage())
-  @sys.exit(1)
+  @env.exit(1)
   abort(message)
 }
 

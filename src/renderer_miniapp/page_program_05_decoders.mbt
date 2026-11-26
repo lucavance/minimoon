@@ -210,7 +210,7 @@ pub fn[ParentMsg, ChildMsg] Events::include_scoped(
     return
   }
   self.scopes.val.push(scope)
-  self.scope_keys.val.add(scope)
+  self.scope_keys.val.insert(scope)
   for event in child.entries() {
     let child_event = event
     let scoped = page_event(

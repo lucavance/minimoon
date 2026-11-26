@@ -289,7 +289,7 @@ fn[Msg] Events::register(
   if self.entry_keys.val.contains(event.key) {
     self.issues.val.push("duplicate page event key: " + event.key)
   } else {
-    self.entry_keys.val.add(event.key)
+    self.entry_keys.val.insert(event.key)
     self.entry_index.val[event.key] = event
   }
   self.entries.val.push(event)

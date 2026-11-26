@@ -342,7 +342,7 @@ async fn main {
       if raw_args.any(value => value == "--json") {
         println(report.stringify(indent=2))
         if status != "passed" {
-          @sys.exit(1)
+          @env.exit(1)
         }
       } else {
         println("Minimoon verification: " + status)

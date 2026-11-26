@@ -277,6 +277,25 @@ fn valid_app_path(value : String) -> Bool {
 }
 
 ///|
+fn json_error_span(raw : String, error : @json.ParseError) -> SourceSpan {
+  let rendered = error.to_string()
+  let line_parts = rendered.split("line ").collect()
+  if line_parts.length() > 1 {
+    let location = line_parts[1]
+    let line_text = location.split(",").collect()[0]
+    let column_parts = location.split("column ").collect()
+    if column_parts.length() > 1 {
+      let line = @string.parse_int(line_text) catch { _ => 0 }
+      let column = @string.parse_int(column_parts[1]) catch { _ => 0 }
+      if line > 0 && column >= 0 {
+        return { line, column: column + 1, }
+      }
+    }
+  }
+  source_span(raw, raw.length())
+}
+
+///|
 async fn load_config_document(config_file : String) -> ConfigDocument {
   let raw = @fs.read_file(config_file).text()
   let parsed : Result[Json, @json.ParseError] = Ok(@json.parse(raw)) catch {
@@ -285,13 +304,7 @@ async fn load_config_document(config_file : String) -> ConfigDocument {
   let value = match parsed {
     Ok(value) => value
     Err(error) => {
-      let span = match error {
-        @json.InvalidChar(position, _)
-        | @json.InvalidNumber(position, _)
-        | @json.InvalidIdentEscape(position) =>
-          { line: position.line, column: position.column + 1, }
-        _ => source_span(raw, raw.length())
-      }
+      let span = json_error_span(raw, error)
       let issues = [
         {
           code: "MMN1001",
@@ -550,7 +563,7 @@ async fn load_config_document(config_file : String) -> ConfigDocument {
                     ),
                   )
                 } else {
-                  declared.add(normalized)
+                  declared.insert(normalized)
                 }
               }
               _ =>

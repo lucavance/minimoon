@@ -83,7 +83,10 @@ fn upgrade_package(source : String, changes : Array[String]) -> String raise {
       match (current, next) {
         (Some(Object(_) as nested), Object(_)) => merge(nested, next, name)
         (Some(String(value)), String(_)) if old.get(name) == Some(value) ||
-          (name == "devDependencies.weapp-tailwindcss" && value == "5.7.5") => {
+          (
+            name == "devDependencies.weapp-tailwindcss" &&
+            (value == "5.7.5" || value == "5.7.6")
+          ) => {
           fields[key] = next
           changes.push(
             "package.json " + name + " " + value + " -> " + next.stringify(),
@@ -143,7 +146,7 @@ async fn run_upgrade(cwd : String, target : String?, apply : Bool) -> Unit {
   } catch {
     error => {
       println("minimoon upgrade: \{error}")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

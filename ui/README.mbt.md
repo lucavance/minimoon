@@ -35,8 +35,8 @@ To modify source or add UI to your own application, prepare the environment belo
 
 ## Install
 
-Current source uses `moon 0.1.20261117` / `moonc v0.10.21+06da1ed44`, the source
-CLI, global `vp 1.7.0`, Node `26` and Bun `1.4.4`; Node `>=26.13.1` is
+Current source uses `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`, the source
+CLI, global `vp 1.8.0`, Node `26` and Bun `1.4.5`; Node `>=26.13.1` is
 required. Published archives retain their released requirements; see the
 [compatibility table](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies). Follow
 the [environment setup](https://github.com/lucavance/minimoon/blob/main/docs/guides/miniapp_quickstart.md#prerequisites);
@@ -105,7 +105,7 @@ Upgrade the CLI and your direct core dependency to `0.3.0`, and UI to `0.2.0`.
 UI also declares core `0.3.0`. Set
 Node `26` in `devEngines.runtime` with `engines.node: ">=26.13.1"` and Bun
 `1.4.4` in `devEngines.packageManager`. Update
-an existing style `package.json` to weapp-tailwindcss `5.7.5`, keeping Tailwind
+an existing style `package.json` to weapp-tailwindcss `5.7.8`, keeping Tailwind
 `4.3.5` and using PostCSS `8.5.33` with its matching override; run `vp install`
 to refresh the lockfile. Previous CLI/core `0.2.5` / UI `0.1.3` archives remain immutable.
 `minimoon build` does not rewrite that manifest. Use explicit package

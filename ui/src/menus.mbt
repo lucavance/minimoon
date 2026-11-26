@@ -130,7 +130,7 @@ fn render_menu(
     guard item.key != "" && !keys.contains(item.key) else {
       abort("menu keys must be unique and nonempty")
     }
-    keys.add(item.key)
+    keys.insert(item.key)
   }
   ui_container(
     "menu",

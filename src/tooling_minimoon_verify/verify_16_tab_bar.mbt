@@ -58,7 +58,7 @@ async fn tab_bar_status(
       for provider in providers {
         for asset in array(provider, "assets") {
           if asset is String(path) {
-            assets.add(path)
+            assets.insert(path)
           }
         }
       }
@@ -98,7 +98,7 @@ async fn tab_bar_status(
           if !routes.contains(route) || seen.contains(route) {
             errors.push("invalid or duplicate native tabBar route: " + route)
           }
-          seen.add(route)
+          seen.insert(route)
           for key in ["iconPath", "selectedIconPath"] {
             if entry.get(key) is Some(String(path)) {
               if !assets.contains(path) ||

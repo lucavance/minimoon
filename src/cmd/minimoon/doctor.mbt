@@ -80,7 +80,9 @@ async fn run_doctor(cwd : String, target : String?, json : Bool) -> Unit {
     "managed-bun",
     bun == @versions.bun_version,
     bun,
-    "Install vp 1.7.0, unset VP_BYPASS, and run vp env on bun.",
+    "Install vp " +
+    @versions.vp_version +
+    ", unset VP_BYPASS, and run vp env on bun.",
   )
   let mut node_root = app_dir
   while !@fs.exists(join_path(node_root, "node_modules/.bin/tailwindcss")) &&
@@ -117,6 +119,6 @@ async fn run_doctor(cwd : String, target : String?, json : Bool) -> Unit {
     )
   }
   if problems.val != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
 }

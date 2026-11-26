@@ -105,7 +105,7 @@ fn tab_bar_config_issues(raw : Json) -> Array[(String, String)] {
         if selected.contains(package_path) {
           issues.push((pointer + "/package", "duplicate tabBar page"))
         }
-        selected.add(package_path)
+        selected.insert(package_path)
       }
       _ =>
         issues.push(

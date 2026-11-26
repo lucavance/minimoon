@@ -107,7 +107,7 @@ fn tree_children_kind(children : Array[Json]) -> TreeChildrenKind {
         if identities.contains(identity) {
           return InvalidChildren
         }
-        identities.add(identity)
+        identities.insert(identity)
       }
       None => return InvalidChildren
     }

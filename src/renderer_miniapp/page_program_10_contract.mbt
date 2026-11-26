@@ -393,7 +393,7 @@ fn[Msg] page_events_validation_error(events : Array[PageEvent[Msg]]) -> String? 
     if keys.contains(event.key) {
       return Some("duplicate page event key: " + event.key)
     }
-    keys.add(event.key)
+    keys.insert(event.key)
   }
   None
 }
@@ -413,7 +413,7 @@ fn[Msg] subscription_validation_error(
     if keys.contains(subscription.key) {
       return Some("duplicate subscription key: " + subscription.key)
     }
-    keys.add(subscription.key)
+    keys.insert(subscription.key)
   }
   None
 }
