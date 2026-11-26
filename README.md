@@ -52,7 +52,7 @@ After environment setup, run these commands outside an existing Moon workspace:
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.3.3
+moon install lampclaw/minimoon/cmd/minimoon@0.4.0
 minimoon --version
 minimoon init my-app
 cd my-app
@@ -71,7 +71,7 @@ Use a new or empty `my-app/`. Its `moon.mod` resolves core from Mooncakes;
 no checkout, `moon.work` or `--minimoon-root` is needed. `vp install` installs
 the style build tools.
 
-Confirm `minimoon --version` reports `0.3.3`; check PATH if another installed CLI
+Confirm `minimoon --version` reports `0.4.0`; check PATH if another installed CLI
 is selected. See [fixed-version installation](docs/guides/miniapp_quickstart.md#install-a-specific-version)
 and [upgrading an existing app](docs/reference/compatibility_and_upgrades.md#upgrade-procedure).
 To develop the framework or use unpublished changes, follow the separate
@@ -154,4 +154,4 @@ evidence are not prerequisites for writing your first application.
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 for licensing and Rabbita/RUI provenance.
 
-The source candidate is 0.4.0. The registry install command uses the published 0.3.3 CLI. See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.
+The current source and registry install command use published core 0.4.0. See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.

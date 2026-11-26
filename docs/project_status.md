@@ -1,8 +1,29 @@
 # Project status
 
-## Candidate source 0.4.0
+## Core 0.4.0 publication
 
-The local candidate pairs core 0.4.0 with UI 0.2.0. Its toolchain is moon 0.1.20261126, moonc v1.0.0-rc1+3c0520448, Node >=26.13.1, managed Bun 1.4.5 and weapp-tailwindcss 5.7.8. The registry receipt below describes the published 0.3.3 archive.
+Core `lampclaw/minimoon@0.4.0` was published to Mooncakes on **2026-11-27
+(Asia/Shanghai)** from commit `02b86facea9b07f52e11315284b83af35a8e77b7`.
+The [Test CI job](https://github.com/lucavance/minimoon/actions/runs/45868744678)
+passed the MoonBit 1.0 RC toolchain, native and JS tests, coverage, dependency
+audit, candidate checks, package review, runtime comparison and source-cleanliness
+checks. A fresh registry consumer installed the published CLI, generated a
+Starter, installed the current JS dependencies, built and verified the app, and
+passed its JS tests.
+
+The reviewed archive is
+[`lampclaw/minimoon@0.4.0`](https://download.mooncakes.io/user/lampclaw/minimoon/0.4.0.zip),
+with 194 files in 343,725 bytes and SHA-256
+`d4fef0ea27a7ae09671be7145ed52afcc5f4e614ed31019399979375bb0917ee`.
+The optional UI archive remains the immutable `0.2.0` package, which declares
+core `0.3.0`; it was not republished because this release changed core tooling
+and dependencies without changing the UI package API or source module version.
+Both committed fixture reports remain `release: false` with Developer Tools
+`pending`; the CI handoffs are available for manual Skyline validation.
+
+## Current source 0.4.0
+
+The current source pairs core 0.4.0 with UI 0.2.0. Its toolchain is moon 0.1.20261126, moonc v1.0.0-rc1+3c0520448, Node >=26.13.1, managed Bun 1.4.5 and weapp-tailwindcss 5.7.8. The historical receipts below describe earlier published archives.
 
 ## Core 0.3.3 publication
 

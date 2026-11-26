@@ -49,7 +49,7 @@
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.3.3
+moon install lampclaw/minimoon/cmd/minimoon@0.4.0
 minimoon --version
 minimoon init my-app
 cd my-app
@@ -68,7 +68,7 @@ minimoon verify . --candidate
 解析；无需 `moon.work` 或框架源码目录。此流程不传 `--minimoon-root`。
 `vp install` 安装应用的样式构建工具。
 
-确认 `minimoon --version` 输出 `0.3.3`；如有其他版本，检查 PATH 中的旧 CLI。
+确认 `minimoon --version` 输出 `0.4.0`；如有其他版本，检查 PATH 中的旧 CLI。
 参见[固定版本安装](docs/guides/miniapp_quickstart.md#install-a-specific-version)及
 [已有应用升级步骤](docs/reference/compatibility_and_upgrades.md#upgrade-procedure)。
 开发框架或使用尚未发布的改动时，使用单独的
@@ -148,4 +148,4 @@ UI 是可选依赖；业务后端、凭据和生产请求域名由应用自行�
 许可证与 Rabbita／RUI 来源见 [LICENSE](LICENSE) 和
 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-当前源码是 0.4.0 候选版。下方注册表安装命令对应已发布的 0.3.3。参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。
+当前源码与注册表安装命令使用已发布的核心 0.4.0。参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。

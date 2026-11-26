@@ -24,7 +24,7 @@ pub fn docs_check_source() -> String {
     #|  { name: "minimoon_ui_showcase", directory: "ui/examples/showcase" },
     #|]
     #|// The independently published UI module retains its reviewed core dependency.
-    #|const publishedCoreVersion = "0.3.3"
+    #|const publishedCoreVersion = "0.4.0"
     #|const uiCoreDependency = "0.3.0"
     #|const currentUiVersions = { "lampclaw/minimoon": uiCoreDependency, "lampclaw/minimoon_ui": "0.2.0" }
     #|

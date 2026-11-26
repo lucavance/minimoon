@@ -1,7 +1,7 @@
 # Compatibility and upgrades
 
 Minimoon is pre-1.0. This policy defines the compatibility guarantees maintained
-for core `0.3.3` and optional UI `0.2.0`, including the versioned transition
+for core `0.4.0` and optional UI `0.2.0`, including the versioned transition
 from the frozen core 0.1 consumer baseline.
 
 ## Compatibility surfaces
@@ -57,9 +57,10 @@ is the verified MiniApp host format; ESM is not an implied upgrade.
 | `0.3.1` | `0.2.0` | Published core-only release: queries and watch fixes; UI retains core `0.3.0` |
 | `0.3.2` | `0.2.0` | Published core-only release with Skyline scroll sizing and refreshed Starter pins |
 | `0.3.3` | `0.2.0` | Core-only release with Babel settings, internal lifecycle refactoring and refreshed toolchains. UI declares core `0.3.0` |
+| `0.4.0` | `0.2.0` | Published core release aligned with MoonBit 1.0.0-rc1 and refreshed MoonBit/JS dependencies; UI remains immutable and declares core `0.3.0` |
 
 Previously published archives and their dependency declarations remain immutable.
-Upgrade the CLI and direct core dependency to `0.3.3`, and optional UI to `0.2.0`.
+Upgrade the CLI and direct core dependency to `0.4.0`, and optional UI to `0.2.0`.
 See [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 for actual publication and consumer results. This matrix does not establish
 real-host acceptance or certify every future `0.3.x` / `0.2.x` combination.
@@ -88,7 +89,7 @@ qualified core `@json.Json` / `@json.ToJson` spellings. Compatibility checks
 retain trait membership, declaration contents, local bindings and package
 identity; historical snapshots remain unchanged.
 
-Async `0.22.9` internally delegates scheduling to the experimental core async
+Async `0.22.10` internally delegates scheduling to the experimental core async
 runtime. Moon emits three dependency-manifest notices for that upstream
 delegation; repository compiler diagnostics still pass `--deny-warn`.
 Application imports remain on the declared `moonbitlang/async` packages.
@@ -201,10 +202,10 @@ The internal launcher uses the selected Node 26 environment.
 
 ## Upgrade procedure
 
-Core `0.3.3` configures Developer Tools to use Babel, refactors the internal
+Core `0.4.0` configures Developer Tools to use Babel, refactors the internal
 component lifecycle and refreshes the CLI, Starter and toolchain. Existing
 applications use Contract 11, runtime ABI 13 and renderer protocol 9. Published
-UI `0.2.0` declares core `0.3.0`. Use source until publication is recorded.
+UI `0.2.0` declares core `0.3.0`. Use source for unpublished changes.
 
 For upgrades from core 0.2, follow the
 [UI migration guide](https://github.com/lucavance/minimoon/blob/main/ui/docs/migration.md#core-030--ui-020)
@@ -216,10 +217,10 @@ and regenerate all host output for protocol 9.
    Use the source workflow if the target versions are not available yet.
 2. Use the current MoonBit release above and global `vp 1.8.0`.
    After registry availability is recorded, install
-   `moon install lampclaw/minimoon/cmd/minimoon@0.3.3`. Before publication, use the
+   `moon install lampclaw/minimoon/cmd/minimoon@0.4.0`. For unpublished changes, use the
    [source workflow](../guides/miniapp_quickstart.md#create-from-the-current-source).
-   Check PATH and confirm `minimoon --version` reports `0.3.3`.
-3. Update the application's direct dependency to `lampclaw/minimoon@0.3.3` and,
+   Check PATH and confirm `minimoon --version` reports `0.4.0`.
+3. Update the application's direct dependency to `lampclaw/minimoon@0.4.0` and,
    if used, `lampclaw/minimoon_ui@0.2.0`. Update direct async/x imports to the
    reviewed versions above when the application declares them. Run `moon update`
    and confirm the resolved versions without unintended workspace overrides.
