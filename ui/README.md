@@ -101,10 +101,10 @@ deterministic, but selecting one feature does not produce only its selectors.
 
 ## Upgrade an existing UI application
 
-Upgrade the CLI and your direct core dependency to `0.3.0`, and UI to `0.2.0`.
-UI also declares core `0.3.0`. Set
+Upgrade the CLI and your direct core dependency to current core `0.4.0`, and UI
+to `0.2.0`. The published UI module itself declares core `0.3.0`. Set
 Node `26` in `devEngines.runtime` with `engines.node: ">=26.13.1"` and Bun
-`1.4.4` in `devEngines.packageManager`. Update
+`1.4.5` in `devEngines.packageManager`. Update
 an existing style `package.json` to weapp-tailwindcss `5.7.8`, keeping Tailwind
 `4.3.5` and using PostCSS `8.5.33` with its matching override; run `vp install`
 to refresh the lockfile. Previous CLI/core `0.2.5` / UI `0.1.3` archives remain immutable.
@@ -240,14 +240,13 @@ can inherit the root `.moonignore` `/ui/` exclusion and produce an empty archive
 isolated source copy and validates its actual ZIP, required files and consumers.
 
 The checked source archive is `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`.
-Publish its reviewed contents from an independent directory after registry
-core `0.3.0` and fresh consumers pass. Previously published UI archives remain
-immutable; confirm that the new version is unoccupied before upload.
+Core `0.4.0` was published as a core-only release. The published UI archive
+remains immutable at `0.2.0` and declares core `0.3.0`.
 
-For core `0.3.0` and UI `0.2.0`, the release checklist requires complete
-candidate checks, both CI jobs, fingerprint-matched host validation and fresh
-registry consumers. Developer Tools evidence stays local and tracked reports
-remain in candidate state. Follow the
+For a future UI publication, the release checklist requires complete candidate
+checks, both CI jobs, fingerprint-matched host validation and fresh registry
+consumers. Developer Tools evidence stays local and tracked reports remain in
+candidate state. Follow the
 [ordered release procedure](https://github.com/lucavance/minimoon/blob/main/docs/operations/release_candidate_handoff.md#ordered-local-registry-publication).
 The linked guides are repository-hosted because `ui/docs` is not shipped in
 the registry archive.

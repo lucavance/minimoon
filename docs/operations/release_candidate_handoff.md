@@ -1,5 +1,11 @@
 # Release candidate handoff
 
+Core `0.4.0` is the current published core release. The source refresh targets
+MoonBit 1.0.0-rc1 and keeps the optional UI archive at `0.2.0`, whose immutable
+module declaration remains on core `0.3.0`. Current local validation evidence
+for both maintained fixtures is fingerprint-bound and Git-ignored. Public
+reports are restored to candidate state before a branch is handed off.
+
 The authorized core-only `0.3.3` publication completed on 2026-11-19 from
 frozen commit `34649c41239dbf6566fdd3acccae39d733673d06` after Test CI,
 local candidate and release gates, archive parity and registry consumers passed.

@@ -82,9 +82,9 @@ Contract v11/runtime ABI v13。结合共享状态时，按[App 设置](https://g
 
 ## 升级现有 UI 应用
 
-将 CLI 与直接核心依赖升级至 `0.3.0`，UI 升级至 `0.2.0`；UI 自身也声明核心 `0.3.0`。
+将 CLI 与直接核心依赖升级至当前核心 `0.4.0`，UI 升级至 `0.2.0`；已发布 UI 模块自身声明核心 `0.3.0`。
 在 `devEngines.runtime` 中设置 Node `26`，`engines.node` 设为 `">=26.13.1"`，
-`devEngines.packageManager` 中设置 Bun `1.4.4`。现有样式 `package.json` 使用
+`devEngines.packageManager` 中设置 Bun `1.4.5`。现有样式 `package.json` 使用
 weapp-tailwindcss `5.7.8`、Tailwind `4.3.5` 和 PostCSS `8.5.33` 及对应 override；
 运行 `vp install` 更新锁文件。旧 CLI/core `0.2.5`／UI `0.1.3` 归档保持不可变。
 `minimoon build` 不会改写这些配置。按新编译器要求使用显式包限定符和公开 trait 扩展。
@@ -195,10 +195,10 @@ MessageScroller 观察 keyed 追加／前插。流式修改已有内容而不改
 导致空归档。仓库检查通过隔离源码副本打包，核对实际 ZIP、必需文件和消费者。
 
 检查的源码归档为 `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`。
-只有在注册表核心 `0.3.0` 与全新消费者通过后，才能按授权从独立目录发布审阅的内容。
-已发布 UI 归档保持不可变；上传前确认新版本尚未占用。
+核心 `0.4.0` 已作为仅核心发布完成。已发布 UI 归档保持 `0.2.0` 不可变，
+并继续声明核心 `0.3.0`。
 
-核心 `0.3.0`／UI `0.2.0` 的历史发布清单要求完整候选检查、两个 CI 任务、
-匹配指纹的宿主验收和全新注册表消费者。开发者工具证据保留在本地，纳入版本管理的报告维持候选状态。
-后续操作遵循[有序发布流程](https://github.com/lucavance/minimoon/blob/main/docs/operations/release_candidate_handoff.md#ordered-local-registry-publication)（英文）。
+后续 UI 发布需要完整候选检查、两个 CI 任务、匹配指纹的宿主验收和全新注册表消费者。
+开发者工具证据保留在本地，纳入版本管理的报告维持候选状态。后续操作遵循
+[有序发布流程](https://github.com/lucavance/minimoon/blob/main/docs/operations/release_candidate_handoff.md#ordered-local-registry-publication)（英文）。
 相关指南链接至仓库，因为注册表归档不包含 `ui/docs`。

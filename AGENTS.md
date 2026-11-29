@@ -253,6 +253,13 @@ Future frozen candidates require the `Test` CI job and its local repository
 gates. Historical compatibility-job results below belong to their original
 releases.
 
+The authorized core-only `0.4.0` publication completed on 2026-11-27 from
+frozen commit `02b86facea9b07f52e11315284b83af35a8e77b7`. Test CI, local
+candidate and release gates, archive parity and fresh registry consumers passed.
+Published UI `0.2.0` remains immutable and declares core `0.3.0`. See the
+[publication receipt](docs/project_status.md#core-040-publication). Future
+publications require separate authorization and all release gates.
+
 The authorized core-only `0.3.3` publication completed on 2026-11-19 from
 frozen commit `34649c41239dbf6566fdd3acccae39d733673d06`. Test CI, local
 candidate and release gates, archive parity and fresh registry consumers passed.

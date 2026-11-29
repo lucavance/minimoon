@@ -152,24 +152,25 @@ present. The UI archive gate packages an isolated source copy under its own Git
 root and validates the actual archive, required files and consumers. The checked
 ZIP is `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`.
 
-Publish core `0.3.0` first, validate registry consumers, then publish the reviewed
-UI `0.2.0` archive from an independent directory. Validate the complete registry
-pair and upgrades from core `0.2.5` / UI `0.1.3`; follow the
+Core `0.4.0` was published as a core-only release after registry consumers
+passed. The optional UI archive remains immutable at `0.2.0` and declares core
+`0.3.0`. For a future UI publication, validate the complete registry pair from
+an independent directory. Follow the
 [release procedure](https://github.com/lucavance/minimoon/blob/main/docs/operations/release_candidate_handoff.md#ordered-local-registry-publication).
 Packaging checks do not prove registry availability or a host pass.
 
 Use the exact application style versions for the selected CLI:
 
-| Dependency | Published CLI `0.3.1` | Published CLI `0.3.2` | CLI `0.3.3` |
-| --- | --- | --- | --- |
-| `@tailwindcss/cli` and `tailwindcss` | `4.3.3` | `4.3.3` | `4.3.5` |
-| `postcss`, including `overrides.postcss` | `8.5.30` | `8.5.32` | `8.5.33` |
-| `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` |
-| `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` |
-| `devEngines.runtime` | Node `26.11.1` | Node `26.12.1` | Node `26` |
-| `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` |
-| `overrides.source-map-js` | `1.2.2` | `1.2.2` | `1.2.2` |
-| `overrides.picomatch` | — | — | `npm:@ryotsu/picomatch@4.0.7-a` |
+| Dependency | Published CLI `0.3.1` | Published CLI `0.3.2` | CLI `0.3.3` | CLI `0.4.0` |
+| --- | --- | --- | --- | --- |
+| `@tailwindcss/cli` and `tailwindcss` | `4.3.3` | `4.3.3` | `4.3.5` | `4.3.5` |
+| `postcss`, including `overrides.postcss` | `8.5.30` | `8.5.32` | `8.5.33` | `8.5.33` |
+| `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` | `5.7.8` |
+| `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` | Bun `1.4.5` |
+| `devEngines.runtime` | Node `26.11.1` | Node `26.12.1` | Node `26` | Node `26` |
+| `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` | `>=26.13.1` |
+| `overrides.source-map-js` | `1.2.2` | `1.2.2` | `1.2.2` | `1.2.2` |
+| `overrides.picomatch` | — | — | `npm:@ryotsu/picomatch@4.0.7-a` | `npm:@ryotsu/picomatch@4.0.7-a` |
 
 CLI `0.3.3` also generates `overrides.source-map-js: "1.2.2"` to
 remove vulnerable nested resolutions. The registry `0.2.6` CLI retains its
@@ -294,8 +295,8 @@ verification obligations are recorded in the
 ## Source candidate 0.4.0
 
 Build the candidate CLI from this checkout. Run `minimoon upgrade <app>` to
-preview the core dependency and managed frontend pins for a 0.3.2 or 0.3.3
-Starter. `--apply` writes the two manifests after checking for custom pins.
+preview the core dependency and managed frontend pins for a pre-0.4 Starter.
+`--apply` writes the two manifests after checking for custom pins.
 Run `vp install` to refresh the app lockfile. While 0.4.0 is a local candidate,
 resolve core through a workspace containing the candidate source or its
 extracted package. `minimoon doctor <app> --json` diagnoses the resulting

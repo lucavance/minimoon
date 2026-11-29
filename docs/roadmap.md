@@ -11,6 +11,15 @@ async `0.22.10` and x `0.5.8`. The current Starter uses Tailwind/CLI `4.3.5`,
 PostCSS `8.5.33` and weapp-tailwindcss `5.7.8`. Generated artifacts require
 regeneration and candidate validation under this toolchain.
 
+### Core 0.4.0 released
+
+Core `0.4.0` is published to Mooncakes as a core-only release. It carries the
+MoonBit 1.0.0-rc1 toolchain, refreshed MoonBit and JavaScript dependencies, and
+the existing Contract 11, runtime ABI 13 and renderer protocol 9. The optional
+UI archive remains immutable at `0.2.0` and declares core `0.3.0`. Current local
+host evidence is fingerprint-bound and Git-ignored, while tracked fixture
+reports remain reproducible candidate records.
+
 ### Core 0.3.3 released
 
 Core `0.3.3` incorporates the current toolchain, Babel settings and internal
@@ -99,9 +108,9 @@ separate compatibility and host-validation review.
 
 Keep registry-based Starter onboarding and English/Chinese documentation
 consistent. Application authors use
-`moon install lampclaw/minimoon/cmd/minimoon@0.3.3` and
+`moon install lampclaw/minimoon/cmd/minimoon@0.4.0` and
 `minimoon init my-app`. Source installation remains available for framework
-development and unpublished candidates. Current source is core `0.3.3` with UI
+development and unpublished candidates. Current source is core `0.4.0` with UI
 `0.2.0`. The published UI declares core `0.3.0`.
 
 Implemented capabilities are described below. CI, registry availability and

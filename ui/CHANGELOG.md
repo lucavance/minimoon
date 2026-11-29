@@ -7,8 +7,9 @@ is recorded in the repository's
 
 ## [Unreleased]
 
-- Refresh the optional Markdown parser to cmark `0.4.13` and validate with the
-  current core toolchain, preserving public UI APIs and its core `0.3.0` floor.
+No unreleased changes are recorded. Current source uses cmark `0.4.17` and
+explicit UI ucd `0.5.2` with core `0.4.0`; the published UI `0.2.0` archive
+remains immutable and retains its declared core `0.3.0` dependency.
 
 ## [0.2.0] — candidate
 

@@ -18,8 +18,11 @@ with 194 files in 343,725 bytes and SHA-256
 The optional UI archive remains the immutable `0.2.0` package, which declares
 core `0.3.0`; it was not republished because this release changed core tooling
 and dependencies without changing the UI package API or source module version.
-Both committed fixture reports remain `release: false` with Developer Tools
-`pending`; the CI handoffs are available for manual Skyline validation.
+Both maintained fixtures have current local, fingerprint-bound Developer Tools
+evidence. The evidence files are Git-ignored. Public tracked reports remain
+`release: false` with Developer Tools `pending` so candidate artifacts stay
+reproducible in the repository. The CI handoffs remain available for an
+independent Skyline validation checkout.
 
 ## Current source 0.4.0
 
