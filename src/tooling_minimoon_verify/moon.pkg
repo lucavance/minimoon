@@ -7,7 +7,7 @@ import {
   "moonbitlang/async/fs",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
-  "moonbitlang/x/path",
+  "moonbitlang/core/path",
 }
 
 supported_targets = "native"

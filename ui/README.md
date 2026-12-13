@@ -3,7 +3,7 @@
 [中文](README.zh-CN.md)
 
 Native, touch-first Skyline components for Minimoon. Module
-`lampclaw/minimoon_ui 0.2.0` declares core `lampclaw/minimoon 0.3.0`.
+`lampclaw/minimoon_ui 0.2.1` declares core `lampclaw/minimoon 0.4.1`.
 Registry availability and release receipts are recorded in
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
 Current source has its own toolchain pins; published archives remain immutable.
@@ -35,8 +35,8 @@ To modify source or add UI to your own application, prepare the environment belo
 
 ## Install
 
-Current source uses `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`, the source
-CLI, global `vp 1.8.0`, Node `26` and Bun `1.4.5`; Node `>=26.13.1` is
+Current source uses `moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`, the source
+CLI, global `vp 1.10.0`, Node `26` and Bun `1.4.5`; Node `>=26.15.0` is
 required. Published archives retain their released requirements; see the
 [compatibility table](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies). Follow
 the [environment setup](https://github.com/lucavance/minimoon/blob/main/docs/guides/miniapp_quickstart.md#prerequisites);
@@ -50,8 +50,8 @@ Add both modules to the application's TOML-style `moon.mod`:
 
 ```moonbit
 import {
-  "lampclaw/minimoon@0.3.0",
-  "lampclaw/minimoon_ui@0.2.0",
+  "lampclaw/minimoon@0.4.1",
+  "lampclaw/minimoon_ui@0.2.1",
 }
 ```
 
@@ -101,12 +101,13 @@ deterministic, but selecting one feature does not produce only its selectors.
 
 ## Upgrade an existing UI application
 
-Upgrade the CLI and your direct core dependency to current core `0.4.0`, and UI
-to `0.2.0`. The published UI module itself declares core `0.3.0`. Set
-Node `26` in `devEngines.runtime` with `engines.node: ">=26.13.1"` and Bun
+Upgrade the CLI and direct core dependency to `0.4.1`, and UI to `0.2.1`.
+For source builds, set
+Node `26` in `devEngines.runtime` with `engines.node: ">=26.15.0"` and Bun
 `1.4.5` in `devEngines.packageManager`. Update
-an existing style `package.json` to weapp-tailwindcss `5.7.8`, keeping Tailwind
-`4.3.5` and using PostCSS `8.5.33` with its matching override; run `vp install`
+an existing style `package.json` to weapp-tailwindcss `5.8.0`, keeping Tailwind
+`4.3.5` and using PostCSS `8.5.35` with its matching override. Pin
+`overrides.source-map-js` to `1.3.0` and run `vp install`
 to refresh the lockfile. Previous CLI/core `0.2.5` / UI `0.1.3` archives remain immutable.
 `minimoon build` does not rewrite that manifest. Use explicit package
 qualifiers and public trait extensions where required by the new MoonBit
@@ -239,7 +240,7 @@ publish directly from this repository's `ui/` directory or run
 can inherit the root `.moonignore` `/ui/` exclusion and produce an empty archive. The repository gate packages an
 isolated source copy and validates its actual ZIP, required files and consumers.
 
-The checked source archive is `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`.
+The checked source archive is `_build/publish/lampclaw-minimoon_ui-0.2.1.zip`.
 Core `0.4.0` was published as a core-only release. The published UI archive
 remains immutable at `0.2.0` and declares core `0.3.0`.
 

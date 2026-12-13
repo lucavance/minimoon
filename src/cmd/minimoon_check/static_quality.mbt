@@ -1,8 +1,8 @@
 ///|
-let supported_node_engine = ">=26.13.1"
+let supported_node_engine = ">=26.15.0"
 
 ///|
-let primary_node_version = "26.13.1"
+let primary_node_version = "26.15.0"
 
 ///|
 let supported_bun_version = @versions.bun_version
@@ -123,10 +123,10 @@ async fn static_suite(root : String) -> Unit {
     require_file(root, path)
   }
   require_text(
-    root, ".github/workflows/test.yml", "MOON_RELEASE: 1.0.0-rc1+3c0520448",
+    root, ".github/workflows/test.yml", "MOON_RELEASE: 1.0.0-rc2+ca74ebe6d",
   )
   require_text(
-    root, ".github/workflows/test.yml", "MOONC_VERSION: v1.0.0-rc1+3c0520448 (2026-11-26)",
+    root, ".github/workflows/test.yml", "MOONC_VERSION: v1.0.0-rc2+ca74ebe6d (2026-12-04)",
   )
   for
     token in [
@@ -199,7 +199,7 @@ async fn static_suite(root : String) -> Unit {
     ] {
     for
       token in [
-        "0.1.20261126", "1.0.0-rc1+3c0520448", supported_node_engine, supported_bun_version,
+        "0.1.20261207", "1.0.0-rc2+ca74ebe6d", supported_node_engine, supported_bun_version,
       ] {
       require_text(root, path, token)
     }

@@ -8,12 +8,12 @@ in `docs/upstream/rui-0.3.6/LICENSE`. Nova recipes are adapted to finite native
 WXSS, hexadecimal colors, page-owned layers and touch controls; browser DOM,
 CSS anchors, `:has`, hover/keyboard and top-layer mechanics are not imported.
 
-Optional Markdown uses `moonbit-community/cmark@0.4.17` (Apache-2.0, with the
+Optional Markdown uses `moonbit-community/cmark@0.4.20` (Apache-2.0, with the
 retained ISC notice for cmarkit). The reviewed immutable registry source is
-https://download.mooncakes.io/user/moonbit-community/cmark/0.4.17.zip
-(SHA-256 `80e4223a8a4258112cda90298e8389d4c434b081ec84d5ee06db15eac89f2fb4`).
-This is a declared external dependency, not vendored source. Its entity-table
-build step uses Python 3; the generated MiniApp runtime is MoonBit JavaScript.
+https://download.mooncakes.io/user/moonbit-community/cmark/0.4.20.zip
+(SHA-256 `07b43bc6ec82449db5cfdc99acfe2de8736d59bd2f8a2602d176c9cadfe01b1c`).
+This external dependency uses `moonbit-community/unicode@0.7.1` and runs
+`moonx` to generate its entity table. The MiniApp runtime is MoonBit JavaScript.
 The native renderer is independently implemented, with public callback and
 Heading types rather than a browser renderer or exposed cmark AST.
 

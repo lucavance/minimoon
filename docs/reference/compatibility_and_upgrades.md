@@ -1,7 +1,7 @@
 # Compatibility and upgrades
 
 Minimoon is pre-1.0. This policy defines the compatibility guarantees maintained
-for core `0.4.0` and optional UI `0.2.0`, including the versioned transition
+for core `0.4.1` and optional UI `0.2.1`, including the versioned transition
 from the frozen core 0.1 consumer baseline.
 
 ## Compatibility surfaces
@@ -58,6 +58,7 @@ is the verified MiniApp host format; ESM is not an implied upgrade.
 | `0.3.2` | `0.2.0` | Published core-only release with Skyline scroll sizing and refreshed Starter pins |
 | `0.3.3` | `0.2.0` | Core-only release with Babel settings, internal lifecycle refactoring and refreshed toolchains. UI declares core `0.3.0` |
 | `0.4.0` | `0.2.0` | Published core release aligned with MoonBit 1.0.0-rc1 and refreshed MoonBit/JS dependencies; UI remains immutable and declares core `0.3.0` |
+| `0.4.1` | `0.2.1` | MoonBit RC2 candidates. UI declares core `0.4.1` and uses cmark `0.4.20` |
 
 Previously published archives and their dependency declarations remain immutable.
 Upgrade the CLI and direct core dependency to `0.4.0`, and optional UI to `0.2.0`.
@@ -70,15 +71,20 @@ consumer gates for another pair.
 
 ## Toolchain compatibility
 
-Current source, carrying core `0.4.0` / UI `0.2.0` version metadata, targets
-`moon 0.1.20261126` with
-`moonc v1.0.0-rc1+3c0520448` and `moonrun 0.1.20261126`. CI pins the official
+Current source, carrying core `0.4.1` / UI `0.2.1` version metadata, targets
+`moon 0.1.20261207` with
+`moonc v1.0.0-rc2+ca74ebe6d` and `moonrun 0.1.20261207`. CI pins the official
 prebuilt release, verifies both archive SHA-256 values and all exact tool
 versions, and does not maintain older MoonBit compatibility jobs. No Rust is
 required. Direct dependencies are
-`moonbitlang/async@0.22.10` and `moonbitlang/x@0.5.8`.
-Source UI metadata explicitly constrains `moonbit-community/ucd@0.5.2` for cmark/charclass;
-cmark is `0.4.17`; casefold `0.1.7` and charclass `0.1.4` are unchanged.
+`moonbitlang/async@0.22.11` and `moonbitlang/x@0.5.10`.
+UI Markdown uses `moonbit-community/cmark@0.4.20`, which depends on
+`moonbit-community/unicode@0.7.1` and uses `moonx` to generate entities.
+The previous direct ucd constraint is no longer needed.
+
+The published `0.4.0` CLI checks for `moon` / `moonrun 0.1.20261126` and
+`moonc v1.0.0-rc1+3c0520448`. It shipped with vp `1.8.0`, async `0.22.10`
+and x `0.5.8`. Use the source CLI to work with RC2.
 
 The current MoonBit compiler writes `.mbti` files during `moon check`. Use
 `--no-mbti` for read-only checks; `moon info` emits canonical interfaces.
@@ -89,15 +95,10 @@ qualified core `@json.Json` / `@json.ToJson` spellings. Compatibility checks
 retain trait membership, declaration contents, local bindings and package
 identity; historical snapshots remain unchanged.
 
-Async `0.22.10` internally delegates scheduling to the experimental core async
-runtime. Moon emits three dependency-manifest notices for that upstream
-delegation; repository compiler diagnostics still pass `--deny-warn`.
-Application imports remain on the declared `moonbitlang/async` packages.
-
-Repository and generated-starter JavaScript tooling require Node `>=26.13.1`.
-Current source uses global `vp 1.8.0` to manage pinned Bun `1.4.5`;
+Repository and source-generated Starter tooling require Node `>=26.15.0`.
+Current source uses global `vp 1.10.0` to manage pinned Bun `1.4.5`.
 `devEngines.runtime` selects the Node `26` series without adding `.node-version`.
-CI pins Node `26.13.1` for reproducible validation.
+CI pins Node `26.15.0` for reproducible validation.
 Update CI, the package consumer gate, starter guidance and compatibility notes
 together when changing these constraints.
 
@@ -150,7 +151,7 @@ The root `/ui/` rule makes direct `cd ui` publication (including
 `moon -C ui publish`) unsafe: it can produce an empty ZIP despite source being
 present. The UI archive gate packages an isolated source copy under its own Git
 root and validates the actual archive, required files and consumers. The checked
-ZIP is `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`.
+ZIP is `_build/publish/lampclaw-minimoon_ui-0.2.1.zip`.
 
 Core `0.4.0` was published as a core-only release after registry consumers
 passed. The optional UI archive remains immutable at `0.2.0` and declares core
@@ -161,31 +162,29 @@ Packaging checks do not prove registry availability or a host pass.
 
 Use the exact application style versions for the selected CLI:
 
-| Dependency | Published CLI `0.3.1` | Published CLI `0.3.2` | CLI `0.3.3` | CLI `0.4.0` |
-| --- | --- | --- | --- | --- |
-| `@tailwindcss/cli` and `tailwindcss` | `4.3.3` | `4.3.3` | `4.3.5` | `4.3.5` |
-| `postcss`, including `overrides.postcss` | `8.5.30` | `8.5.32` | `8.5.33` | `8.5.33` |
-| `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` | `5.7.8` |
-| `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` | Bun `1.4.5` |
-| `devEngines.runtime` | Node `26.11.1` | Node `26.12.1` | Node `26` | Node `26` |
-| `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` | `>=26.13.1` |
-| `overrides.source-map-js` | `1.2.2` | `1.2.2` | `1.2.2` | `1.2.2` |
-| `overrides.picomatch` | — | — | `npm:@ryotsu/picomatch@4.0.7-a` | `npm:@ryotsu/picomatch@4.0.7-a` |
+| Dependency | Published CLI `0.3.1` | Published CLI `0.3.2` | CLI `0.3.3` | Published CLI `0.4.0` | Current source |
+| --- | --- | --- | --- | --- | --- |
+| `@tailwindcss/cli` and `tailwindcss` | `4.3.3` | `4.3.3` | `4.3.5` | `4.3.5` | `4.3.5` |
+| `postcss`, including `overrides.postcss` | `8.5.30` | `8.5.32` | `8.5.33` | `8.5.33` | `8.5.35` |
+| `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` | `5.7.8` | `5.8.0` |
+| `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` | Bun `1.4.5` | Bun `1.4.5` |
+| `devEngines.runtime` | Node `26.11.1` | Node `26.12.1` | Node `26` | Node `26` | Node `26` |
+| `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` | `>=26.13.1` | `>=26.15.0` |
+| `overrides.source-map-js` | `1.2.2` | `1.2.2` | `1.2.2` | `1.2.2` | `1.3.0` |
+| `overrides.picomatch` | — | — | `npm:@ryotsu/picomatch@4.0.7-a` | `npm:@ryotsu/picomatch@4.0.7-a` | — |
 
 CLI `0.3.3` also generates `overrides.source-map-js: "1.2.2"` to
 remove vulnerable nested resolutions. The registry `0.2.6` CLI retains its
 original template. Existing apps can add this override and reinstall. The
-current audit blocks all high/critical advisories without an exception. The
-[picomatch override](https://github.com/ryotsu-kankichi/secured-picomatch) is a
-MIT-licensed security fork of `4.0.7` carrying the single-branch extglob fix
-while npm has not published a fixed upstream release. It is pinned through the
-generated Starter so `vp install --frozen-lockfile` cannot resolve the
-vulnerable upstream `picomatch` package. The
+current audit blocks all high/critical advisories without an exception.
+After [GitHub withdrew the picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf),
+the source Starter returned to upstream resolution for each dependency range.
+The
 [source audit policy](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md#source-dependency-audit-policy)
 records the withdrawal of the former `braces` advisory.
 
-Only the repository needs `acorn 8.19.0` and `eslint-scope 9.1.2` for validation.
-Use `vp 1.8.0` for current source. Follow the
+Only the repository needs `acorn 8.19.2` and `eslint-scope 9.1.3` for validation.
+Use `vp 1.10.0` for current source. Follow the
 [quickstart](../guides/miniapp_quickstart.md#prerequisites); separate Bun and
 local `vite-plus`, Vite or Vitest packages are unnecessary. The
 missing-local-`vite-plus` notice is expected.
@@ -216,8 +215,7 @@ and regenerate all host output for protocol 9.
    [UI changelog](https://github.com/lucavance/minimoon/blob/main/ui/CHANGELOG.md)
    when applicable, and [publication status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
    Use the source workflow if the target versions are not available yet.
-2. Use the current MoonBit release above and global `vp 1.8.0`.
-   After registry availability is recorded, install
+2. Use the toolchain matching your CLI above. For the published release, install
    `moon install lampclaw/minimoon/cmd/minimoon@0.4.0`. For unpublished changes, use the
    [source workflow](../guides/miniapp_quickstart.md#create-from-the-current-source).
    Check PATH and confirm `minimoon --version` reports `0.4.0`.
@@ -225,8 +223,8 @@ and regenerate all host output for protocol 9.
    if used, `lampclaw/minimoon_ui@0.2.0`. Update direct async/x imports to the
    reviewed versions above when the application declares them. Run `moon update`
    and confirm the resolved versions without unintended workspace overrides.
-4. Update an existing application's `package.json` to the current style
-   versions above, set `engines.node: ">=26.13.1"` and the PostCSS override, and set
+4. Update the application's `package.json` to the selected CLI's style
+   versions, Node floor and overrides from the table above. Set
    `devEngines.runtime` to `{ "name": "node", "version": "26" }` alongside
    `devEngines.packageManager: { "name": "bun", "version": "1.4.5" }`. Run
    `vp install` to update its lockfile. Rebuilding does not rewrite an existing
@@ -292,15 +290,15 @@ touch controls. Native substitutions, consolidated public APIs and remaining
 verification obligations are recorded in the
 [UI migration map](https://github.com/lucavance/minimoon/blob/main/ui/docs/migration.md).
 
-## Source candidate 0.4.0
+## Upgrading with the source CLI
 
-Build the candidate CLI from this checkout. Run `minimoon upgrade <app>` to
-preview the core dependency and managed frontend pins for a pre-0.4 Starter.
-`--apply` writes the two manifests after checking for custom pins.
-Run `vp install` to refresh the app lockfile. While 0.4.0 is a local candidate,
-resolve core through a workspace containing the candidate source or its
-extracted package. `minimoon doctor <app> --json` diagnoses the resulting
-environment.
+Build the CLI from this checkout and use a workspace containing the source
+core. Confirm the source CLI reports `0.4.1`. Run
+`minimoon upgrade <app>` to preview updates for a `0.3.2`, `0.3.3` or
+`0.4.0` Starter. The source CLI removes the exact Starter picomatch fork pin
+and leaves custom picomatch overrides intact. Conflicting managed pins stop
+the upgrade. Run `minimoon upgrade <app> --apply` to write the manifests,
+then run `vp install` and `minimoon doctor . --json` in the app directory.
 
 New pages can share a `RouteSpec[Input]` between their navigation target and
 their entry decoder. See the [Starter route](https://github.com/lucavance/minimoon/blob/main/templates/starter/src/routes/details.mbt)

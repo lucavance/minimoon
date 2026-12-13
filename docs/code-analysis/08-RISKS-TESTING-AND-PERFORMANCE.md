@@ -158,7 +158,7 @@ quadrantChart
     Device ack variance: [0.82, 0.63]
     Pre-1.0 API churn: [0.62, 0.72]
     Toolchain byte drift: [0.32, 0.82]
-    No automated DevTools: [0.60, 0.60]
+    手动验收: [0.60, 0.60]
     Long-term dogfood: [0.72, 0.38]
     CommonJS migration: [0.24, 0.60]
     Documentation drift: [0.32, 0.30]

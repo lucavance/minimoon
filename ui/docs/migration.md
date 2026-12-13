@@ -23,12 +23,12 @@ the page or resetting component state.
 The [recipe audit](nova_recipes.md) maps all 64 native component families.
 
 Import `/markdown` explicitly and include its resource feature. It introduces
-the separately pinned cmark 0.4.17 parser only into importing applications.
+the separately pinned cmark 0.4.20 parser only into importing applications.
 Use a unique document `id`, `on_link`/`on_anchor` for application commands,
 and optional custom heading/code renderers. The public `Heading` type does not
 expose parser types. Raw HTML is text, rewritten destinations are sanitized,
 math/Mermaid remain source, and no clipboard capability is added. See the
-[package guide](../src/markdown/README.mbt.md), including its Python build step.
+[package guide](../src/markdown/README.mbt.md), including its `moonx` build step.
 
 `drawer` and `drawer_controlled` accept `swipe_area` in native pixels, default
 zero. A positive value captures the exterior edge beside an already open

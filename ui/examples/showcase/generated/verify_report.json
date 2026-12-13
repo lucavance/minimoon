@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "passed",
   "release": false,
-  "artifactFingerprint": "fnv1a64-relpath-v2:ff1d127b98428a5",
+  "artifactFingerprint": "fnv1a64-relpath-v2:463bb6831c090e75",
   "checks": [
     {
       "name": "build-resources",

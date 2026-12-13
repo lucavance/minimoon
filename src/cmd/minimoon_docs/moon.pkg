@@ -5,7 +5,7 @@ import {
   "moonbitlang/async/io",
   "moonbitlang/core/env",
   "moonbitlang/x/crypto",
-  "moonbitlang/x/path",
+  "moonbitlang/core/path",
 }
 
 supported_targets = "native"

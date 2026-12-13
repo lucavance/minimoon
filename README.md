@@ -8,7 +8,7 @@ or `setData` is needed.
 
 ## Project status
 
-Core `lampclaw/minimoon 0.4.0` and optional `lampclaw/minimoon_ui 0.2.0`
+Core `lampclaw/minimoon 0.4.1` and optional `lampclaw/minimoon_ui 0.2.1`
 are pre-1.0. See
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 for registry availability and release evidence.
@@ -40,8 +40,10 @@ To edit source or create your own Starter, prepare the development environment b
 
 ## Before you start
 
-Use `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`, Node `>=26.13.1`,
-global `vp 1.8.0` for current source and WeChat Developer Tools with Skyline support.
+The published CLI below checks for `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`
+and ships a Starter requiring Node `>=26.13.1`. For the current source use
+`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`, Node `>=26.15.0` and
+global `vp 1.10.0`. Use WeChat Developer Tools with Skyline support.
 `vp` manages Node and Bun `1.4.5`; a separate Bun installation is unnecessary.
 See [environment setup](docs/guides/miniapp_quickstart.md#prerequisites) for
 version checks and the optional Git-based source workflow.
@@ -154,4 +156,4 @@ evidence are not prerequisites for writing your first application.
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 for licensing and Rabbita/RUI provenance.
 
-The current source and registry install command use published core 0.4.0. See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.
+This checkout targets core 0.4.1. The registry example installs the previous release, 0.4.0. See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.

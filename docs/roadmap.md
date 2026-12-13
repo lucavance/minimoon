@@ -2,12 +2,20 @@
 
 ## Near-term priorities
 
+### MoonBit RC2 candidates for core 0.4.1 and UI 0.2.1
+
+The checkout targets `moon` / `moonrun 0.1.20261207` and
+`moonc v1.0.0-rc2+ca74ebe6d`. The new Starter requires Node `>=26.15.0`.
+UI Markdown uses cmark `0.4.20`, and documentation diagrams use Mermaid CLI
+`12.2.0`. See the [source and registry comparison](reference/compatibility_and_upgrades.md#toolchain-compatibility).
+Revalidate any changed fixture fingerprint before claiming Skyline acceptance.
+
 ### MoonBit 1.0 RC and dependency refresh (2026-11-27)
 
-Current source and CI target the official MoonBit 1.0.0-rc1 toolchain, with
+The core 0.4.0 release targeted the official MoonBit 1.0.0-rc1 toolchain, with
 `moon` / `moonrun 0.1.20261126` and `moonc v1.0.0-rc1+3c0520448`. The managed
 Vite+ CLI is `1.8.0`, Bun remains `1.4.5`, and direct MoonBit dependencies are
-async `0.22.10` and x `0.5.8`. The current Starter uses Tailwind/CLI `4.3.5`,
+async `0.22.10` and x `0.5.8`. Its Starter uses Tailwind/CLI `4.3.5`,
 PostCSS `8.5.33` and weapp-tailwindcss `5.7.8`. Generated artifacts require
 regeneration and candidate validation under this toolchain.
 
@@ -28,9 +36,9 @@ page and component lifecycle refactor. It was published to Mooncakes on
 
 ### Node compatibility floor (2026-11-18)
 
-Repository and source-generated Starters select Node `26` through
-`devEngines.runtime` and require Node `>=26.13.1` through `engines.node`.
-CI pins `26.13.1`; published archives retain their original requirements.
+At that time the repository and Starters selected Node `26` through
+`devEngines.runtime` and required Node `>=26.13.1` through `engines.node`.
+CI pinned `26.13.1`. Published archives retain their original requirements.
 
 ### Source dependency refresh (2026-11-18)
 
@@ -110,8 +118,8 @@ Keep registry-based Starter onboarding and English/Chinese documentation
 consistent. Application authors use
 `moon install lampclaw/minimoon/cmd/minimoon@0.4.0` and
 `minimoon init my-app`. Source installation remains available for framework
-development and unpublished candidates. Current source is core `0.4.0` with UI
-`0.2.0`. The published UI declares core `0.3.0`.
+development and unpublished candidates. Current source is core `0.4.1` with UI
+`0.2.1`. Previously published UI `0.2.0` declares core `0.3.0`.
 
 Implemented capabilities are described below. CI, registry availability and
 real-host acceptance remain distinct results. Deferred directions are not

@@ -90,7 +90,7 @@ fn fingerprint_entry(
 }
 
 ///|
-fn portable_relative_path(app_root : String, file : String) -> String {
+fn portable_relative_path(app_root : String, file : String) -> String raise {
   Path::relative(file, base=app_root)
   .normalize()
   .to_string()

@@ -42,7 +42,7 @@ source revisions.
 ## Development tooling
 
 Generated JavaScript validation uses
-[Acorn](https://github.com/acornjs/acorn) 8.18.0 under the MIT License and
+[Acorn](https://github.com/acornjs/acorn) 8.19.2 under the MIT License and
 [`eslint-scope`](https://github.com/eslint/js/tree/main/packages/eslint-scope)
-9.1.2 under the BSD 2-Clause License. They are development-only dependencies
+9.1.3 under the BSD 2-Clause License. They are development-only dependencies
 and are not linked into generated MiniApp artifacts.

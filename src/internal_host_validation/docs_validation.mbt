@@ -25,8 +25,8 @@ pub fn docs_check_source() -> String {
     #|]
     #|// The independently published UI module retains its reviewed core dependency.
     #|const publishedCoreVersion = "0.4.0"
-    #|const uiCoreDependency = "0.3.0"
-    #|const currentUiVersions = { "lampclaw/minimoon": uiCoreDependency, "lampclaw/minimoon_ui": "0.2.0" }
+    #|const uiCoreDependency = "0.4.1"
+    #|const currentUiVersions = { "lampclaw/minimoon": uiCoreDependency, "lampclaw/minimoon_ui": "0.2.1" }
     #|
     #|function moduleVersionProblems(source, content, expected) {
     #|  const problems = []
@@ -564,9 +564,9 @@ pub fn docs_check_source() -> String {
     #|    ["historical deferred feature", currentReferenceProblems("docs/roadmap.md", `${historicalStart}\n## Deferred\n- Drawer edge gestures\n${historicalEnd}`, expected)],
     #|    ["completed and future features", currentReferenceProblems("docs/roadmap.md", "## Completed\n- Drawer edge gestures\n## Deferred\n- Markdown math/Mermaid engines\n", expected)],
     #|    ["historical dogfood version", currentReferenceProblems("docs/operations/dogfood.md", `${historicalStart}\ncore 0.0.1 and UI 0.0.1\n${historicalEnd}\ncore ${productVersion}`, expected)],
-    #|    ["current UI requires the fixed core", moduleVersionProblems("ui/moon.mod", 'import { "lampclaw/minimoon@0.3.0" }', { "lampclaw/minimoon": uiCoreDependency })],
-    #|    ["current UI documentation matches the reviewed pair", moduleVersionProblems("ui/README.mbt.md", `lampclaw/minimoon@${uiCoreDependency} and lampclaw/minimoon_ui@0.2.0`, currentUiVersions)],
-    #|    ["current core with independently versioned UI", moduleVersionProblems("README.mbt.md", `lampclaw/minimoon@${productVersion} and lampclaw/minimoon_ui@0.2.0`, { ...currentUiVersions, "lampclaw/minimoon": productVersion })],
+    #|    ["current UI requires the fixed core", moduleVersionProblems("ui/moon.mod", 'import { "lampclaw/minimoon@0.4.1" }', { "lampclaw/minimoon": uiCoreDependency })],
+    #|    ["current UI documentation matches the reviewed pair", moduleVersionProblems("ui/README.mbt.md", `lampclaw/minimoon@${uiCoreDependency} and lampclaw/minimoon_ui@0.2.1`, currentUiVersions)],
+    #|    ["current core with independently versioned UI", moduleVersionProblems("README.mbt.md", `lampclaw/minimoon@${productVersion} and lampclaw/minimoon_ui@0.2.1`, { ...currentUiVersions, "lampclaw/minimoon": productVersion })],
     #|    ["current versions", versionReferenceProblems("fixture.md", `App Contract v${contractVersion}; ABI ${runtimeVersion}; renderer protocol \`${protocolVersion}\``, expected)],
     #|    ["current version table", versionReferenceProblems("fixture.md", `| App Contract | ${contractVersion} |\n| runtime ABI | \`${runtimeVersion}\` |\n| renderer protocol | ${protocolVersion} |`, expected)],
     #|    ["current colon versions", versionReferenceProblems("fixture.md", `App Contract schema: ${contractVersion}; runtime API/state ABI: ${runtimeVersion}; renderer protocol: ${protocolVersion}`, expected)],
@@ -846,8 +846,8 @@ pub fn docs_check_source() -> String {
     #|}
     #|if (diagramManifest) {
     #|  if (diagramManifest.schemaVersion !== 1) fail("code-analysis diagram manifest schema must be 1")
-    #|  if (diagramManifest.renderer !== "@mermaid-js/mermaid-cli" || diagramManifest.rendererVersion !== "11.17.1") {
-    #|    fail("code-analysis diagram renderer is not pinned to Mermaid CLI 11.17.1")
+    #|  if (diagramManifest.renderer !== "@mermaid-js/mermaid-cli" || diagramManifest.rendererVersion !== "12.2.0") {
+    #|    fail("code-analysis diagram renderer is not pinned to Mermaid CLI 12.2.0")
     #|  }
     #|  if (diagramManifest.scale !== 3 || diagramManifest.diagramCount !== 21 || !Array.isArray(diagramManifest.diagrams)) {
     #|    fail("code-analysis diagram manifest count or scale is invalid")

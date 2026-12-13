@@ -632,11 +632,18 @@ async fn generator_suite(root : String) -> Unit {
     require_text(app, "README.md", "vp install")
     forbid_text(app, "README.md", "bun install")
     let generated_overrides = json_field(generated_package, "overrides")
-    for dependency in ["picomatch", "postcss", "source-map-js"] {
-      guard json_string(generated_overrides, dependency) ==
-        json_string(repository_overrides, dependency) else {
-        abort(template + " template has stale override " + dependency)
-      }
+    guard generated_overrides == repository_overrides &&
+      generated_overrides
+      is {
+        "postcss": String(_),
+        "source-map-js": String(_),
+        "picomatch"? : None,
+        ..
+      } else {
+      abort(
+        template +
+        " template must match repository overrides and resolve picomatch upstream",
+      )
     }
     guard !@fs.exists(join(app, "_minimoon")) &&
       !@fs.exists(join(app, "src/cmd")) else {

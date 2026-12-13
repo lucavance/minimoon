@@ -182,5 +182,5 @@ pub fn resources(requested : Array[String]) -> @build_resources.ResourceBundle {
     "\n" +
     nova_rules() +
     (if selected.contains("markdown") { "\n" + markdown_rules() } else { "" })
-  { id: "lampclaw/minimoon_ui/native-v2", version: "0.2.0", wxss: css, assets, }
+  { id: "lampclaw/minimoon_ui/native-v2", version: "0.2.1", wxss: css, assets, }
 }

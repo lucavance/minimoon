@@ -7,7 +7,7 @@
 
 ## 项目状态
 
-核心 `lampclaw/minimoon 0.4.0` 与可选的 `lampclaw/minimoon_ui 0.2.0`
+核心 `lampclaw/minimoon 0.4.1` 与可选的 `lampclaw/minimoon_ui 0.2.1`
 仍处于 1.0 之前的阶段。
 [项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 记录注册表可用性与发布证据。
@@ -38,8 +38,10 @@
 
 ## 开始之前
 
-准备 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`、Node `>=26.13.1`、
-全局 `vp 1.8.0`（当前源码环境），以及支持 Skyline 的微信开发者工具。
+下方安装的已发布 CLI 检查 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`，
+其 Starter 要求 Node `>=26.13.1`。使用当前源码时，准备
+`moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、Node `>=26.15.0` 和全局
+`vp 1.10.0`。预览应用需要支持 Skyline 的微信开发者工具。
 `vp` 管理 Node 和内部使用的 Bun `1.4.5`，无需单独安装 Bun。
 [环境说明](docs/guides/miniapp_quickstart.md#prerequisites)（英文）包含版本检查与可选的 Git 源码流程。
 
@@ -148,4 +150,4 @@ UI 是可选依赖；业务后端、凭据和生产请求域名由应用自行�
 许可证与 Rabbita／RUI 来源见 [LICENSE](LICENSE) 和
 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-当前源码与注册表安装命令使用已发布的核心 0.4.0。参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。
+当前源码使用核心 0.4.1，注册表安装示例使用已发布的 0.4.0。参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。

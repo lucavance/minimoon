@@ -54,7 +54,7 @@ remains an internal implementation detail.
 - archive-validated registry initialization and Linux candidate handoff
 - typed touch, image, form, label, slider and progress controls, native node
   measurement, and declarative page-owned layers
-- opt-in `lampclaw/minimoon_ui 0.2.0`: native RUI component migration, typed
+- opt-in `lampclaw/minimoon_ui 0.2.1`: native RUI component migration, typed
   Nova/Vega theme/direction and optional Markdown, deterministic build resources and a six-page showcase
 
 ## Maintained fixture and starter

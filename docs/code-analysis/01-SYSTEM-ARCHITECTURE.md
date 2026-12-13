@@ -19,7 +19,7 @@ Minimoon 是一个“应用内 MoonBit runtime + 构建期 native 工具 + 生�
 ## 2. 分层与所有权 / Layers and Ownership
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph Public[应用边界 / Application boundary]
       App[应用包 / App packages]
       Root[lampclaw/minimoon<br/>公开且 opaque / public and opaque]

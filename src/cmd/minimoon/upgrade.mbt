@@ -1,6 +1,6 @@
 ///|
 fn upgrade_module(source : String, changes : Array[String]) -> String raise {
-  let versions = ["0.3.2", "0.3.3", @versions.product_version()]
+  let versions = ["0.3.2", "0.3.3", "0.4.0", @versions.product_version()]
   let lines : Array[String] = []
   let mut found = false
   let mut imports = false
@@ -57,19 +57,25 @@ fn upgrade_package(source : String, changes : Array[String]) -> String raise {
   let parsed = @json.parse(source)
   let target = @json.parse(starter_package_json())
   let initial = changes.length()
-  let old : Map[String, String] = {
-    "engines.node": ">=26.12.1",
-    "devDependencies.@tailwindcss/cli": "4.3.3",
-    "devDependencies.tailwindcss": "4.3.3",
-    "devDependencies.postcss": "8.5.32",
-    "overrides.postcss": "8.5.32",
-    "devDependencies.weapp-tailwindcss": "5.6.3",
-    "devEngines.runtime.version": "26.12.1",
-    "devEngines.packageManager.version": "1.4.4",
+  let old : Map[String, Array[String]] = {
+    "engines.node": [">=26.12.1", ">=26.13.1"],
+    "devDependencies.@tailwindcss/cli": ["4.3.3"],
+    "devDependencies.tailwindcss": ["4.3.3"],
+    "devDependencies.postcss": ["8.5.32", "8.5.33"],
+    "overrides.postcss": ["8.5.32", "8.5.33"],
+    "overrides.source-map-js": ["1.2.2"],
+    "devDependencies.weapp-tailwindcss": ["5.6.3", "5.7.5", "5.7.6", "5.7.8"],
+    "devEngines.runtime.version": ["26.12.1"],
+    "devEngines.packageManager.version": ["1.4.4"],
   }
   fn merge(actual : Json, expected : Json, parent : String) -> Unit raise {
     guard actual is Object(fields) && expected is Object(template) else {
       raise Failure("package.json: expected an object at " + parent)
+    }
+    if parent == "overrides" &&
+      fields.get("picomatch") is Some(String("npm:@ryotsu/picomatch@4.0.7-a")) {
+      fields.remove("picomatch")
+      changes.push("package.json overrides.picomatch -> remove Starter fork")
     }
     for key, next in template {
       if parent == "" && key == "private" {
@@ -82,19 +88,12 @@ fn upgrade_package(source : String, changes : Array[String]) -> String raise {
       }
       match (current, next) {
         (Some(Object(_) as nested), Object(_)) => merge(nested, next, name)
-        (Some(String(value)), String(_)) if old.get(name) == Some(value) ||
-          (
-            name == "devDependencies.weapp-tailwindcss" &&
-            (value == "5.7.5" || value == "5.7.6")
-          ) => {
+        (Some(String(value)), String(_)) if old.get(name) is Some(versions) &&
+          versions.contains(value) => {
           fields[key] = next
           changes.push(
             "package.json " + name + " " + value + " -> " + next.stringify(),
           )
-        }
-        (None, _) if name == "overrides.picomatch" => {
-          fields[key] = next
-          changes.push("package.json " + name + " -> " + next.stringify())
         }
         _ =>
           raise Failure(

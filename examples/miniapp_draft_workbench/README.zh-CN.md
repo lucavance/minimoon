@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Minimoon Draft Workbench 是使用核心 `lampclaw/minimoon 0.4.0` 公共 API 的轻量示例：
+Minimoon Draft Workbench 是使用核心 `lampclaw/minimoon 0.4.1` 公共 API 的轻量示例：
 **四个原生 Tab、一个编辑器、四个能力实验室，共九条路由**。
 它同时承担核心框架 conformance 验收，不是账号系统或云笔记服务。
 
@@ -97,8 +97,8 @@ vp run minimoon verify examples/miniapp_draft_workbench --candidate
 <!-- minimoon:rebuild:end -->
 
 该命令会先构建 release 模式产物，再执行自动化候选验证；完成后重新导入或编译同一目录。
-源码环境使用 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`、全局 `vp 1.8.0`、
-Node `>=26.13.1`、受管理的 Bun `1.4.5` 和 `moonbitlang/async 0.22.10`。
+源码环境使用 `moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、全局 `vp 1.10.0`、
+Node `>=26.15.0`、受管理的 Bun `1.4.5` 和 `moonbitlang/async 0.22.11`。
 使用匹配的 CLI，不混用旧工具生成的文件；注册表可用性见[项目状态](../../docs/project_status.md)。
 
 ## 维护者验收与边界
@@ -120,5 +120,5 @@ UI Showcase 表单回显，共 12 项；
 `generated/verify_report.json` 与 `release_summary.json` 是公开 candidate 记录；
 `devtools.evidence.json` 私人且被 Git 忽略。证据仅对其精确产物指纹有效；
 生成字节变化后须复验所有受影响的示例，核心与 UI 的证据各自独立。
-当前源码版本为核心 `0.4.0`；候选产物、宿主验证和注册表可用性分别核验。
+当前源码版本为核心 `0.4.1`；候选产物、宿主验证和注册表可用性分别核验。
 不宣称生产请求域名或完整 HTTPS/TLS 验证，验证命令本身不会发布包。

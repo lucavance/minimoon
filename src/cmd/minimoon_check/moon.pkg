@@ -13,7 +13,7 @@ import {
   "moonbitlang/core/string",
   "moonbitlang/x/crypto",
   "moonbitlang/x/json5",
-  "moonbitlang/x/path",
+  "moonbitlang/core/path",
 }
 
 supported_targets = "native"

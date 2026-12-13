@@ -1,6 +1,6 @@
 ///|
 pub fn product_version() -> String {
-  "0.4.0"
+  "0.4.1"
 }
 
 ///|
@@ -19,19 +19,19 @@ pub fn renderer_protocol_version() -> Int32 {
 }
 
 ///|
-pub let moon_release = "1.0.0-rc1+3c0520448"
+pub let moon_release = "1.0.0-rc2+ca74ebe6d"
 
 ///|
-pub let moon_version = "0.1.20261126 (ccd306a 2026-11-26)"
+pub let moon_version = "0.1.20261207 (454d7df 2026-12-07)"
 
 ///|
-pub let moonc_version = "v1.0.0-rc1+3c0520448 (2026-11-26)"
+pub let moonc_version = "v1.0.0-rc2+ca74ebe6d (2026-12-04)"
 
 ///|
-pub let vp_version = "1.8.0"
+pub let vp_version = "1.10.0"
 
 ///|
 pub let bun_version = "1.4.5"
 
 ///|
-pub let weapp_tailwindcss_version = "5.7.8"
+pub let weapp_tailwindcss_version = "5.8.0"

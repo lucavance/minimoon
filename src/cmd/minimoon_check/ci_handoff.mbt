@@ -138,8 +138,8 @@ fn ci_handoff_check_source() -> String {
     #|    assert.equal(handoff.appDirectory, fixture)
     #|    assert.equal(handoff.fixture, name)
     #|    assert.equal(handoff.commit, commit)
-    #|    assert.equal(handoff.versions.minimoon, "0.4.0")
-    #|    assert.equal(handoff.versions.minimoonUi, "0.2.0")
+    #|    assert.equal(handoff.versions.minimoon, "0.4.1")
+    #|    assert.equal(handoff.versions.minimoonUi, "0.2.1")
     #|    assert.equal(handoff.projectSettings.swc, false)
     #|    assert.equal(handoff.projectSettings.disableSWC, true)
     #|    const manifest = JSON.parse(fs.readFileSync(path.join(base, "manifest.json"), "utf8"))
@@ -210,7 +210,7 @@ fn ci_handoff_check_source() -> String {
     #|    reject(`${bundle}-symlink`, (dir) => fs.symlinkSync("app.js", path.join(dir, fixture, "dist/linked.js")), /symlinks/)
     #|  }
     #|  reject("wrong-pair", (dir) => write(dir, "ui/moon.mod", 'version = "0.1.0"\nimport { "lampclaw/minimoon@0.3.0" }\n'), /reviewed core/)
-    #|  reject("old-ui-core-dependency", (dir) => write(dir, "ui/moon.mod", 'version = "0.2.0"\nimport { "lampclaw/minimoon@0.2.5" }\n'), /UI core 0.3.0 dependency/)
+    #|  reject("old-ui-core-dependency", (dir) => write(dir, "ui/moon.mod", 'version = "0.2.1"\nimport { "lampclaw/minimoon@0.2.5" }\n'), /UI core 0.4.1 dependency/)
     #|  reject("wrong-core-version", (dir) => write(dir, "moon.mod", 'version = "0.2.0"\n'), /reviewed core/)
     #|  for (const [fixture, , bundle] of fixtures) {
     #|    reject(`${bundle}-old-core-dependency`, (dir) => write(dir, `${fixture}/moon.mod`, 'import { "lampclaw/minimoon@0.2.0" }\n'), /reviewed core dependency/)

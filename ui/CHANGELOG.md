@@ -5,11 +5,13 @@ defined by `moon.mod`; it does not use Git version tags. Registry availability
 is recorded in the repository's
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
 
-## [Unreleased]
+## [0.2.1] (candidate)
 
-No unreleased changes are recorded. Current source uses cmark `0.4.17` and
-explicit UI ucd `0.5.2` with core `0.4.0`; the published UI `0.2.0` archive
-remains immutable and retains its declared core `0.3.0` dependency.
+- Require core `0.4.1` and version the native resource bundle at `0.2.1`.
+  Align source builds with MoonBit RC2 and Node `>=26.15.0`.
+- Upgrade the optional Markdown parser to cmark `0.4.20`. It uses unicode
+  `0.7.1` and `moonx` for entity generation. Remove the old direct ucd pin.
+  The published UI `0.2.0` archive still declares core `0.3.0`.
 
 ## [0.2.0] — candidate
 

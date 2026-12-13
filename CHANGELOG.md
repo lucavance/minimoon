@@ -4,9 +4,16 @@ Changelog follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The product version is defined by `moon.mod`; Minimoon versions do not use Git
 tags.
 
-## [Unreleased]
+## [0.4.1] (candidate)
 
-No unreleased changes are recorded.
+- Target MoonBit `1.0.0-rc2+ca74ebe6d` with async `0.22.11` and x `0.5.10`.
+  Use core path resolution and preserve existing comparison method names.
+- Require Node `>=26.15.0` for source builds and new Starters. Use vp `1.10.0`
+  with Bun `1.4.5`, PostCSS `8.5.35`, weapp-tailwindcss `5.8.0` and
+  source-map-js `1.3.0`. Starter upgrades remove only the former picomatch fork
+  pin and preserve application overrides.
+- Update validation to Acorn `8.19.2` and eslint-scope `9.1.3`. Render the 21
+  architecture diagrams with Mermaid CLI `12.2.0`.
 
 ## [0.4.0] - 2026-11-27
 

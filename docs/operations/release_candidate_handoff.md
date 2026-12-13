@@ -1,8 +1,8 @@
 # Release candidate handoff
 
-Core `0.4.0` is the current published core release. The source refresh targets
-MoonBit 1.0.0-rc1 and keeps the optional UI archive at `0.2.0`, whose immutable
-module declaration remains on core `0.3.0`. Current local validation evidence
+The MoonBit 1.0.0-rc2 candidates are core `0.4.1` and UI `0.2.1`. Publish
+core first, verify fresh consumers, then publish the independently extracted
+UI with its core `0.4.1` dependency. Local validation evidence
 for both maintained fixtures is fingerprint-bound and Git-ignored. Public
 reports are restored to candidate state before a branch is handed off.
 
@@ -165,8 +165,8 @@ or use `moon -C ui publish`.
 The UI archive gate instead copies source into a temporary independent Git
 root, runs the real `moon package`, checks the archive allowlist and required
 files, and compiles consumers from the extracted package. Its reviewed output
-is `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`. The core candidate archive is
-`_build/publish/lampclaw-minimoon-0.3.3.zip`. UI publication must use that checked
+is `_build/publish/lampclaw-minimoon_ui-0.2.1.zip`. The core candidate archive is
+`_build/publish/lampclaw-minimoon-0.4.1.zip`. UI publication must use that checked
 archive extracted outside all Git and Moon workspace ancestors, after registry
 core is available and consumers pass. A successful archive gate does not itself
 publish either module. Previously published archives remain immutable.

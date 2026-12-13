@@ -1,11 +1,10 @@
 name = "lampclaw/minimoon_ui"
 
-version = "0.2.0"
+version = "0.2.1"
 
 import {
-  "lampclaw/minimoon@0.3.0",
-  "moonbit-community/cmark@0.4.17",
-  "moonbit-community/ucd@0.5.2",
+  "lampclaw/minimoon@0.4.1",
+  "moonbit-community/cmark@0.4.20",
 }
 
 readme = "README.mbt.md"

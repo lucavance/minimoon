@@ -9,6 +9,9 @@
     "rankSpacing": 48,
     "useMaxWidth": false
   },
+  "state": {
+    "useMaxWidth": false
+  },
   "sequence": {
     "actorMargin": 60,
     "diagramMarginX": 40,

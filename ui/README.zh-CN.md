@@ -2,8 +2,8 @@
 
 [English](README.md)
 
-面向 Minimoon 的原生触控 Skyline 组件。模块 `lampclaw/minimoon_ui 0.2.0`
-声明核心依赖 `lampclaw/minimoon 0.3.0`。
+面向 Minimoon 的原生触控 Skyline 组件。模块 `lampclaw/minimoon_ui 0.2.1`
+声明核心依赖 `lampclaw/minimoon 0.4.1`。
 注册表可用性和发布记录见[项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)。
 当前源码有独立的工具链固定版本；已发布归档保持不可变。
 现有调用继续受支持，Nova 是默认视觉方案；使用 `theme(preset=VegaV1)` 保留旧方案。
@@ -29,8 +29,8 @@
 
 ## 安装
 
-当前源码使用 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`、源码 CLI、
-全局 `vp 1.8.0`、Node `26` 和 Bun `1.4.5`，要求 Node `>=26.13.1`。
+当前源码使用 `moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、源码 CLI、
+全局 `vp 1.10.0`、Node `26` 和 Bun `1.4.5`，要求 Node `>=26.15.0`。
 已发布归档保留发布时的要求，见[兼容表](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)（英文）。
 按[环境说明](https://github.com/lucavance/minimoon/blob/main/docs/guides/miniapp_quickstart.md#prerequisites)（英文）准备环境，
 无需另外安装 Bun 或本地 `vite-plus`。先在[项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
@@ -40,8 +40,8 @@
 
 ```moonbit
 import {
-  "lampclaw/minimoon@0.3.0",
-  "lampclaw/minimoon_ui@0.2.0",
+  "lampclaw/minimoon@0.4.1",
+  "lampclaw/minimoon_ui@0.2.1",
 }
 ```
 
@@ -82,10 +82,11 @@ Contract v11/runtime ABI v13。结合共享状态时，按[App 设置](https://g
 
 ## 升级现有 UI 应用
 
-将 CLI 与直接核心依赖升级至当前核心 `0.4.0`，UI 升级至 `0.2.0`；已发布 UI 模块自身声明核心 `0.3.0`。
-在 `devEngines.runtime` 中设置 Node `26`，`engines.node` 设为 `">=26.13.1"`，
+将 CLI 与直接核心依赖升级至 `0.4.1`，UI 升级至 `0.2.1`。
+使用当前源码构建时，在 `devEngines.runtime` 中设置 Node `26`，`engines.node` 设为 `">=26.15.0"`，
 `devEngines.packageManager` 中设置 Bun `1.4.5`。现有样式 `package.json` 使用
-weapp-tailwindcss `5.7.8`、Tailwind `4.3.5` 和 PostCSS `8.5.33` 及对应 override；
+weapp-tailwindcss `5.8.0`、Tailwind `4.3.5` 和 PostCSS `8.5.35` 及对应 override。
+将 `overrides.source-map-js` 固定为 `1.3.0`，
 运行 `vp install` 更新锁文件。旧 CLI/core `0.2.5`／UI `0.1.3` 归档保持不可变。
 `minimoon build` 不会改写这些配置。按新编译器要求使用显式包限定符和公开 trait 扩展。
 完成[升级步骤](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#upgrade-procedure)（英文）后，
@@ -194,7 +195,7 @@ MessageScroller 观察 keyed 追加／前插。流式修改已有内容而不改
 `moon 0.1.20260907` 上观察到的打包问题可能继承根 `.moonignore` 的 `/ui/` 排除规则，
 导致空归档。仓库检查通过隔离源码副本打包，核对实际 ZIP、必需文件和消费者。
 
-检查的源码归档为 `_build/publish/lampclaw-minimoon_ui-0.2.0.zip`。
+检查的源码归档为 `_build/publish/lampclaw-minimoon_ui-0.2.1.zip`。
 核心 `0.4.0` 已作为仅核心发布完成。已发布 UI 归档保持 `0.2.0` 不可变，
 并继续声明核心 `0.3.0`。
 

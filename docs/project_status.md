@@ -24,9 +24,16 @@ evidence. The evidence files are Git-ignored. Public tracked reports remain
 reproducible in the repository. The CI handoffs remain available for an
 independent Skyline validation checkout.
 
-## Current source 0.4.0
+## Current source 0.4.1 / UI 0.2.1
 
-The current source pairs core 0.4.0 with UI 0.2.0. Its toolchain is moon 0.1.20261126, moonc v1.0.0-rc1+3c0520448, Node >=26.13.1, managed Bun 1.4.5 and weapp-tailwindcss 5.7.8. The historical receipts below describe earlier published archives.
+The candidate UI `0.2.1` depends on core `0.4.1`. This checkout targets
+`moon` / `moonrun 0.1.20261207`, `moonc v1.0.0-rc2+ca74ebe6d`, vp `1.10.0`,
+Node `>=26.15.0` and managed Bun `1.4.5`. CI pins Node `26.15.0`.
+Source builds use async `0.22.11`, x `0.5.10` and UI cmark `0.4.20` with
+unicode `0.7.1`. The new Starter uses weapp-tailwindcss `5.8.0` and PostCSS
+`8.5.35`. Documentation diagrams use Mermaid CLI `12.2.0`.
+These changes are unpublished. See [the compatibility table](reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)
+for the differences from the registry CLI.
 
 ## Core 0.3.3 publication
 
@@ -353,8 +360,11 @@ on a developer's machine. Changed fingerprints require renewed host validation.
 <!-- minimoon:historical:end -->
 ## Current published package availability
 
-Core `0.3.3` and UI `0.2.0` are available from Mooncakes. UI declares core
-`0.3.0`. Registry CLI `0.3.3` generates Node `26` with a floor of `>=26.13.1`,
+Core `0.4.0` and UI `0.2.0` are available from Mooncakes. UI declares core
+`0.3.0`. The [published core CLI](#core-040-publication) targets RC1 and
+generates Node `26` with a floor of `>=26.13.1`, Bun `1.4.5`, Tailwind
+`4.3.5`, PostCSS `8.5.33` and weapp-tailwindcss `5.7.8`.
+Previous registry CLI `0.3.3` generates Node `26` with a floor of `>=26.13.1`,
 Bun `1.4.4`, Tailwind/CLI `4.3.5`, PostCSS `8.5.33` and weapp-tailwindcss
 `5.7.5`. Its overrides pin source-map-js `1.2.2` and picomatch to the reviewed
 security fork. Previous CLI `0.3.2` uses Node `26.12.1`, Bun `1.4.4`, PostCSS
@@ -367,6 +377,11 @@ and Bun `1.4.2`; CLI `0.2.5` retains Node `26.10.0`, PostCSS `8.5.28`
 and weapp-tailwindcss `5.5.11`. Published archives remain immutable.
 
 ## Source dependency audit policy
+
+The repository and source Starter pin source-map-js `1.3.0` and PostCSS
+`8.5.35`. GitHub [withdrew the picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+on 2026-11-18. Source builds now resolve upstream picomatch separately for
+the 2.x and 4.x ranges. The published CLI retains its original fork pin.
 
 The original unpublished repair kept core `0.2.6` / UI `0.1.4` version metadata.
 The published `0.3.0` / `0.2.0` pair retains the repair delivered in

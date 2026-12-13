@@ -3,8 +3,8 @@ name = "lampclaw/miniapp_draft_workbench"
 version = "0.2.0"
 
 import {
-  "lampclaw/minimoon@0.4.0",
-  "moonbitlang/async@0.22.10",
+  "lampclaw/minimoon@0.4.1",
+  "moonbitlang/async@0.22.11",
 }
 
 readme = "README.md"

@@ -45,7 +45,7 @@
   "automated": {
     "status": "passed",
     "pageCount": 6,
-    "artifactFingerprint": "fnv1a64-relpath-v2:ff1d127b98428a5"
+    "artifactFingerprint": "fnv1a64-relpath-v2:463bb6831c090e75"
   },
   "devtools": {
     "status": "pending",

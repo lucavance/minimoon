@@ -16,7 +16,7 @@
   "application": null,
   "tabBar": null,
   "runtimeBytes": {
-    "application": 816238
+    "application": 834670
   },
   "rendererPatchPolicy": {
     "minSavingsPercent": 25,
@@ -60,7 +60,7 @@
       "package": "lampclaw/minimoon_ui/resources",
       "features": [],
       "id": "lampclaw/minimoon_ui/native-v2",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "wxssBytes": 36136,
       "assets": [
         "assets/mmui/features.txt",

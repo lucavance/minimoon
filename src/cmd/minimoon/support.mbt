@@ -105,7 +105,7 @@ fn resolve_from(cwd : String, value : String) -> String {
 }
 
 ///|
-fn relative_to(path : String, base : String) -> String {
+fn relative_to(path : String, base : String) -> String raise {
   Path::relative(path, base~).to_string()
 }
 

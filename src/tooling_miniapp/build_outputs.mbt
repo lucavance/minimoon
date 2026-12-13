@@ -27,7 +27,7 @@ pub(all) struct BuildOutputs {
 fn PreparedBuild::outputs(
   self : PreparedBuild,
   staging_root : String?,
-) -> BuildOutputs {
+) -> BuildOutputs raise {
   let app_root = self.app_root
   let final_dist = join(app_root, self.dist)
   let final_source = join(app_root, self.source_wxss)

@@ -2,8 +2,8 @@
 
 [中文](README.zh-CN.md)
 
-This six-page example and verification application exercises `lampclaw/minimoon_ui 0.2.0`
-with core `lampclaw/minimoon 0.4.0`. It covers all 64 pinned RUI families plus
+This six-page example and verification application exercises `lampclaw/minimoon_ui 0.2.1`
+with core `lampclaw/minimoon 0.4.1`. It covers all 64 pinned RUI families plus
 Form, Theme and optional Markdown, with native substitutions described in the
 [migration map](../../docs/migration.md).
 
