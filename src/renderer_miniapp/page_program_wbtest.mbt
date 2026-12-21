@@ -253,6 +253,13 @@ test "rejected retained normalization leaves the committed cache authoritative" 
   assert_eq(rejected is Err(_), true)
   assert_eq(entries.val.length(), committed_entries)
   assert_eq(roots.val, committed_roots)
+  let restored = normalize_miniapp_tree_cached_checked(
+    retained_keyed_tree(10, 8),
+    events,
+    entries.val,
+  ).unwrap()
+  assert_eq(restored.work.node_visits, 0)
+  assert_eq(restored.work.cache_hits, 1)
 }
 
 ///|

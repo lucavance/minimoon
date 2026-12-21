@@ -27,8 +27,8 @@ independent Skyline validation checkout.
 ## Current source 0.4.1 / UI 0.2.1
 
 The candidate UI `0.2.1` depends on core `0.4.1`. This checkout targets
-`moon` / `moonrun 0.1.20261207`, `moonc v1.0.0-rc2+ca74ebe6d`, vp `1.10.0`,
-Node `>=26.15.0` and managed Bun `1.4.5`. CI pins Node `26.15.0`.
+`moon` / `moonrun 0.1.20261207`, `moonc v1.0.0-rc2+ca74ebe6d`, vp `1.11.1`,
+Node `>=26.15.1` and managed Bun `1.4.5`. CI pins Node `26.15.1`.
 Source builds use async `0.22.11`, x `0.5.10` and UI cmark `0.4.20` with
 unicode `0.7.1`. The new Starter uses weapp-tailwindcss `5.8.0` and PostCSS
 `8.5.35`. Documentation diagrams use Mermaid CLI `12.2.0`.

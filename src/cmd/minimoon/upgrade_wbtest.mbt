@@ -28,7 +28,7 @@ test "Starter upgrade preserves custom fields and app version and rejects confli
 test "upgrade published 0.4.0 pins and retire only the Starter picomatch override" {
   let current = starter_package_json()
   let published = current
-    .replace(old=">=26.15.0", new=">=26.13.1")
+    .replace(old=">=26.15.1", new=">=26.13.1")
     .replace_all(old="8.5.35", new="8.5.33")
     .replace(old="1.3.0", new="1.2.2")
     .replace(old=@versions.weapp_tailwindcss_version, new="5.7.8")

@@ -21,7 +21,7 @@
     "miniapp:generate": "moon run src/cmd/minimoon --target native -- build examples/miniapp_draft_workbench"
   },
   "engines": {
-    "node": ">=26.15.0"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

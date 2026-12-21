@@ -8,6 +8,12 @@ in `docs/upstream/rui-0.3.6/LICENSE`. Nova recipes are adapted to finite native
 WXSS, hexadecimal colors, page-owned layers and touch controls; browser DOM,
 CSS anchors, `:has`, hover/keyboard and top-layer mechanics are not imported.
 
+The current reference-only audit also covers RUI 0.5.4 at Rabbita commit
+`e379b13c9efbb814f9c4ba18824fd5fdd1b9cf61`:
+https://github.com/moonbit-community/rabbita/tree/e379b13c9efbb814f9c4ba18824fd5fdd1b9cf61/rui
+This newer revision is used for capability and behavior comparison. It is not
+the source pin for the native recipes below and is not a runtime dependency.
+
 Optional Markdown uses `moonbit-community/cmark@0.4.20` (Apache-2.0, with the
 retained ISC notice for cmarkit). The reviewed immutable registry source is
 https://download.mooncakes.io/user/moonbit-community/cmark/0.4.20.zip

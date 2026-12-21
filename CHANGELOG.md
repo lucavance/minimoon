@@ -8,7 +8,7 @@ tags.
 
 - Target MoonBit `1.0.0-rc2+ca74ebe6d` with async `0.22.11` and x `0.5.10`.
   Use core path resolution and preserve existing comparison method names.
-- Require Node `>=26.15.0` for source builds and new Starters. Use vp `1.10.0`
+- Require Node `>=26.15.1` for source builds and new Starters. Use vp `1.11.1`
   with Bun `1.4.5`, PostCSS `8.5.35`, weapp-tailwindcss `5.8.0` and
   source-map-js `1.3.0`. Starter upgrades remove only the former picomatch fork
   pin and preserve application overrides.

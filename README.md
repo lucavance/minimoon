@@ -42,8 +42,8 @@ To edit source or create your own Starter, prepare the development environment b
 
 The published CLI below checks for `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`
 and ships a Starter requiring Node `>=26.13.1`. For the current source use
-`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`, Node `>=26.15.0` and
-global `vp 1.10.0`. Use WeChat Developer Tools with Skyline support.
+`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`, Node `>=26.15.1` and
+global `vp 1.11.1`. Use WeChat Developer Tools with Skyline support.
 `vp` manages Node and Bun `1.4.5`; a separate Bun installation is unnecessary.
 See [environment setup](docs/guides/miniapp_quickstart.md#prerequisites) for
 version checks and the optional Git-based source workflow.

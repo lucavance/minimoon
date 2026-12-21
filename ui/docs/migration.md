@@ -64,6 +64,14 @@ theme. The 517-symbol map still describes RUI 0.1.1; it is not evidence of
 complete RUI 0.3.6 parity. Property-reset regression checks follow the relevant
 behavior without importing the browser implementation.
 
+The [2026-12-21 follow-up](../../docs/reference/rabbita_and_rui_audit.md#2026-12-21-follow-up)
+reviews Rabbita `0.19.0` and RUI `0.5.4` at commit
+`e379b13c9efbb814f9c4ba18824fd5fdd1b9cf61` as a current reference only. The
+native recipe and source provenance remain pinned to RUI 0.3.6. New reference
+patterns are evaluated through local form, calendar, data-table, message
+retention and transaction tests. No browser runtime, DOM API or upstream module
+is added to the Minimoon dependency graph.
+
 [The machine-readable API map](rui_api_map.json) records each symbol, original interface line, local implementation path, migration classification, and any unresolved capability. `adapted` means a native equivalent, `consolidated` means shared builders/types or explicit state replace several upstream parts, `native_substitution` means a deliberately different host mechanism, and `partial` means a known substantive gap. Classification never promises identical signatures, pixels, or browser behavior.
 
 RUI is MIT-licensed; the pinned source and its third-party notices were reviewed before implementation. The repository’s [third-party notice](../THIRD_PARTY_NOTICES.md) records the retained Rabbita/RUI, shadcn/ui, and React DayPicker attribution. Vega-v1 is a locally owned native theme adaptation, not runtime-loaded upstream CSS.

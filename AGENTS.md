@@ -115,7 +115,7 @@ Before starting a task:
 4. Inspect the relevant source, tests, generated artifacts, and documentation
    before proposing or implementing a change.
 
-Install global `vp 1.10.0` and initialize its managed environment
+Install global `vp 1.11.1` and initialize its managed environment
 as documented in `docs/guides/miniapp_quickstart.md`. For a fresh checkout,
 prepare the pinned environment with:
 
@@ -165,9 +165,9 @@ the user explicitly authorizes that action.
   this current MoonBit release; older compatibility jobs are not maintained.
   `moon check` writes `.mbti` files by default, so read-only checks use
   `--no-mbti`; `moon info` remains the explicit interface step. Rust is not
-  required. JavaScript tooling requires Node `>=26.15.0`; global `vp 1.10.0`
+  required. JavaScript tooling requires Node `>=26.15.1`; global `vp 1.11.1`
   manages Bun `1.4.5`. The repository and Starters generated from current source
-  select Node `26` through `devEngines.runtime`; CI pins `26.15.0`.
+  select Node `26` through `devEngines.runtime`; CI pins `26.15.1`.
   No `.node-version` is committed or generated. Updating the toolchain pin requires review and
   regeneration/validation of affected artifacts.
   Empty `{}` expressions are ambiguous: use `Map([])` for empty maps,

@@ -292,6 +292,7 @@ test "message scroller follows only at end and preserves fractional history offs
             message_item(key="a", content=@minimoon.text("A")),
             message_item(key="b", content=@minimoon.text("B")),
           ])
+          let (revision, bump_revision) = @minimoon.create_variable(0)
           stack([
             @minimoon.Val::constant(
               @minimoon.fragment([
@@ -319,9 +320,19 @@ test "message scroller follows only at end and preserves fractional history offs
                   event_key="prepend",
                   "Prepend",
                 ),
+                @minimoon.button(
+                  on_tap=bump_revision(value => value + 1),
+                  event_key="refresh-content",
+                  "Refresh content",
+                ),
               ]),
             ),
-            message_scroller(context, id="messages", items~),
+            message_scroller(
+              context,
+              id="messages",
+              items~,
+              content_revision=revision,
+            ),
           ])
         })
       },
@@ -353,6 +364,24 @@ test "message scroller follows only at end and preserves fractional history offs
   )
   let prepend = runtime.dispatch("prepend", "{}")
   let _ = native_resolve(runtime, prepend, [
+    native_rect("messages-viewport", 300.0, 200.0),
+    native_rect("messages-content", 300.0, 800.75),
+  ])
+  assert_eq(
+    native_prop(runtime, "messages-viewport", "scrollTop"),
+    Some(Json::number(200.5)),
+  )
+  let first_refresh = runtime.dispatch("refresh-content", "{}")
+  let second_refresh = runtime.dispatch("refresh-content", "{}")
+  let _ = native_resolve(runtime, first_refresh, [
+    native_rect("messages-viewport", 300.0, 200.0),
+    native_rect("messages-content", 300.0, 800.75),
+  ])
+  assert_eq(
+    native_prop(runtime, "messages-viewport", "scrollTop"),
+    Some(Json::number(200.5)),
+  )
+  let _ = native_resolve(runtime, second_refresh, [
     native_rect("messages-viewport", 300.0, 200.0),
     native_rect("messages-content", 300.0, 800.75),
   ])

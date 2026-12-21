@@ -118,6 +118,56 @@ test "single toggle group normalizes duplicate and foreign initial keys" {
 }
 
 ///|
+test "text field keeps its controlled input while field semantics change" {
+  let runtime = @testing.mount(
+    form_test_page(_ => {
+      let (error, set_error) = @minimoon.create_variable("Required")
+      let (value, set_value) = @minimoon.create_variable("")
+      let state = error.map(error => {
+        @minimoon_ui.field_state(
+          id="email",
+          label="Email",
+          description="Your address",
+          error~,
+          required=true,
+        )
+      })
+      @minimoon_ui.stack([
+        @minimoon.Val::constant(
+          @minimoon_ui.button(
+            id="clear-error",
+            on_tap=set_error(_ => ""),
+            "Clear error",
+          ),
+        ),
+        @minimoon_ui.text_field(
+          state,
+          value,
+          set_value.map(value => _ => value),
+        ),
+      ])
+    }),
+  )
+  let before = runtime.get(@testing.by_id("email"))
+  assert_eq(before.prop("ariaInvalid"), Some(Json::boolean(true)))
+  assert_eq(before.prop("ariaDescribedBy"), Some(Json::string("email-error")))
+  let _ = runtime.tap(@testing.by_id("clear-error"))
+  let after = runtime.get(@testing.by_id("email"))
+  assert_eq(after.identity(), before.identity())
+  assert_eq(after.prop("ariaInvalid"), Some(Json::boolean(false)))
+  assert_eq(
+    after.prop("ariaDescribedBy"),
+    Some(Json::string("email-description")),
+  )
+  let _ = runtime.input(@testing.by_id("email"), "person@example.com")
+  assert_eq(
+    runtime.get(@testing.by_id("email")).prop("value"),
+    Some(Json::string("person@example.com")),
+  )
+  let _ = runtime.dispose()
+}
+
+///|
 test "Select externally controlled open retains custom rendering and native selection guards" {
   let runtime = @testing.mount(
     form_test_page(page => {

@@ -8,7 +8,7 @@ is recorded in the repository's
 ## [0.2.1] (candidate)
 
 - Require core `0.4.1` and version the native resource bundle at `0.2.1`.
-  Align source builds with MoonBit RC2 and Node `>=26.15.0`.
+  Align source builds with MoonBit RC2 and Node `>=26.15.1`.
 - Upgrade the optional Markdown parser to cmark `0.4.20`. It uses unicode
   `0.7.1` and `moonx` for entity generation. Remove the old direct ucd pin.
   The published UI `0.2.0` archive still declares core `0.3.0`.

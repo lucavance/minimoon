@@ -95,10 +95,10 @@ qualified core `@json.Json` / `@json.ToJson` spellings. Compatibility checks
 retain trait membership, declaration contents, local bindings and package
 identity; historical snapshots remain unchanged.
 
-Repository and source-generated Starter tooling require Node `>=26.15.0`.
-Current source uses global `vp 1.10.0` to manage pinned Bun `1.4.5`.
+Repository and source-generated Starter tooling require Node `>=26.15.1`.
+Current source uses global `vp 1.11.1` to manage pinned Bun `1.4.5`.
 `devEngines.runtime` selects the Node `26` series without adding `.node-version`.
-CI pins Node `26.15.0` for reproducible validation.
+CI pins Node `26.15.1` for reproducible validation.
 Update CI, the package consumer gate, starter guidance and compatibility notes
 together when changing these constraints.
 
@@ -169,7 +169,7 @@ Use the exact application style versions for the selected CLI:
 | `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` | `5.7.8` | `5.8.0` |
 | `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` | Bun `1.4.5` | Bun `1.4.5` |
 | `devEngines.runtime` | Node `26.11.1` | Node `26.12.1` | Node `26` | Node `26` | Node `26` |
-| `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` | `>=26.13.1` | `>=26.15.0` |
+| `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` | `>=26.13.1` | `>=26.15.1` |
 | `overrides.source-map-js` | `1.2.2` | `1.2.2` | `1.2.2` | `1.2.2` | `1.3.0` |
 | `overrides.picomatch` | — | — | `npm:@ryotsu/picomatch@4.0.7-a` | `npm:@ryotsu/picomatch@4.0.7-a` | — |
 
@@ -184,7 +184,7 @@ The
 records the withdrawal of the former `braces` advisory.
 
 Only the repository needs `acorn 8.19.2` and `eslint-scope 9.1.3` for validation.
-Use `vp 1.10.0` for current source. Follow the
+Use `vp 1.11.1` for current source. Follow the
 [quickstart](../guides/miniapp_quickstart.md#prerequisites); separate Bun and
 local `vite-plus`, Vite or Vitest packages are unnecessary. The
 missing-local-`vite-plus` notice is expected.

@@ -40,8 +40,8 @@
 
 下方安装的已发布 CLI 检查 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`，
 其 Starter 要求 Node `>=26.13.1`。使用当前源码时，准备
-`moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、Node `>=26.15.0` 和全局
-`vp 1.10.0`。预览应用需要支持 Skyline 的微信开发者工具。
+`moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、Node `>=26.15.1` 和全局
+`vp 1.11.1`。预览应用需要支持 Skyline 的微信开发者工具。
 `vp` 管理 Node 和内部使用的 Bun `1.4.5`，无需单独安装 Bun。
 [环境说明](docs/guides/miniapp_quickstart.md#prerequisites)（英文）包含版本检查与可选的 Git 源码流程。
 

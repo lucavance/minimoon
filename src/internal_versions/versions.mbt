@@ -28,7 +28,7 @@ pub let moon_version = "0.1.20261207 (454d7df 2026-12-07)"
 pub let moonc_version = "v1.0.0-rc2+ca74ebe6d (2026-12-04)"
 
 ///|
-pub let vp_version = "1.10.0"
+pub let vp_version = "1.11.1"
 
 ///|
 pub let bun_version = "1.4.5"

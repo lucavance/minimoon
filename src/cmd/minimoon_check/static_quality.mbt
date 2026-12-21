@@ -1,8 +1,8 @@
 ///|
-let supported_node_engine = ">=26.15.0"
+let supported_node_engine = ">=26.15.1"
 
 ///|
-let primary_node_version = "26.15.0"
+let primary_node_version = "26.15.1"
 
 ///|
 let supported_bun_version = @versions.bun_version

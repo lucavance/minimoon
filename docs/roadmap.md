@@ -5,7 +5,7 @@
 ### MoonBit RC2 candidates for core 0.4.1 and UI 0.2.1
 
 The checkout targets `moon` / `moonrun 0.1.20261207` and
-`moonc v1.0.0-rc2+ca74ebe6d`. The new Starter requires Node `>=26.15.0`.
+`moonc v1.0.0-rc2+ca74ebe6d`. The new Starter requires Node `>=26.15.1`.
 UI Markdown uses cmark `0.4.20`, and documentation diagrams use Mermaid CLI
 `12.2.0`. See the [source and registry comparison](reference/compatibility_and_upgrades.md#toolchain-compatibility).
 Revalidate any changed fixture fingerprint before claiming Skyline acceptance.

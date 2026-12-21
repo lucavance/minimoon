@@ -8,9 +8,10 @@
 当前源码有独立的工具链固定版本；已发布归档保持不可变。
 现有调用继续受支持，Nova 是默认视觉方案；使用 `theme(preset=VegaV1)` 保留旧方案。
 
-当前参考 RUI 0.3.6，来自 Rabbita 提交
-`7d5940fed9b1ba795c84582394024233997ec267`。历史 RUI 0.1.1 的 517 符号映射
-与新的根包／Markdown 655 符号映射并存。组件库使用公开的 Minimoon 节点与 Val 组合，
+当前上游参考审计使用 RUI 0.5.4，来自 Rabbita 提交
+`e379b13c9efbb814f9c4ba18824fd5fdd1b9cf61`。原生主题配方仍以 RUI 0.3.6
+为适配来源，历史 RUI 0.1.1 的 517 符号映射与根包／Markdown 655 符号映射保持不变。
+组件库使用公开的 Minimoon 节点与 Val 组合，
 不依赖 Rabbita 浏览器运行时。MIT 声明和上游视觉方案归属保留在 [LICENSE](LICENSE) 与
 [第三方声明](THIRD_PARTY_NOTICES.md)。版本变更见[更新日志](CHANGELOG.md)（英文）。
 
@@ -30,7 +31,7 @@
 ## 安装
 
 当前源码使用 `moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、源码 CLI、
-全局 `vp 1.10.0`、Node `26` 和 Bun `1.4.5`，要求 Node `>=26.15.0`。
+全局 `vp 1.11.1`、Node `26` 和 Bun `1.4.5`，要求 Node `>=26.15.1`。
 已发布归档保留发布时的要求，见[兼容表](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)（英文）。
 按[环境说明](https://github.com/lucavance/minimoon/blob/main/docs/guides/miniapp_quickstart.md#prerequisites)（英文）准备环境，
 无需另外安装 Bun 或本地 `vite-plus`。先在[项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
@@ -83,7 +84,7 @@ Contract v11/runtime ABI v13。结合共享状态时，按[App 设置](https://g
 ## 升级现有 UI 应用
 
 将 CLI 与直接核心依赖升级至 `0.4.1`，UI 升级至 `0.2.1`。
-使用当前源码构建时，在 `devEngines.runtime` 中设置 Node `26`，`engines.node` 设为 `">=26.15.0"`，
+使用当前源码构建时，在 `devEngines.runtime` 中设置 Node `26`，`engines.node` 设为 `">=26.15.1"`，
 `devEngines.packageManager` 中设置 Bun `1.4.5`。现有样式 `package.json` 使用
 weapp-tailwindcss `5.8.0`、Tailwind `4.3.5` 和 PostCSS `8.5.35` 及对应 override。
 将 `overrides.source-map-js` 固定为 `1.3.0`，

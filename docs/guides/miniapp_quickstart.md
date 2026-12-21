@@ -12,9 +12,9 @@ release process first. [Back to README](../../README.md).
 - For the [source workflow](#create-from-the-current-source), use
   `moon 0.1.20261207` with `moonc v1.0.0-rc2+ca74ebe6d`. Keep `moonx`
   on PATH for the optional UI Markdown build.
-- Global `vp 1.10.0` for current source, managing Node `26` and Bun `1.4.5`.
+- Global `vp 1.11.1` for current source, managing Node `26` and Bun `1.4.5`.
   A separate Node or Bun installation is unnecessary; the supported Node range
-  is `>=26.15.0`.
+  is `>=26.15.1`.
 - A writable development directory with enough free space, and WeChat
   Developer Tools with Skyline support.
 - Git is needed only for the optional [source workflow](#create-from-the-current-source).
@@ -30,10 +30,10 @@ Previous registry CLI `0.2.5` keeps its released pins; see the
 Install the current source's pinned global CLI on macOS/Linux:
 
 ```bash
-curl -fsSL https://vite.plus | VP_VERSION=1.10.0 bash
+curl -fsSL https://vite.plus | VP_VERSION=1.11.1 bash
 ```
 
-On Windows PowerShell, set `$env:VP_VERSION = "1.10.0"`, then run
+On Windows PowerShell, set `$env:VP_VERSION = "1.11.1"`, then run
 `irm https://vite.plus/ps1 | iex`. See the
 [official installer guide](https://viteplus.dev/guide/).
 Open a new terminal, initialize its managed environment, and check the tools:
@@ -52,9 +52,9 @@ PATH, as configured by the installer. The repository and apps generated from
 current source declare `devEngines.runtime` Node `26` and
 `devEngines.packageManager` Bun `1.4.5`;
 inside either directory, `vp node --version` should report a Node 26 release
-at or above `v26.15.0`. `vp env current` shows both selected versions.
+at or above `v26.15.1`. `vp env current` shows both selected versions.
 No `.node-version` is needed.
-CI pins Node `26.15.0` for reproducible validation.
+CI pins Node `26.15.1` for reproducible validation.
 
 CI uses the official prebuilt MoonBit `1.0.0-rc2+ca74ebe6d`
 (`moon`/`moonrun 0.1.20261207`, commit `454d7df`) and verifies archive
