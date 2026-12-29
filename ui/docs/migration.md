@@ -72,6 +72,10 @@ patterns are evaluated through local form, calendar, data-table, message
 retention and transaction tests. No browser runtime, DOM API or upstream module
 is added to the Minimoon dependency graph.
 
+The [2026-12-29 review](../../docs/reference/rabbita_and_rui_audit.md#2026-12-29-follow-up)
+found no RUI changes in Rabbita `0.20.0`. Its new static asset handling
+applies to server deployments.
+
 [The machine-readable API map](rui_api_map.json) records each symbol, original interface line, local implementation path, migration classification, and any unresolved capability. `adapted` means a native equivalent, `consolidated` means shared builders/types or explicit state replace several upstream parts, `native_substitution` means a deliberately different host mechanism, and `partial` means a known substantive gap. Classification never promises identical signatures, pixels, or browser behavior.
 
 RUI is MIT-licensed; the pinned source and its third-party notices were reviewed before implementation. The repository’s [third-party notice](../THIRD_PARTY_NOTICES.md) records the retained Rabbita/RUI, shadcn/ui, and React DayPicker attribution. Vega-v1 is a locally owned native theme adaptation, not runtime-loaded upstream CSS.

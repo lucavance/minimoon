@@ -115,7 +115,7 @@ Before starting a task:
 4. Inspect the relevant source, tests, generated artifacts, and documentation
    before proposing or implementing a change.
 
-Install global `vp 1.11.1` and initialize its managed environment
+Install global `vp 1.12.0` and initialize its managed environment
 as documented in `docs/guides/miniapp_quickstart.md`. For a fresh checkout,
 prepare the pinned environment with:
 
@@ -159,14 +159,14 @@ the user explicitly authorizes that action.
   whitespace and trailing commas when the exact formatting is not the behavior
   under test.
 
-- The current toolchain is `moon 0.1.20261207` with `moonc v1.0.0-rc2+ca74ebe6d`
-  and `moonrun 0.1.20261207`. CI pins that official prebuilt release and checks
+- The current toolchain is `moon 0.1.20261218` with `moonc v1.0.0-rc3+59b6157b9`
+  and `moonrun 0.1.20261218`. CI pins that official prebuilt release and checks
   both archive SHA-256 values and all exact tool versions. The repository targets
   this current MoonBit release; older compatibility jobs are not maintained.
   `moon check` writes `.mbti` files by default, so read-only checks use
   `--no-mbti`; `moon info` remains the explicit interface step. Rust is not
-  required. JavaScript tooling requires Node `>=26.15.1`; global `vp 1.11.1`
-  manages Bun `1.4.5`. The repository and Starters generated from current source
+  required. JavaScript tooling requires Node `>=26.15.1`; global `vp 1.12.0`
+  manages Bun `1.5.0`. The repository and Starters generated from current source
   select Node `26` through `devEngines.runtime`; CI pins `26.15.1`.
   No `.node-version` is committed or generated. Updating the toolchain pin requires review and
   regeneration/validation of affected artifacts.
@@ -182,8 +182,9 @@ the user explicitly authorizes that action.
   Current source uses async `0.22.11`, x `0.5.10` and UI cmark `0.4.20`
   with transitive unicode `0.7.1`. Keep `moonx` on PATH for cmark.
   Source Starter pins are Tailwind `4.3.5`, PostCSS `8.5.35`,
-  weapp-tailwindcss `5.8.0` and source-map-js `1.3.0`. Resolve picomatch
-  from upstream within each dependency's range.
+  weapp-tailwindcss `5.8.3` and source-map-js `1.3.0`. Security overrides
+  pin domutils `4.1.2` and postcss-selector-parser `7.2.1`. Resolve
+  picomatch from upstream within each dependency's range.
   Documentation diagrams use Mermaid CLI `12.2.0`.
   Registry CLI `0.4.0` retains MoonBit RC1, vp `1.8.0`, Node `>=26.13.1`,
   PostCSS `8.5.33`, weapp-tailwindcss `5.7.8` and its released overrides.

@@ -1,29 +1,25 @@
 ///|
-fn runtime_package_source(
-  page_import : String,
-  program : String,
-  print_contract : Bool,
-) -> String {
-  let call = "@page." + program + "()"
-  let main = if print_contract {
-    "fn main { println(" + call + ".contract()) }"
+fn contract_package_source(program : String, application? : Json) -> String {
+  if application is Some(application) {
+    "///|\nfn main { println(@minimoon.App::preview(@application." +
+    application_program(application) +
+    "(), deps => @minimoon.Page::contract(@page." +
+    program +
+    "(deps)))) }\n"
   } else {
-    "fn main { () }"
+    "///|\nfn main { println(@minimoon.Page::contract(@page." +
+    program +
+    "())) }\n"
   }
-  runtime_registry_source(
-    main,
-    "  let program = " +
-    call +
-    "\n" +
-    "  guard page_id == program.id() else { abort(\"runtime page id mismatch\") }\n" +
-    "  minimoon_register_page(page_id, program.create_runtime(input~, layout~))\n",
-    "page import: " + page_import,
-  )
+}
+
+///|
+fn runtime_export(name : String) -> String {
+  "///|\n#export_name(\"\{name}\")\npub fn \{name}"
 }
 
 ///|
 fn runtime_registry_source(
-  main : String,
   create_body : String,
   import_note : String,
 ) -> String {
@@ -32,17 +28,14 @@ fn runtime_registry_source(
   "///|\n" +
   "let minimoon_next_instance_id : Ref[Int] = Ref(0)\n\n" +
   runtime_creation_helpers() +
-  "///|\n" +
-  main +
-  "\n\n" +
-  "///|\n" +
-  "pub fn minimoon_runtime_version() -> Int { @minimoon.runtime_api_version() }\n\n" +
-  "///|\n" +
-  "pub fn minimoon_runtime_state_abi_version() -> Int { " +
+  runtime_export("minimoon_runtime_version") +
+  "() -> Int { @minimoon.runtime_api_version() }\n\n" +
+  runtime_export("minimoon_runtime_state_abi_version") +
+  "() -> Int { " +
   @versions.runtime_api_version().to_string() +
   " }\n\n" +
-  "///|\n" +
-  "pub fn minimoon_runtime_create_app(page_id : String, input_json : String, layout_json : String) -> String {\n" +
+  runtime_export("minimoon_runtime_create_app") +
+  "(page_id : String, input_json : String, layout_json : String) -> String {\n" +
   "  let input = match minimoon_decode_input(input_json) { Ok(input) => input; Err(error) => return minimoon_creation_error(error.message()) }\n" +
   "  let layout = minimoon_decode_layout(layout_json)\n" +
   create_body +
@@ -79,8 +72,8 @@ fn runtime_registry_source(
     [("key", "String"), ("payload_json", "String")],
   ) +
   runtime_proxy_function("snapshot", "instance.snapshot()", []) +
-  "///|\n" +
-  "pub fn minimoon_runtime_dispose(instance_id : String) -> String {\n" +
+  runtime_export("minimoon_runtime_dispose") +
+  "(instance_id : String) -> String {\n" +
   "  match minimoon_instances.get(instance_id) {\n" +
   "    Some(instance) => {\n" +
   "      let commands = instance.dispose()\n" +
@@ -123,7 +116,6 @@ fn app_runtime_package_source(
     imports.push(string(pages[index], "package"))
   }
   runtime_registry_source(
-    "fn main { () }",
     "  let runtime = match page_id {\n" +
     factories.join("") +
     "    _ => abort(\"unknown runtime page id: \" + page_id)\n" +
@@ -143,9 +135,7 @@ fn runtime_proxy_function(
   for arg in args {
     parameters.push(arg.0 + " : " + arg.1)
   }
-  "///|\n" +
-  "pub fn minimoon_runtime_" +
-  name +
+  runtime_export("minimoon_runtime_" + name) +
   "(" +
   parameters.join(", ") +
   ") -> String {\n" +
@@ -179,35 +169,9 @@ fn app_runtime_package_manifest(
   "import {\n" +
   imports.join("") +
   "}\n\n" +
-  runtime_link_options(application=application is Some(_))
-}
-
-///|
-fn runtime_link_options(application~ : Bool = false) -> String {
   "supported_targets = \"js\"\n\n" +
-  "pkgtype(kind: \"executable\")\n\n" +
-  "options(\n" +
-  "  link: {\n" +
-  "    \"js\": {\n" +
-  "      \"format\": \"cjs\",\n" +
-  "      \"exports\": [\n" +
-  "        \"minimoon_runtime_version\",\n" +
-  "        \"minimoon_runtime_state_abi_version\",\n" +
-  "        \"minimoon_runtime_create_app\",\n" +
-  "        \"minimoon_runtime_mount\",\n" +
-  "        \"minimoon_runtime_update_layout\",\n" +
-  "        \"minimoon_runtime_dispatch\",\n" +
-  "        \"minimoon_runtime_dispatch_batch\",\n" +
-  "        \"minimoon_runtime_lifecycle\",\n" +
-  "        \"minimoon_runtime_resolve_effect\",\n" +
-  "        \"minimoon_runtime_subscription\",\n" +
-  "        \"minimoon_runtime_snapshot\",\n" +
-  "        \"minimoon_runtime_dispose\",\n" +
-  (if application { application_export_options() } else { "" }) +
-  "      ],\n" +
-  "    },\n" +
-  "  },\n" +
-  ")\n"
+  "pkgtype(kind: \"foreign_library\")\n\n" +
+  "options(link: { \"js\": { \"format\": \"cjs\" } })\n"
 }
 
 ///|
@@ -253,14 +217,14 @@ async fn emit_host_bridge(
 ///|
 fn contract_package_manifest(
   page_import : String,
-  input_decoder~ : Bool = true,
+  application_import_line : String,
 ) -> String {
   "import {\n" +
   "  \"lampclaw/minimoon\" @minimoon,\n" +
+  application_import_line +
   "  " +
   page_import.escape() +
   " @page,\n" +
-  (if input_decoder { "  \"moonbitlang/core/json\",\n" } else { "" }) +
   "}\n\n" +
   "supported_targets = \"js\"\n\n" +
   "pkgtype(kind: \"executable\")\n"
@@ -324,30 +288,18 @@ async fn compile_page_contract(
   if @fs.exists(target_dir) {
     @fs.rmdir(target_dir, recursive=true)
   }
-  let manifest = contract_package_manifest(
-    page_import,
-    input_decoder=application is None,
-  )
-  let manifest = if application is Some(application) {
-    manifest.replace_all(
-      old="import {\n",
-      new="import {\n" + application_import(module_id, application),
-    )
+  let app_import = if application is Some(application) {
+    application_import(module_id, application)
   } else {
-    manifest
+    ""
   }
-  write(join(temp_dir, "moon.pkg"), manifest)
+  write(
+    join(temp_dir, "moon.pkg"),
+    contract_package_manifest(page_import, app_import),
+  )
   write(
     join(temp_dir, "main.mbt"),
-    if application is Some(application) {
-      "///|\nfn main { println(@minimoon.App::preview(@application." +
-      application_program(application) +
-      "(), deps => @minimoon.Page::contract(@page." +
-      program +
-      "(deps)))) }\n"
-    } else {
-      runtime_package_source(page_import, program, true)
-    },
+    contract_package_source(program, application?),
   )
   let result = {
     let _ = run_checked(

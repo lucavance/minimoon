@@ -97,8 +97,8 @@ vp run minimoon verify examples/miniapp_draft_workbench --candidate
 <!-- minimoon:rebuild:end -->
 
 该命令会先构建 release 模式产物，再执行自动化候选验证；完成后重新导入或编译同一目录。
-源码环境使用 `moon 0.1.20261207`／`moonc v1.0.0-rc2+ca74ebe6d`、全局 `vp 1.11.1`、
-Node `>=26.15.1`、受管理的 Bun `1.4.5` 和 `moonbitlang/async 0.22.11`。
+源码环境使用 `moon 0.1.20261218`／`moonc v1.0.0-rc3+59b6157b9`、全局 `vp 1.12.0`、
+Node `>=26.15.1`、受管理的 Bun `1.5.0` 和 `moonbitlang/async 0.22.11`。
 使用匹配的 CLI，不混用旧工具生成的文件；注册表可用性见[项目状态](../../docs/project_status.md)。
 
 ## 维护者验收与边界

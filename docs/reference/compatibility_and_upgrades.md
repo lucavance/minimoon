@@ -58,7 +58,7 @@ is the verified MiniApp host format; ESM is not an implied upgrade.
 | `0.3.2` | `0.2.0` | Published core-only release with Skyline scroll sizing and refreshed Starter pins |
 | `0.3.3` | `0.2.0` | Core-only release with Babel settings, internal lifecycle refactoring and refreshed toolchains. UI declares core `0.3.0` |
 | `0.4.0` | `0.2.0` | Published core release aligned with MoonBit 1.0.0-rc1 and refreshed MoonBit/JS dependencies; UI remains immutable and declares core `0.3.0` |
-| `0.4.1` | `0.2.1` | MoonBit RC2 candidates. UI declares core `0.4.1` and uses cmark `0.4.20` |
+| `0.4.1` | `0.2.1` | MoonBit RC3 candidates. UI declares core `0.4.1` and uses cmark `0.4.20` |
 
 Previously published archives and their dependency declarations remain immutable.
 Upgrade the CLI and direct core dependency to `0.4.0`, and optional UI to `0.2.0`.
@@ -72,8 +72,8 @@ consumer gates for another pair.
 ## Toolchain compatibility
 
 Current source, carrying core `0.4.1` / UI `0.2.1` version metadata, targets
-`moon 0.1.20261207` with
-`moonc v1.0.0-rc2+ca74ebe6d` and `moonrun 0.1.20261207`. CI pins the official
+`moon 0.1.20261218` with
+`moonc v1.0.0-rc3+59b6157b9` and `moonrun 0.1.20261218`. CI pins the official
 prebuilt release, verifies both archive SHA-256 values and all exact tool
 versions, and does not maintain older MoonBit compatibility jobs. No Rust is
 required. Direct dependencies are
@@ -84,11 +84,12 @@ The previous direct ucd constraint is no longer needed.
 
 The published `0.4.0` CLI checks for `moon` / `moonrun 0.1.20261126` and
 `moonc v1.0.0-rc1+3c0520448`. It shipped with vp `1.8.0`, async `0.22.10`
-and x `0.5.8`. Use the source CLI to work with RC2.
+and x `0.5.8`. Use the source CLI to work with RC3.
 
 The current MoonBit compiler writes `.mbti` files during `moon check`. Use
 `--no-mbti` for read-only checks; `moon info` emits canonical interfaces.
-Frozen API comparisons remain explicit and review any compiler spelling changes.
+RC3 changes the generated header comment in `.mbti` files. All declarations
+and frozen API snapshots remain unchanged.
 The reviewed `0.10.21` representation migration accepts `#derive(...)` in
 place of trailing `derive(...)`, including reordered trait names, and the
 qualified core `@json.Json` / `@json.ToJson` spellings. Compatibility checks
@@ -96,7 +97,7 @@ retain trait membership, declaration contents, local bindings and package
 identity; historical snapshots remain unchanged.
 
 Repository and source-generated Starter tooling require Node `>=26.15.1`.
-Current source uses global `vp 1.11.1` to manage pinned Bun `1.4.5`.
+Current source uses global `vp 1.12.0` to manage pinned Bun `1.5.0`.
 `devEngines.runtime` selects the Node `26` series without adding `.node-version`.
 CI pins Node `26.15.1` for reproducible validation.
 Update CI, the package consumer gate, starter guidance and compatibility notes
@@ -166,10 +167,12 @@ Use the exact application style versions for the selected CLI:
 | --- | --- | --- | --- | --- | --- |
 | `@tailwindcss/cli` and `tailwindcss` | `4.3.3` | `4.3.3` | `4.3.5` | `4.3.5` | `4.3.5` |
 | `postcss`, including `overrides.postcss` | `8.5.30` | `8.5.32` | `8.5.33` | `8.5.33` | `8.5.35` |
-| `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` | `5.7.8` | `5.8.0` |
-| `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` | Bun `1.4.5` | Bun `1.4.5` |
+| `weapp-tailwindcss` | `5.6.1` | `5.6.3` | `5.7.5` | `5.7.8` | `5.8.3` |
+| `devEngines.packageManager` | Bun `1.4.3` | Bun `1.4.4` | Bun `1.4.4` | Bun `1.4.5` | Bun `1.5.0` |
 | `devEngines.runtime` | Node `26.11.1` | Node `26.12.1` | Node `26` | Node `26` | Node `26` |
 | `engines.node` | `>=24.20.0` | `>=26.12.1` | `>=26.13.1` | `>=26.13.1` | `>=26.15.1` |
+| `overrides.domutils` | — | — | — | — | `4.1.2` |
+| `overrides.postcss-selector-parser` | — | — | — | — | `7.2.1` |
 | `overrides.source-map-js` | `1.2.2` | `1.2.2` | `1.2.2` | `1.2.2` | `1.3.0` |
 | `overrides.picomatch` | — | — | `npm:@ryotsu/picomatch@4.0.7-a` | `npm:@ryotsu/picomatch@4.0.7-a` | — |
 
@@ -184,7 +187,7 @@ The
 records the withdrawal of the former `braces` advisory.
 
 Only the repository needs `acorn 8.19.2` and `eslint-scope 9.1.3` for validation.
-Use `vp 1.11.1` for current source. Follow the
+Use `vp 1.12.0` for current source. Follow the
 [quickstart](../guides/miniapp_quickstart.md#prerequisites); separate Bun and
 local `vite-plus`, Vite or Vitest packages are unnecessary. The
 missing-local-`vite-plus` notice is expected.
@@ -194,7 +197,7 @@ checks use `vp run --no-cache <task>`. Preserve the native MoonBit build pipelin
 Vite+ built-ins `vp build`, `vp test` and `vp check` do not run Minimoon tasks.
 Bun remains the package-manager/runtime backend and `bun.lock` remains tracked.
 Internal Bun tools execute through the shared launcher using
-`vp env exec bun <arguments>` with process-local `VP_BUN_VERSION=1.4.5`.
+`vp env exec bun <arguments>` with process-local `VP_BUN_VERSION=1.5.0`.
 Bun management must be enabled (`vp env on bun`); the direct managed launch
 preserves process termination and cancellation. The stylesheet adapter uses
 `vp node` because weapp-tailwindcss requires Node's `findPackageJSON`.
@@ -226,7 +229,8 @@ and regenerate all host output for protocol 9.
 4. Update the application's `package.json` to the selected CLI's style
    versions, Node floor and overrides from the table above. Set
    `devEngines.runtime` to `{ "name": "node", "version": "26" }` alongside
-   `devEngines.packageManager: { "name": "bun", "version": "1.4.5" }`. Run
+   `devEngines.packageManager` set to Bun `1.4.5` for CLI `0.4.0` or
+   Bun `1.5.0` for the source CLI. Run
    `vp install` to update its lockfile. Rebuilding does not rewrite an existing
    manifest. Subsequent reproducible installs use `vp install --frozen-lockfile`.
 5. Apply explicit package qualification and public derived-method extensions
@@ -295,8 +299,9 @@ verification obligations are recorded in the
 Build the CLI from this checkout and use a workspace containing the source
 core. Confirm the source CLI reports `0.4.1`. Run
 `minimoon upgrade <app>` to preview updates for a `0.3.2`, `0.3.3` or
-`0.4.0` Starter. The source CLI removes the exact Starter picomatch fork pin
-and leaves custom picomatch overrides intact. Conflicting managed pins stop
+`0.4.0` Starter. The source CLI adds missing domutils and postcss-selector-parser
+overrides and removes the exact Starter picomatch fork pin. It leaves custom
+picomatch overrides intact. Conflicting managed pins stop
 the upgrade. Run `minimoon upgrade <app> --apply` to write the manifests,
 then run `vp install` and `minimoon doctor . --json` in the app directory.
 

@@ -122,12 +122,6 @@ async fn static_suite(root : String) -> Unit {
     ] {
     require_file(root, path)
   }
-  require_text(
-    root, ".github/workflows/test.yml", "MOON_RELEASE: 1.0.0-rc2+ca74ebe6d",
-  )
-  require_text(
-    root, ".github/workflows/test.yml", "MOONC_VERSION: v1.0.0-rc2+ca74ebe6d (2026-12-04)",
-  )
   for
     token in [
       "cargo build", "rustup toolchain", "./.github/actions/setup-moonbit",
@@ -199,7 +193,11 @@ async fn static_suite(root : String) -> Unit {
     ] {
     for
       token in [
-        "0.1.20261207", "1.0.0-rc2+ca74ebe6d", supported_node_engine, supported_bun_version,
+        @versions.moon_version.split(" ").next().unwrap().to_owned(),
+        @versions.moon_release,
+        @versions.vp_version,
+        supported_node_engine,
+        supported_bun_version,
       ] {
       require_text(root, path, token)
     }

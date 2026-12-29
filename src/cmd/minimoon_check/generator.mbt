@@ -635,7 +635,9 @@ async fn generator_suite(root : String) -> Unit {
     guard generated_overrides == repository_overrides &&
       generated_overrides
       is {
+        "domutils": String(_),
         "postcss": String(_),
+        "postcss-selector-parser": String(_),
         "source-map-js": String(_),
         "picomatch"? : None,
         ..

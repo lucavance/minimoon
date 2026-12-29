@@ -64,9 +64,11 @@ fn upgrade_package(source : String, changes : Array[String]) -> String raise {
     "devDependencies.postcss": ["8.5.32", "8.5.33"],
     "overrides.postcss": ["8.5.32", "8.5.33"],
     "overrides.source-map-js": ["1.2.2"],
-    "devDependencies.weapp-tailwindcss": ["5.6.3", "5.7.5", "5.7.6", "5.7.8"],
+    "devDependencies.weapp-tailwindcss": [
+      "5.6.3", "5.7.5", "5.7.6", "5.7.8", "5.8.0",
+    ],
     "devEngines.runtime.version": ["26.12.1"],
-    "devEngines.packageManager.version": ["1.4.4"],
+    "devEngines.packageManager.version": ["1.4.4", "1.4.5"],
   }
   fn merge(actual : Json, expected : Json, parent : String) -> Unit raise {
     guard actual is Object(fields) && expected is Object(template) else {
@@ -87,6 +89,11 @@ fn upgrade_package(source : String, changes : Array[String]) -> String raise {
         continue
       }
       match (current, next) {
+        (None, String(_)) if name == "overrides.domutils" ||
+          name == "overrides.postcss-selector-parser" => {
+          fields[key] = next
+          changes.push("package.json " + name + " -> " + next.stringify())
+        }
         (Some(Object(_) as nested), Object(_)) => merge(nested, next, name)
         (Some(String(value)), String(_)) if old.get(name) is Some(versions) &&
           versions.contains(value) => {

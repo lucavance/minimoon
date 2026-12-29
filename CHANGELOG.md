@@ -6,12 +6,17 @@ tags.
 
 ## [0.4.1] (candidate)
 
-- Target MoonBit `1.0.0-rc2+ca74ebe6d` with async `0.22.11` and x `0.5.10`.
+- Target MoonBit `1.0.0-rc3+59b6157b9` with async `0.22.11` and x `0.5.10`.
   Use core path resolution and preserve existing comparison method names.
-- Require Node `>=26.15.1` for source builds and new Starters. Use vp `1.11.1`
-  with Bun `1.4.5`, PostCSS `8.5.35`, weapp-tailwindcss `5.8.0` and
-  source-map-js `1.3.0`. Starter upgrades remove only the former picomatch fork
-  pin and preserve application overrides.
+- Generate the CommonJS runtime as a MoonBit `foreign_library` with
+  `#export_name` on each host entry point. Keep contract probes executable
+  and preserve runtime ABI 13.
+- Require Node `>=26.15.1` for source builds and new Starters. Use vp `1.12.0`
+  with Bun `1.5.0`, PostCSS `8.5.35`, weapp-tailwindcss `5.8.3` and
+  source-map-js `1.3.0`.
+- Pin domutils `4.1.2` and postcss-selector-parser `7.2.1` so Starter
+  upgrades refresh vulnerable lockfile entries. Upgrades reject conflicting
+  pins and remove only the former Starter picomatch fork.
 - Update validation to Acorn `8.19.2` and eslint-scope `9.1.3`. Render the 21
   architecture diagrams with Mermaid CLI `12.2.0`.
 

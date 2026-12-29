@@ -102,12 +102,12 @@ async fn vp_toolchain_policy(root : String) -> Unit {
   guard installers.length() == 1 &&
     installers.all(line => {
       line.contains(
-        "voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11",
+        "voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060",
       )
     }) else {
     abort("the CI job must pin the reviewed setup-vp action")
   }
-  for setting in ["version: 1.11.1", "run-install: false"] {
+  for setting in ["version: " + @versions.vp_version, "run-install: false"] {
     guard workflow.split("\n").filter(line => line.trim() == setting).count() ==
       1 else {
       abort("the CI job must explicitly set " + setting)
@@ -115,10 +115,19 @@ async fn vp_toolchain_policy(root : String) -> Unit {
   }
   for
     token in [
-      "version: 1.11.1", "vp install --frozen-lockfile", "vp env current --json",
-      "vp run --no-cache check:coverage", "vp run --no-cache check:candidate", "sha256sum --check --strict",
-      "name: Setup MoonBit", "MOON_VERSION: 0.1.20261207 (454d7df 2026-12-07)", "MOONC_VERSION: v1.0.0-rc2+ca74ebe6d (2026-12-04)",
-      "\"moon $MOON_VERSION\"", "\"moonrun $MOON_VERSION\"", "\"moonc $MOONC_VERSION\"",
+      "VP_PACKAGE_MANAGER: bun@" + supported_bun_version,
+      "vp install --frozen-lockfile",
+      "vp env current --json",
+      "vp run --no-cache check:coverage",
+      "vp run --no-cache check:candidate",
+      "sha256sum --check --strict",
+      "name: Setup MoonBit",
+      "MOON_RELEASE: " + @versions.moon_release,
+      "MOON_VERSION: " + @versions.moon_version,
+      "MOONC_VERSION: " + @versions.moonc_version,
+      "\"moon $MOON_VERSION\"",
+      "\"moonrun $MOON_VERSION\"",
+      "\"moonc $MOONC_VERSION\"",
     ] {
     require_text(root, workflow_path, token)
   }

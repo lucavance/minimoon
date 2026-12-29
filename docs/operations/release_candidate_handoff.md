@@ -1,6 +1,6 @@
 # Release candidate handoff
 
-The MoonBit 1.0.0-rc2 candidates are core `0.4.1` and UI `0.2.1`. Publish
+The MoonBit 1.0.0-rc3 candidates are core `0.4.1` and UI `0.2.1`. Publish
 core first, verify fresh consumers, then publish the independently extracted
 UI with its core `0.4.1` dependency. Local validation evidence
 for both maintained fixtures is fingerprint-bound and Git-ignored. Public

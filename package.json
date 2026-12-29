@@ -29,12 +29,12 @@
     "eslint-scope": "9.1.3",
     "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
-    "weapp-tailwindcss": "5.8.0"
+    "weapp-tailwindcss": "5.8.3"
   },
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.5",
+      "version": "1.5.0",
       "onFail": "download"
     },
     "runtime": {
@@ -44,7 +44,9 @@
     }
   },
   "overrides": {
+    "domutils": "4.1.2",
     "postcss": "8.5.35",
+    "postcss-selector-parser": "7.2.1",
     "source-map-js": "1.3.0"
   }
 }

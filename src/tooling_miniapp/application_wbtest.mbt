@@ -17,10 +17,47 @@ test "application generation imports typed deps and exports the separate owner l
   assert_true(source.contains("minimoon_instances.clear()"))
   let manifest = app_runtime_package_manifest("test/app", pages, application~)
   assert_true(manifest.contains("\"test/app/app\" @application"))
-  assert_true(manifest.contains("minimoon_application_start"))
+  assert_false(source.contains("fn main"))
   let legacy = app_runtime_package_manifest("test/app", pages)
   assert_false(legacy.contains("@application"))
-  assert_false(legacy.contains("minimoon_application_start"))
+  let page_only = app_runtime_package_source(pages, contracts)
+  assert_false(page_only.contains("minimoon_application_"))
+  for
+    suffix in [
+      "start", "lifecycle", "flush", "resolve_effect", "subscription", "dispose",
+      "capabilities",
+    ] {
+    assert_true(
+      source.contains("#export_name(\"minimoon_application_\{suffix}\")"),
+    )
+  }
+  for runtime in [source, page_only] {
+    for
+      suffix in [
+        "version", "state_abi_version", "create_app", "mount", "update_layout", "dispatch",
+        "dispatch_batch", "lifecycle", "resolve_effect", "subscription", "snapshot",
+        "dispose",
+      ] {
+      assert_true(
+        runtime.contains("#export_name(\"minimoon_runtime_\{suffix}\")"),
+      )
+    }
+  }
+  for pkg in [manifest, legacy] {
+    assert_true(pkg.contains("pkgtype(kind: \"foreign_library\")"))
+    assert_true(pkg.contains("\"format\": \"cjs\""))
+    assert_false(pkg.contains("\"exports\""))
+  }
+}
+
+///|
+test "contract probes stay executable and never export the runtime" {
+  let manifest = contract_package_manifest("test/app/page", "")
+  assert_true(manifest.contains("pkgtype(kind: \"executable\")"))
+  let source = contract_package_source("program")
+  assert_true(source.contains("fn main"))
+  assert_true(source.contains("@minimoon.Page::contract(@page.program())"))
+  assert_false(source.contains("#export_name"))
 }
 
 ///|

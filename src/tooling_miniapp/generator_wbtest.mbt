@@ -213,7 +213,10 @@ test "release metadata declares every renderer statistic" {
 
 ///|
 test "generated runtime exports ABI v13 page-aware creation and batch dispatch" {
-  let source = runtime_package_source("app/page", "program", false)
+  let source = app_runtime_package_source(
+    [Json::object({ "package": Json::string("src/pages/home") })],
+    [Json::object({ "id": Json::string("home") })],
+  )
   assert_true(
     source.contains("minimoon_runtime_state_abi_version() -> Int { 13 }"),
   )

@@ -109,8 +109,8 @@ vp run minimoon verify examples/miniapp_draft_workbench --candidate
 
 This builds release-mode output before automated candidate verification. Reimport
 or recompile the same directory afterwards. Source development uses
-`moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`, global `vp 1.11.1`,
-Node `>=26.15.1`, managed Bun `1.4.5` and `moonbitlang/async 0.22.11`.
+`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`, global `vp 1.12.0`,
+Node `>=26.15.1`, managed Bun `1.5.0` and `moonbitlang/async 0.22.11`.
 Use a matching CLI rather than mixing old generated files; registry availability
 is recorded in [project status](../../docs/project_status.md).
 

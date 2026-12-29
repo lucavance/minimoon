@@ -18,12 +18,12 @@ jobs:
     timeout-minutes: 45
     env:
       VP_NODE_VERSION: 26.15.1
-      VP_PACKAGE_MANAGER: bun@1.4.5
-      MOON_RELEASE: 1.0.0-rc2+ca74ebe6d
-      MOON_VERSION: 0.1.20261207 (454d7df 2026-12-07)
-      MOONC_VERSION: v1.0.0-rc2+ca74ebe6d (2026-12-04)
-      MOON_ARCHIVE_SHA256: bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca
-      MOON_CORE_SHA256: 34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64
+      VP_PACKAGE_MANAGER: bun@1.5.0
+      MOON_RELEASE: 1.0.0-rc3+59b6157b9
+      MOON_VERSION: 0.1.20261218 (6ec65ea 2026-12-18)
+      MOONC_VERSION: v1.0.0-rc3+59b6157b9 (2026-12-22)
+      MOON_ARCHIVE_SHA256: 578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74
+      MOON_CORE_SHA256: 29b5deb23d0deee17dfac59f71a68e74df41d5c6fc3a94a8029a50404c88c5e8
 
     defaults:
       run:
@@ -60,9 +60,9 @@ jobs:
           echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
 
       - name: Setup Vite+ (26.15.1)
-        uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          version: 1.11.1
+          version: 1.12.0
           node-version: 26.15.1
           run-install: false
           cache: true
@@ -70,7 +70,7 @@ jobs:
       - name: Install JS tooling
         run: |
           vp --version
-          vp env current --json | jq -e --arg node "$VP_NODE_VERSION" '.node.version == $node and .package_manager.name == "bun" and .package_manager.version == "1.4.5"'
+          vp env current --json | jq -e --arg node "$VP_NODE_VERSION" --arg pm "$VP_PACKAGE_MANAGER" '.node.version == $node and .package_manager.name == "bun" and (.package_manager.name + "@" + .package_manager.version) == $pm'
           vp install --frozen-lockfile
 
       - name: MoonBit environment

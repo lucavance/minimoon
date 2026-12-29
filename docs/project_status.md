@@ -27,11 +27,17 @@ independent Skyline validation checkout.
 ## Current source 0.4.1 / UI 0.2.1
 
 The candidate UI `0.2.1` depends on core `0.4.1`. This checkout targets
-`moon` / `moonrun 0.1.20261207`, `moonc v1.0.0-rc2+ca74ebe6d`, vp `1.11.1`,
-Node `>=26.15.1` and managed Bun `1.4.5`. CI pins Node `26.15.1`.
+`moon` / `moonrun 0.1.20261218`, `moonc v1.0.0-rc3+59b6157b9`, vp `1.12.0`,
+Node `>=26.15.1` and managed Bun `1.5.0`. CI pins Node `26.15.1`.
 Source builds use async `0.22.11`, x `0.5.10` and UI cmark `0.4.20` with
-unicode `0.7.1`. The new Starter uses weapp-tailwindcss `5.8.0` and PostCSS
+unicode `0.7.1`. The new Starter uses weapp-tailwindcss `5.8.3` and PostCSS
 `8.5.35`. Documentation diagrams use Mermaid CLI `12.2.0`.
+RC3 changed only the generated header comment in the MoonBit interfaces.
+The runtime now exports its CommonJS entry points with `#export_name` in a
+`foreign_library` package. Contract 11, runtime ABI 13 and renderer protocol 9
+are unchanged. Both fixtures have new JavaScript fingerprints and need fresh
+WeChat Developer Tools validation before release.
+
 These changes are unpublished. See [the compatibility table](reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)
 for the differences from the registry CLI.
 
@@ -378,8 +384,18 @@ and weapp-tailwindcss `5.5.11`. Published archives remain immutable.
 
 ## Source dependency audit policy
 
-The repository and source Starter pin source-map-js `1.3.0` and PostCSS
-`8.5.35`. GitHub [withdrew the picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+The repository and source Starter pin PostCSS `8.5.35` and source-map-js
+`1.3.0`. Updating weapp-tailwindcss alone can leave older versions in
+`bun.lock`. The December 29 refresh adds two overrides so `vp install`
+also updates existing Starter lockfiles.
+
+- domutils `4.1.2` replaces `4.0.2` under htmlparser2 and addresses
+  [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)
+  and [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr).
+- postcss-selector-parser `7.2.1` replaces nested `7.1.7` entries affected by
+  [GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738).
+
+GitHub [withdrew the picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
 on 2026-11-18. Source builds now resolve upstream picomatch separately for
 the 2.x and 4.x ranges. The published CLI retains its original fork pin.
 

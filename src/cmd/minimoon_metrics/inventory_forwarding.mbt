@@ -95,7 +95,7 @@ fn embedded_forwarding_inventory(
         "src/tooling_miniapp/compilation.mbt", "emit_host_bridge", "minifies supplied source; no own JS payload",
       ),
       (
-        "src/tooling_miniapp/compilation.mbt", "runtime_package_source", "MoonBit runtime source template",
+        "src/tooling_miniapp/compilation.mbt", "contract_package_source", "MoonBit contract probe template",
       ),
       (
         "src/tooling_miniapp/runtime_creation.mbt", "runtime_creation_helpers", "MoonBit runtime input and registration template",

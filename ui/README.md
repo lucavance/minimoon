@@ -36,8 +36,8 @@ To modify source or add UI to your own application, prepare the environment belo
 
 ## Install
 
-Current source uses `moon 0.1.20261207` / `moonc v1.0.0-rc2+ca74ebe6d`, the source
-CLI, global `vp 1.11.1`, Node `26` and Bun `1.4.5`; Node `>=26.15.1` is
+Current source uses `moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`, the source
+CLI, global `vp 1.12.0`, Node `26` and Bun `1.5.0`. Node `>=26.15.1` is
 required. Published archives retain their released requirements; see the
 [compatibility table](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies). Follow
 the [environment setup](https://github.com/lucavance/minimoon/blob/main/docs/guides/miniapp_quickstart.md#prerequisites);
@@ -105,11 +105,12 @@ deterministic, but selecting one feature does not produce only its selectors.
 Upgrade the CLI and direct core dependency to `0.4.1`, and UI to `0.2.1`.
 For source builds, set
 Node `26` in `devEngines.runtime` with `engines.node: ">=26.15.1"` and Bun
-`1.4.5` in `devEngines.packageManager`. Update
-an existing style `package.json` to weapp-tailwindcss `5.8.0`, keeping Tailwind
+`1.5.0` in `devEngines.packageManager`. Update
+an existing style `package.json` to weapp-tailwindcss `5.8.3`, keeping Tailwind
 `4.3.5` and using PostCSS `8.5.35` with its matching override. Pin
-`overrides.source-map-js` to `1.3.0` and run `vp install`
-to refresh the lockfile. Previous CLI/core `0.2.5` / UI `0.1.3` archives remain immutable.
+`overrides.domutils` to `4.1.2`, `overrides.postcss-selector-parser` to
+`7.2.1` and `overrides.source-map-js` to `1.3.0`. Run `vp install` to refresh
+the lockfile. Previous CLI/core `0.2.5` / UI `0.1.3` archives remain immutable.
 `minimoon build` does not rewrite that manifest. Use explicit package
 qualifiers and public trait extensions where required by the new MoonBit
 compiler. Follow the [complete upgrade procedure](https://github.com/lucavance/minimoon/blob/main/docs/reference/compatibility_and_upgrades.md#upgrade-procedure),
