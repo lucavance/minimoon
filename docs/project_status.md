@@ -1,5 +1,24 @@
 # Project status
 
+## Core 0.4.1 and UI 0.2.1 publication
+
+Mooncakes published core `0.4.1` followed by UI `0.2.1` on **2026-12-29**
+(Asia/Shanghai) from [commit `a7b6e7799a9f863eac6597b4861cfc30e760f8c3`](https://github.com/lucavance/minimoon/commit/a7b6e7799a9f863eac6597b4861cfc30e760f8c3).
+The [Test CI job](https://github.com/lucavance/minimoon/actions/runs/52460164901)
+passed. UI declares core `0.4.1` and cmark `0.4.20`.
+
+| Registry archive | Files | Bytes | Registry SHA-256 |
+| --- | ---: | ---: | --- |
+| [lampclaw/minimoon@0.4.1](https://download.mooncakes.io/user/lampclaw/minimoon/0.4.1.zip) | 194 | 344,123 | `dc564fba8a24b945e2474d78fc56832afd7a282fb267f0511b7e2e66185c2070` |
+| [lampclaw/minimoon_ui@0.2.1](https://download.mooncakes.io/user/lampclaw/minimoon_ui/0.2.1.zip) | 88 | 138,467 | `79543a9506b5393d5a65581d097e0bcd750ddf91ec5172199b3063c9e899efa9` |
+
+Both downloads matched their registry checksums. Every file path and content
+hash matched the reviewed archives. Repacking the independent UI changed ZIP
+entry order. Fresh registry consumers passed native and JS tests, Starter
+generation, the first edit, custom output and timer checks, UI resource
+validation and deterministic rebuilds. Upgrades from core `0.4.0` with and
+without UI `0.2.0` preserved application source, styles and private settings.
+
 ## Core 0.4.0 publication
 
 Core `lampclaw/minimoon@0.4.0` was published to Mooncakes on **2026-11-27
@@ -26,7 +45,7 @@ independent Skyline validation checkout.
 
 ## Current source 0.4.1 / UI 0.2.1
 
-The candidate UI `0.2.1` depends on core `0.4.1`. This checkout targets
+The published UI `0.2.1` depends on core `0.4.1`. This checkout targets
 `moon` / `moonrun 0.1.20261218`, `moonc v1.0.0-rc3+59b6157b9`, vp `1.12.0`,
 Node `>=26.15.1` and managed Bun `1.5.0`. CI pins Node `26.15.1`.
 Source builds use async `0.22.11`, x `0.5.10` and UI cmark `0.4.20` with
@@ -35,11 +54,12 @@ unicode `0.7.1`. The new Starter uses weapp-tailwindcss `5.8.3` and PostCSS
 RC3 changed only the generated header comment in the MoonBit interfaces.
 The runtime now exports its CommonJS entry points with `#export_name` in a
 `foreign_library` package. Contract 11, runtime ABI 13 and renderer protocol 9
-are unchanged. Both fixtures have new JavaScript fingerprints and need fresh
-WeChat Developer Tools validation before release.
+are unchanged. Both fixtures have new JavaScript fingerprints. Tracked
+verification reports stay in candidate mode with `release: false` and
+Developer Tools `pending`.
 
-These changes are unpublished. See [the compatibility table](reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)
-for the differences from the registry CLI.
+See [the compatibility table](reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)
+for the differences from earlier releases.
 
 ## Core 0.3.3 publication
 
@@ -366,8 +386,14 @@ on a developer's machine. Changed fingerprints require renewed host validation.
 <!-- minimoon:historical:end -->
 ## Current published package availability
 
-Core `0.4.0` and UI `0.2.0` are available from Mooncakes. UI declares core
-`0.3.0`. The [published core CLI](#core-040-publication) targets RC1 and
+[Core `0.4.1` and UI `0.2.1`](#core-041-and-ui-021-publication) are available
+from Mooncakes. Install the RC3 CLI with
+`moon install lampclaw/minimoon/cmd/minimoon@0.4.1`. Its Starter uses Node
+`26` with a floor of `>=26.15.1`, Bun `1.5.0`, Tailwind `4.3.5`, PostCSS
+`8.5.35` and weapp-tailwindcss `5.8.3`.
+
+Previous UI `0.2.0` declares core `0.3.0`.
+The [previous core CLI `0.4.0`](#core-040-publication) targets RC1 and
 generates Node `26` with a floor of `>=26.13.1`, Bun `1.4.5`, Tailwind
 `4.3.5`, PostCSS `8.5.33` and weapp-tailwindcss `5.7.8`.
 Previous registry CLI `0.3.3` generates Node `26` with a floor of `>=26.13.1`,
@@ -397,7 +423,7 @@ also updates existing Starter lockfiles.
 
 GitHub [withdrew the picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
 on 2026-11-18. Source builds now resolve upstream picomatch separately for
-the 2.x and 4.x ranges. The published CLI retains its original fork pin.
+the 2.x and 4.x ranges. CLI `0.4.0` retains its original fork pin.
 
 The original unpublished repair kept core `0.2.6` / UI `0.1.4` version metadata.
 The published `0.3.0` / `0.2.0` pair retains the repair delivered in
