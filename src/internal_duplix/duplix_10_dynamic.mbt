@@ -321,8 +321,6 @@ fn[K : Hash + Eq, I : Eq, V : Eq, C : Eq] Node::assoc_projected(
     scope: current_scope.val,
     value: None,
     compute,
-    recomputed_at: 0,
-    changed_at: 0,
     childs: output_childs,
     dirty_flag: output_dirty_flag,
   }
@@ -353,7 +351,6 @@ fn[A : Eq] Node::internal_read(a : Node[A]) -> A {
 
 ///|
 pub fn[A : Eq] Node::read(a : Node[A]) -> A {
-  clock.val += 1
   a.internal_read()
 }
 
@@ -372,7 +369,7 @@ fn pull_value(node : &ErasedNode) -> Unit {
       seen.insert(id)
       stack.push((x, true))
 
-      for child in x.childs() {
+      for child in x.childs().rev() {
         if child.dirty_flag().dirty {
           stack.push((child, false))
         }
@@ -392,17 +389,12 @@ fn pull_value(node : &ErasedNode) -> Unit {
 
 ///|
 fn push_dirty(node : &ErasedNode) -> Unit {
-  let traverses = @queue.Queue([(node.dirty_flag(), false)])
-  while traverses.pop() is Some((x, expanded)) {
-    if expanded {
-      x.parents.clear()
-    } else {
-      guard !x.dirty else { continue }
-      x.dirty = true
-      for p in x.parents {
-        traverses.push((p, false))
-      }
-      traverses.push((x, true))
+  let traverses = @queue.Queue([node.dirty_flag()])
+  while traverses.pop() is Some(x) {
+    guard !x.dirty else { continue }
+    x.dirty = true
+    for p in x.parents {
+      traverses.push(p)
     }
   }
 }

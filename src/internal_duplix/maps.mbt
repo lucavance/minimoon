@@ -11,8 +11,6 @@ fn[T] map_node(childs : Array[&ErasedNode], compute : () -> T) -> Node[T] {
     compute,
     childs,
     dirty_flag: dirty,
-    changed_at: 0,
-    recomputed_at: 0,
   }
 }
 

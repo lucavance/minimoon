@@ -14,9 +14,6 @@ pub(open) trait Enumerate {
 let uuid : Ref[Int32] = Ref(0)
 
 ///|
-let clock : Ref[Double] = Ref(0)
-
-///|
 let ambient_transaction : Ref[((() -> Unit, () -> Unit) -> Unit)?] = Ref(None)
 
 ///|
@@ -50,7 +47,6 @@ fn get_uuid() -> Int32 {
 priv trait ErasedNode {
   fn get_id(Self) -> Int32
   fn childs(Self) -> Array[&ErasedNode]
-  fn changed_at(Self) -> Double
   fn dirty_flag(Self) -> DirtyFlag
   fn recompute(Self) -> Unit
 }
@@ -68,11 +64,6 @@ struct Node[T] {
   id : Int32
   mut value : T?
   mut compute : () -> T
-  // Logical clock stamps. Double can represent every integer up to 2^53 - 1
-  // exactly. At 60fps, even 100,000 reads per frame would take about 47 years
-  // to exhaust that range, so wraparound is not a practical concern here.
-  mut changed_at : Double
-  mut recomputed_at : Double
   scope : @slotmap.Id
   childs : Array[&ErasedNode]
   dirty_flag : DirtyFlag
@@ -86,8 +77,6 @@ pub fn[T] constant(x : T) -> Node[T] {
     scope: current_scope.val,
     value: Some(x),
     compute: () => x,
-    changed_at: 0,
-    recomputed_at: 0,
     childs: [],
     dirty_flag: dirty_b,
   }
@@ -109,11 +98,6 @@ impl[T : Eq] ErasedNode for Node[T] with fn get_id(self) {
 }
 
 ///|
-impl[T : Eq] ErasedNode for Node[T] with fn changed_at(self) {
-  self.changed_at
-}
-
-///|
 impl[T : Eq] ErasedNode for Node[T] with fn childs(self) {
   self.childs
 }
@@ -129,22 +113,22 @@ extend Node with ErasedNode::{dirty_flag}
 ///|
 impl[T : Eq] ErasedNode for Node[T] with fn recompute(self) {
   current_scope.protect(self.scope, () => {
+    for child in self.childs {
+      if child.dirty_flag().dirty {
+        pull_value(child)
+      }
+    }
     match self.value {
       None => {
         let new = (self.compute)()
         self.value = Some(new)
-        self.recomputed_at = clock.val
-        self.changed_at = self.recomputed_at
         self.dirty_flag().dirty = false
       }
       Some(old) if self.dirty_flag().dirty => {
-        if self.childs is [] ||
-          self.childs.any(x => x.changed_at() > self.recomputed_at) {
-          let new = (self.compute)()
-          self.recomputed_at = clock.val
-          if !Eq::equal(old, new) {
-            self.changed_at = self.recomputed_at
-          }
+        let new = (self.compute)()
+        if Eq::equal(old, new) {
+          self.value = Some(old)
+        } else {
           self.value = Some(new)
         }
         self.dirty_flag().dirty = false
@@ -179,15 +163,19 @@ pub fn[T : Eq] input(x : T) -> (Node[T], (T) -> Unit) {
     scope: current_scope.val,
     value: None,
     compute: () => x,
-    changed_at: 0,
-    recomputed_at: 0,
     childs: [],
     dirty_flag: { dirty: true, parents: [], id: get_uuid(), },
   }
 
   fn write(x : T) {
+    let changed = match node.value {
+      Some(previous) => previous != x
+      None => true
+    }
     node.compute = () => x
-    push_dirty(node)
+    if changed {
+      push_dirty(node)
+    }
   }
 
   (node, write)
@@ -203,8 +191,6 @@ pub fn[A : Eq, B] Node::map(a : Node[A], f : (A) -> B) -> Node[B] {
     scope: current_scope.val,
     value: None,
     compute: () => f(a.value.unwrap()),
-    changed_at: 0,
-    recomputed_at: 0,
     childs: [a],
     dirty_flag: dirty_b,
   }
@@ -254,8 +240,6 @@ pub fn[A : Eq, B : Eq] Node::bind(a : Node[A], f : (A) -> Node[B]) -> Node[B] {
     scope: current_scope.val,
     value: None,
     compute,
-    changed_at: 0,
-    recomputed_at: 0,
     childs: output_childs,
     dirty_flag: output_dirty_flag,
   }

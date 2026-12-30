@@ -321,3 +321,119 @@ test "incremental graph skips equal writes and unrelated sibling recomputation" 
   assert_eq(right_computes.val, 2)
   root.dispose()
 }
+
+///|
+test "dynamic branch refreshes an independent dependency after a row update" {
+  let root = RootScope::new()
+  let (output, set_row, set_multiplier) = root.run(fn() {
+    let (row, set_row) = input(10)
+    let (multiplier, set_multiplier) = input(1)
+    let output = row.switch_by(
+      (_, current) => current.map2(multiplier, (value, scale) => value * scale),
+      by=_ => "row",
+    )
+    (output, set_row, set_multiplier)
+  })
+
+  assert_eq(root.run(fn() { output.read() }), 10)
+  set_row(20)
+  assert_eq(root.run(fn() { output.read() }), 20)
+  set_multiplier(2)
+  assert_eq(root.run(fn() { output.read() }), 40)
+  set_row(30)
+  set_multiplier(3)
+  assert_eq(root.run(fn() { output.read() }), 90)
+  root.dispose()
+}
+
+///|
+test "assoc refreshes an independent dependency after a row update" {
+  let root = RootScope::new()
+  let (output, set_rows, set_multiplier) = root.run(fn() {
+    let (rows, set_rows) = input(@vector.from_array([("row", 10)]))
+    let (multiplier, set_multiplier) = input(1)
+    let output = rows.assoc((_, row) => {
+      row.map2(multiplier, (value, scale) => value * scale)
+    })
+    (output, set_rows, set_multiplier)
+  })
+
+  assert_eq(root.run(fn() { output.read() }), @vector.from_array([10]))
+  set_rows(@vector.from_array([("row", 20)]))
+  assert_eq(root.run(fn() { output.read() }), @vector.from_array([20]))
+  set_multiplier(2)
+  assert_eq(root.run(fn() { output.read() }), @vector.from_array([40]))
+  root.dispose()
+}
+
+///|
+test "assoc_by refreshes an independent dependency after a row update" {
+  let root = RootScope::new()
+  let (output, set_rows, set_multiplier) = root.run(fn() {
+    let (rows, set_rows) = input(@vector.from_array([("row", 10)]))
+    let (multiplier, set_multiplier) = input(1)
+    let output = rows.assoc_by(
+      (_, row) => {
+        row
+        .map(pair => pair.1)
+        .map2(multiplier, (value, scale) => value * scale)
+      },
+      by=pair => pair.0,
+    )
+    (output, set_rows, set_multiplier)
+  })
+
+  assert_eq(root.run(fn() { output.read() }), @vector.from_array([10]))
+  set_rows(@vector.from_array([("row", 20)]))
+  assert_eq(root.run(fn() { output.read() }), @vector.from_array([20]))
+  set_multiplier(2)
+  assert_eq(root.run(fn() { output.read() }), @vector.from_array([40]))
+  root.dispose()
+}
+
+///|
+test "enumerate_by refreshes an independent dependency after a row update" {
+  let root = RootScope::new()
+  let (output, set_source, set_multiplier) = root.run(fn() {
+    let (source, set_source) = input({ tag: "row", value: 10, })
+    let (multiplier, set_multiplier) = input(1)
+    let output = source.enumerate_by(
+      (_, current) => {
+        current.map2(multiplier, (value, scale) => value.value * scale)
+      },
+      by=value => value.tag,
+    )
+    (output, set_source, set_multiplier)
+  })
+
+  assert_eq(root.run(fn() { output.read() }), 10)
+  set_source({ tag: "row", value: 20, })
+  assert_eq(root.run(fn() { output.read() }), 20)
+  set_multiplier(2)
+  assert_eq(root.run(fn() { output.read() }), 40)
+  root.dispose()
+}
+
+///|
+test "bounded enumerate refreshes an independent dependency after a row update" {
+  let root = RootScope::new()
+  let (output, set_source, set_multiplier) = root.run(fn() {
+    let (source, set_source) = input({ tag: "row", value: 10, })
+    let (multiplier, set_multiplier) = input(1)
+    let output = source.enumerate_bounded_by(
+      capacity=2,
+      (_, current) => {
+        current.map2(multiplier, (value, scale) => value.value * scale)
+      },
+      by=value => value.tag,
+    )
+    (output, set_source, set_multiplier)
+  })
+
+  assert_eq(root.run(fn() { output.read() }), 10)
+  set_source({ tag: "row", value: 20, })
+  assert_eq(root.run(fn() { output.read() }), 20)
+  set_multiplier(2)
+  assert_eq(root.run(fn() { output.read() }), 40)
+  root.dispose()
+}
