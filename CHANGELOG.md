@@ -4,7 +4,15 @@ Changelog follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The product version is defined by `moon.mod`; Minimoon versions do not use Git
 tags.
 
-## [0.4.1] (candidate)
+## [0.4.2] (candidate)
+
+- Fix dynamic Val dependency refresh across switch_by, enumerate_by, bounded
+  enumeration, assoc and assoc_by when multiple inputs update in one graph read.
+- Simplify the five native CLI entry points to fn main and refresh the
+  Rabbita/Xilem reference audit. Public API and host protocol versions remain
+  unchanged.
+
+## [0.4.1]
 
 - Target MoonBit `1.0.0-rc3+59b6157b9` with async `0.22.11` and x `0.5.10`.
   Use core path resolution and preserve existing comparison method names.

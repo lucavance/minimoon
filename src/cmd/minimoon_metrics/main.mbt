@@ -1,5 +1,5 @@
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   let mut include_untracked = false
   let mut json = false

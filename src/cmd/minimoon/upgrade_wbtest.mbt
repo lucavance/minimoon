@@ -4,7 +4,7 @@ test "Starter upgrade preserves custom fields and app version and rejects confli
   let text = "name = \"acme/work\"\nversion = \"5.1.0\"\nimport {\n  \"lampclaw/minimoon@0.3.2\", # core\n}\n"
   let result = upgrade_module(text, changes)
   assert_true(result.contains("version = \"5.1.0\""))
-  assert_true(result.contains("@0.4.1\", # core"))
+  assert_true(result.contains("@0.4.2\", # core"))
   assert_eq(upgrade_module(result, changes), result)
   let starter = starter_package_json()
     .replace(old=@versions.weapp_tailwindcss_version, new="5.7.6")

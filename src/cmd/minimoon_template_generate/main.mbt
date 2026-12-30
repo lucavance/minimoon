@@ -32,7 +32,7 @@ async fn source_file(template : TemplateSource, file : String) -> String {
 }
 
 ///|
-async fn main {
+fn main {
   let root = @env.current_dir().unwrap()
   let templates = [
     {

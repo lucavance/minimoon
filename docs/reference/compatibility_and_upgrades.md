@@ -1,7 +1,7 @@
 # Compatibility and upgrades
 
 Minimoon is pre-1.0. This policy defines the compatibility guarantees maintained
-for core `0.4.1` and optional UI `0.2.1`, including the versioned transition
+for core `0.4.2` and optional UI `0.2.1`, including the versioned transition
 from the frozen core 0.1 consumer baseline.
 
 ## Compatibility surfaces
@@ -58,7 +58,8 @@ is the verified MiniApp host format; ESM is not an implied upgrade.
 | `0.3.2` | `0.2.0` | Published core-only release with Skyline scroll sizing and refreshed Starter pins |
 | `0.3.3` | `0.2.0` | Core-only release with Babel settings, internal lifecycle refactoring and refreshed toolchains. UI declares core `0.3.0` |
 | `0.4.0` | `0.2.0` | Published core release aligned with MoonBit 1.0.0-rc1 and refreshed MoonBit/JS dependencies; UI remains immutable and declares core `0.3.0` |
-| `0.4.1` | `0.2.1` | MoonBit RC3 candidates. UI declares core `0.4.1` and uses cmark `0.4.20` |
+| `0.4.1` | `0.2.1` | Published pair. UI declares core `0.4.1` and uses cmark `0.4.20` |
+| `0.4.2` | `0.2.1` | Core maintenance candidate. UI remains the published `0.2.1` package |
 
 Previously published archives and their dependency declarations remain immutable.
 Upgrade the CLI and direct core dependency to `0.4.0`, and optional UI to `0.2.0`.
@@ -71,7 +72,7 @@ consumer gates for another pair.
 
 ## Toolchain compatibility
 
-Current source, carrying core `0.4.1` / UI `0.2.1` version metadata, targets
+Current source, carrying core `0.4.2` / UI `0.2.1` version metadata, targets
 `moon 0.1.20261218` with
 `moonc v1.0.0-rc3+59b6157b9` and `moonrun 0.1.20261218`. CI pins the official
 prebuilt release, verifies both archive SHA-256 values and all exact tool
@@ -297,7 +298,7 @@ verification obligations are recorded in the
 ## Upgrading with the source CLI
 
 Build the CLI from this checkout and use a workspace containing the source
-core. Confirm the source CLI reports `0.4.1`. Run
+core. Confirm the source CLI reports `0.4.2`. Run
 `minimoon upgrade <app>` to preview updates for a `0.3.2`, `0.3.3` or
 `0.4.0` Starter. The source CLI adds missing domutils and postcss-selector-parser
 overrides and removes the exact Starter picomatch fork pin. It leaves custom

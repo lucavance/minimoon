@@ -176,7 +176,8 @@ the user explicitly authorizes that action.
   deprecated by this compiler. Keep generated sources on the same syntax.
   The aggregate gate requires `moon check` to be warning-free.
 
-- The current source pair is core `0.4.1` / UI `0.2.1`, with Contract 11,
+- The current source is core `0.4.2` with UI `0.2.1`. The published UI
+  retains its `0.4.1` core dependency. Both use Contract 11,
   runtime ABI 13 and renderer protocol 9. Registry availability is recorded
   in [project status](docs/project_status.md#current-published-package-availability).
   Current source uses async `0.22.11`, x `0.5.10` and UI cmark `0.4.20`

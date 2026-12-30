@@ -2,7 +2,7 @@
 
 ## Near-term priorities
 
-### MoonBit RC3 candidates for core 0.4.1 and UI 0.2.1
+### MoonBit RC3 candidate for core 0.4.2 with UI 0.2.1
 
 The checkout targets `moon` / `moonrun 0.1.20261218` and
 `moonc v1.0.0-rc3+59b6157b9`. The new Starter requires Node `>=26.15.1`.
@@ -118,8 +118,9 @@ Keep registry-based Starter onboarding and English/Chinese documentation
 consistent. Application authors use
 `moon install lampclaw/minimoon/cmd/minimoon@0.4.0` and
 `minimoon init my-app`. Source installation remains available for framework
-development and unpublished candidates. Current source is core `0.4.1` with UI
-`0.2.1`. Previously published UI `0.2.0` declares core `0.3.0`.
+development and unpublished candidates. Current source is core `0.4.2` with UI
+`0.2.1`. The published UI `0.2.1` retains its core `0.4.1` dependency.
+Previously published UI `0.2.0` declares core `0.3.0`.
 
 Implemented capabilities are described below. CI, registry availability and
 real-host acceptance remain distinct results. Deferred directions are not

@@ -61,7 +61,7 @@ async fn run_repo_command(
 }
 
 ///|
-async fn main {
+fn main {
   let raw_args = @env.args()
   if raw_args.any(value => value == "--version") {
     println(

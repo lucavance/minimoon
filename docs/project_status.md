@@ -43,9 +43,11 @@ evidence. The evidence files are Git-ignored. Public tracked reports remain
 reproducible in the repository. The CI handoffs remain available for an
 independent Skyline validation checkout.
 
-## Current source 0.4.1 / UI 0.2.1
+## Current source 0.4.2 / UI 0.2.1
 
-The published UI `0.2.1` depends on core `0.4.1`. This checkout targets
+The published UI `0.2.1` depends on core `0.4.1`. This checkout carries
+the core `0.4.2` candidate while keeping the UI module at its published source
+version. The toolchain is
 `moon` / `moonrun 0.1.20261218`, `moonc v1.0.0-rc3+59b6157b9`, vp `1.12.0`,
 Node `>=26.15.1` and managed Bun `1.5.0`. CI pins Node `26.15.1`.
 Source builds use async `0.22.11`, x `0.5.10` and UI cmark `0.4.20` with

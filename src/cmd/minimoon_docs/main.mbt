@@ -410,7 +410,7 @@ async fn check(root : String, canonical : String) -> Unit {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   let mode = if args.length() > 1 { args[1] } else { "render" }
   guard args.length() <= 2 else { abort("usage: minimoon_docs [render|check]") }

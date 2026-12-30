@@ -66,7 +66,7 @@ async fn run_checks(root : String, args : Array[String]) -> Unit {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()
   let root = @env.current_dir().unwrap()
   if args.get(1) == Some("--internal-check-worker") {

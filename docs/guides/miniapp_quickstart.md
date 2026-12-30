@@ -76,7 +76,7 @@ the managed Bun backend for reproducible process execution.
 
 ## Registry installation
 
-This source targets core `0.4.1` with optional UI `0.2.1`. The commands pin
+This source targets core `0.4.2` with optional UI `0.2.1`. The commands pin
 the CLI to this version and create an independent app. First confirm registry
 availability in [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
 For unpublished changes, use the [source workflow](#create-from-the-current-source).
@@ -245,7 +245,7 @@ default. See [input and lifecycle](api_ergonomics.md#page-input-and-first-render
 ## Create from the current source
 
 Use this alternative to develop the framework or use unpublished changes.
-Current source uses the `0.4.1` CLI and reviewed JavaScript pins above. See
+Current source uses the `0.4.2` CLI and reviewed JavaScript pins above. See
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
 
 With Git installed, start outside every existing Moon workspace. These
@@ -267,7 +267,7 @@ minimoon verify . --candidate
 
 If you already cloned the repository, start at `cd minimoon` from its parent.
 `my-app/` must be new or empty. Ensure `minimoon` resolves to the locally
-installed CLI. Expect `0.4.1` from this checkout. Run `minimoon doctor .` in the app
+installed CLI. Expect `0.4.2` from this checkout. Run `minimoon doctor .` in the app
 to check the compiler, and compare the [Starter pins](../reference/compatibility_and_upgrades.md#packaging-and-javascript-dependencies)
 if you have multiple installations.
 
