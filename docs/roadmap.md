@@ -118,8 +118,8 @@ Keep registry-based Starter onboarding and English/Chinese documentation
 consistent. Application authors follow the
 [registry installation instructions](guides/miniapp_quickstart.md#registry-installation)
 to create a Starter. Source installation remains available for framework
-development and unpublished candidates. Current source is core `0.4.2` with UI
-`0.2.1`. The published UI `0.2.1` retains its core `0.4.1` dependency.
+development and unpublished candidates. Current source is published core `0.4.2`
+with UI `0.2.1`. The published UI `0.2.1` retains its core `0.4.1` dependency.
 Previously published UI `0.2.0` declares core `0.3.0`.
 
 Implemented capabilities are described below. CI, registry availability and

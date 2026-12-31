@@ -53,9 +53,9 @@ After environment setup, run these commands outside an existing Moon workspace:
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.4.1
+moon install lampclaw/minimoon/cmd/minimoon@0.4.2
 minimoon --version
-# minimoon 0.4.1 (...)
+# minimoon 0.4.2 (...)
 minimoon init my-app
 cd my-app
 moon update

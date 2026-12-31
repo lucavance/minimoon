@@ -1,5 +1,22 @@
 # Project status
 
+## Core 0.4.2 publication
+
+Mooncakes published core `lampclaw/minimoon@0.4.2` on **2026-12-31**
+(Asia/Shanghai) from [commit `8010b24bb47d61326265b9b0b16350edd4fd439e`](https://github.com/lucavance/minimoon/commit/8010b24bb47d61326265b9b0b16350edd4fd439e).
+The [Test CI job](https://github.com/lucavance/minimoon/actions/runs/52901555087)
+passed. `moon publish` completed its extracted-package self-check and returned
+HTTP `200 OK`.
+
+The reviewed archive is
+[`lampclaw/minimoon@0.4.2`](https://download.mooncakes.io/user/lampclaw/minimoon/0.4.2.zip),
+with 196 files in 1,084,294 bytes and SHA-256
+`9a56dc06372f8b02310745313c7a368e891102d4626da30e0a6f5017a9eedad8`.
+The immutable UI `0.2.1` package remains available and declares core `0.4.1`.
+Both maintained fixtures passed fingerprint-bound Developer Tools validation
+for the release artifacts. Public tracked reports were restored to
+`release: false` with Developer Tools `pending` after the release checks.
+
 ## Core 0.4.1 and UI 0.2.1 publication
 
 Mooncakes published core `0.4.1` followed by UI `0.2.1` on **2026-12-29**
@@ -45,8 +62,8 @@ independent Skyline validation checkout.
 
 ## Current source 0.4.2 / UI 0.2.1
 
-The published UI `0.2.1` depends on core `0.4.1`. This checkout carries
-the core `0.4.2` candidate while keeping the UI module at its published source
+The published UI `0.2.1` depends on core `0.4.1`. This checkout carries the
+published core `0.4.2` while keeping the UI module at its published source
 version. The toolchain is
 `moon` / `moonrun 0.1.20261218`, `moonc v1.0.0-rc3+59b6157b9`, vp `1.12.0`,
 Node `>=26.15.1` and managed Bun `1.5.0`. CI pins Node `26.15.1`.
@@ -388,9 +405,9 @@ on a developer's machine. Changed fingerprints require renewed host validation.
 <!-- minimoon:historical:end -->
 ## Current published package availability
 
-[Core `0.4.1` and UI `0.2.1`](#core-041-and-ui-021-publication) are available
-from Mooncakes. Install the RC3 CLI with
-`moon install lampclaw/minimoon/cmd/minimoon@0.4.1`. Its Starter uses Node
+[Core `0.4.2`](#core-042-publication) and UI `0.2.1` are available from
+Mooncakes. Install the RC3 CLI with
+`moon install lampclaw/minimoon/cmd/minimoon@0.4.2`. Its Starter uses Node
 `26` with a floor of `>=26.15.1`, Bun `1.5.0`, Tailwind `4.3.5`, PostCSS
 `8.5.35` and weapp-tailwindcss `5.8.3`.
 

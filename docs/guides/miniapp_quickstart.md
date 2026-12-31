@@ -80,9 +80,9 @@ workspace. `my-app/` must be new or empty:
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.4.1
+moon install lampclaw/minimoon/cmd/minimoon@0.4.2
 minimoon --version
-# minimoon 0.4.1 (...)
+# minimoon 0.4.2 (...)
 minimoon init my-app
 cd my-app
 moon update

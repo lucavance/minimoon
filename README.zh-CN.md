@@ -49,9 +49,9 @@ Node `>=26.15.1` 和全局 `vp 1.12.0`。预览应用需要支持 Skyline 的微
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.4.1
+moon install lampclaw/minimoon/cmd/minimoon@0.4.2
 minimoon --version
-# minimoon 0.4.1 (...)
+# minimoon 0.4.2 (...)
 minimoon init my-app
 cd my-app
 moon update

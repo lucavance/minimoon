@@ -59,7 +59,7 @@ is the verified MiniApp host format; ESM is not an implied upgrade.
 | `0.3.3` | `0.2.0` | Core-only release with Babel settings, internal lifecycle refactoring and refreshed toolchains. UI declares core `0.3.0` |
 | `0.4.0` | `0.2.0` | Published core release aligned with MoonBit 1.0.0-rc1 and refreshed MoonBit/JS dependencies; UI remains immutable and declares core `0.3.0` |
 | `0.4.1` | `0.2.1` | Published pair. UI declares core `0.4.1` and uses cmark `0.4.20` |
-| `0.4.2` | `0.2.1` | Core maintenance candidate. UI remains the published `0.2.1` package |
+| `0.4.2` | `0.2.1` | Published core-only release. UI remains the published `0.2.1` package and declares core `0.4.1` |
 
 Previously published archives and their dependency declarations remain immutable.
 The [quickstart](../guides/miniapp_quickstart.md#registry-installation) pins the published CLI.
