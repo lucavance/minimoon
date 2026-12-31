@@ -1,0 +1,16 @@
+{
+  "sourceCore": "0.4.2",
+  "sourceUi": "0.2.1",
+  "publishedCore": "0.4.1",
+  "publishedUi": "0.2.1",
+  "publishedUiCore": "0.4.1",
+  "publishedCli": "0.4.1",
+  "contract": 11,
+  "runtimeAbi": 13,
+  "rendererProtocol": 9,
+  "moon": "0.1.20261218 (6ec65ea 2026-12-18)",
+  "moonc": "v1.0.0-rc3+59b6157b9 (2026-12-22)",
+  "vp": "1.12.0",
+  "node": ">=26.15.1",
+  "bun": "1.5.0"
+}

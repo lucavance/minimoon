@@ -62,7 +62,7 @@ is the verified MiniApp host format; ESM is not an implied upgrade.
 | `0.4.2` | `0.2.1` | Core maintenance candidate. UI remains the published `0.2.1` package |
 
 Previously published archives and their dependency declarations remain immutable.
-Upgrade the CLI and direct core dependency to `0.4.0`, and optional UI to `0.2.0`.
+The [quickstart](../guides/miniapp_quickstart.md#registry-installation) pins the published CLI.
 See [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 for actual publication and consumer results. This matrix does not establish
 real-host acceptance or certify every future `0.3.x` / `0.2.x` combination.
@@ -85,7 +85,8 @@ The previous direct ucd constraint is no longer needed.
 
 The published `0.4.0` CLI checks for `moon` / `moonrun 0.1.20261126` and
 `moonc v1.0.0-rc1+3c0520448`. It shipped with vp `1.8.0`, async `0.22.10`
-and x `0.5.8`. Use the source CLI to work with RC3.
+and x `0.5.8`. The current registry CLI uses the RC3 toolchain described in
+the [quickstart](../guides/miniapp_quickstart.md#prerequisites).
 
 The current MoonBit compiler writes `.mbti` files during `moon check`. Use
 `--no-mbti` for read-only checks; `moon info` emits canonical interfaces.
@@ -219,19 +220,18 @@ and regenerate all host output for protocol 9.
    [UI changelog](https://github.com/lucavance/minimoon/blob/main/ui/CHANGELOG.md)
    when applicable, and [publication status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
    Use the source workflow if the target versions are not available yet.
-2. Use the toolchain matching your CLI above. For the published release, install
-   `moon install lampclaw/minimoon/cmd/minimoon@0.4.0`. For unpublished changes, use the
+2. Follow the [registry installation instructions](../guides/miniapp_quickstart.md#registry-installation)
+   and confirm the CLI version shown there. For unpublished changes, use the
    [source workflow](../guides/miniapp_quickstart.md#create-from-the-current-source).
-   Check PATH and confirm `minimoon --version` reports `0.4.0`.
-3. Update the application's direct dependency to `lampclaw/minimoon@0.4.0` and,
-   if used, `lampclaw/minimoon_ui@0.2.0`. Update direct async/x imports to the
+3. Set the application's direct `lampclaw/minimoon` dependency to the installed
+   CLI version. If using UI, select the compatible release in the version matrix.
+   Update direct async/x imports to the
    reviewed versions above when the application declares them. Run `moon update`
    and confirm the resolved versions without unintended workspace overrides.
 4. Update the application's `package.json` to the selected CLI's style
    versions, Node floor and overrides from the table above. Set
    `devEngines.runtime` to `{ "name": "node", "version": "26" }` alongside
-   `devEngines.packageManager` set to Bun `1.4.5` for CLI `0.4.0` or
-   Bun `1.5.0` for the source CLI. Run
+   `devEngines.packageManager` set to the Bun version in that CLI's Starter. Run
    `vp install` to update its lockfile. Rebuilding does not rewrite an existing
    manifest. Subsequent reproducible installs use `vp install --frozen-lockfile`.
 5. Apply explicit package qualification and public derived-method extensions

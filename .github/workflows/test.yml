@@ -84,6 +84,9 @@ jobs:
         timeout-minutes: 3
         run: vp run --no-cache check:audit
 
+      - name: Upstream reference audit freshness
+        run: vp run --no-cache check:upstream
+
       - name: Dependency advisory summary
         if: ${{ always() && (steps.dependency-audit.outcome == 'success' || steps.dependency-audit.outcome == 'failure') }}
         run: |

@@ -1,5 +1,8 @@
 ///|
 async fn docs_suite(root : String) -> Unit {
+  run(root, "Published CLI installation instructions", "moon", [
+    "run", "src/cmd/minimoon_docs", "--target", "native", "--", "check-onboarding",
+  ])
   let temp = check_temporary("minimoon-docs-check")
   defer cleanup_check_temporary(temp)
   let script = join(temp, "docs_check.cjs")

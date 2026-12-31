@@ -15,6 +15,8 @@
     "check:coverage": "moon run src/cmd/minimoon --target native -- check --suite coverage",
     "check:http-live": "moon run src/cmd/minimoon --target native -- check --suite http-live",
     "check:perf": "moon run src/cmd/minimoon --target native -- check --suite perf",
+    "check:upstream": "moon run src/cmd/minimoon_docs --target native -- check-upstream",
+    "docs:onboarding": "moon run src/cmd/minimoon_docs --target native -- sync-onboarding",
     "docs:diagrams": "moon run src/cmd/minimoon_docs --target native -- render",
     "docs:diagrams:check": "moon run src/cmd/minimoon_docs --target native -- check",
     "coverage": "moon clean --target-dir _build/coverage && moon test --enable-coverage --target-dir _build/coverage && (cd _build/coverage && moon_cove_report -f summary --source-paths ../.. --ignore-missing-files)",

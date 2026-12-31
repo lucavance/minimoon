@@ -1,0 +1,12 @@
+{
+  "rabbita": {
+    "remote": "https://github.com/moonbit-community/rabbita.git",
+    "commit": "4aadee07f688f3224dff18c36d89031b06e3bcb5",
+    "auditedAt": "2026-12-31"
+  },
+  "xilem": {
+    "remote": "https://github.com/linebender/xilem.git",
+    "commit": "c01861d917de16f35a7ceb738d6142a7512a2e7d",
+    "auditedAt": "2026-12-31"
+  }
+}

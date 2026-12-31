@@ -1,6 +1,6 @@
 # Rabbita and RUI reference audit
 
-The latest reference-only review is the [2026-12-30 follow-up](#2026-12-30-follow-up).
+The latest reference-only review is the [2026-12-31 follow-up](#2026-12-31-follow-up).
 It compares the current upstream source without changing Minimoon's adapted
 runtime or UI package dependency graph.
 
@@ -232,6 +232,19 @@ module is imported.
 The root source candidate is core 0.4.2. The independently published UI remains
 0.2.1 and retains its core 0.4.1 dependency. This reference refresh changes no
 license, provenance pin, public UI API, Contract, ABI or renderer protocol.
+
+## 2026-12-31 follow-up
+
+The Rabbita reference remains at [4aadee0](https://github.com/moonbit-community/rabbita/commit/4aadee07f688f3224dff18c36d89031b06e3bcb5).
+The Xilem study was refreshed to [c01861d](https://github.com/linebender/xilem/commit/c01861d917de16f35a7ceb738d6142a7512a2e7d),
+which is the current upstream HEAD at this review. The newer Xilem changes are
+limited to module organization and lifecycle test infrastructure. They do not
+justify a runtime import or a public Minimoon API change.
+
+The checked commits and review dates are recorded in
+[`upstream_facts.json`](upstream_facts.json). `check:upstream` compares both
+records with remote HEAD and blocks a release when either reference advances
+without a new audit conclusion.
 
 ## 2026-12-29 follow-up
 

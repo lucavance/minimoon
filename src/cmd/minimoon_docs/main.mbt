@@ -413,7 +413,8 @@ async fn check(root : String, canonical : String) -> Unit {
 fn main {
   let args = @env.args()
   let mode = if args.length() > 1 { args[1] } else { "render" }
-  guard args.length() <= 2 else { abort("usage: minimoon_docs [render|check]") }
+  let usage = "usage: minimoon_docs [render|check|sync-onboarding|check-onboarding|check-upstream]"
+  guard args.length() <= 2 else { abort(usage) }
   let root = @env.current_dir().unwrap()
   guard @fs.exists(join(root, "moon.mod")) else {
     abort("run minimoon_docs from the Minimoon repository root")
@@ -425,6 +426,9 @@ fn main {
       println("rendered 21 code-analysis diagrams")
     }
     "check" => check(root, canonical)
-    _ => abort("usage: minimoon_docs [render|check]")
+    "sync-onboarding" => onboarding_docs(root, check=false)
+    "check-onboarding" => onboarding_docs(root, check=true)
+    "check-upstream" => check_upstream(root)
+    _ => abort(usage)
   }
 }

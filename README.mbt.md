@@ -40,10 +40,9 @@ To edit source or create your own Starter, prepare the development environment b
 
 ## Before you start
 
-The published CLI below checks for `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`
-and ships a Starter requiring Node `>=26.13.1`. For the current source use
-`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`, Node `>=26.15.1` and
-global `vp 1.12.0`. Use WeChat Developer Tools with Skyline support.
+The published CLI and current source use `moon 0.1.20261218` /
+`moonc v1.0.0-rc3+59b6157b9`, Node `>=26.15.1` and global `vp 1.12.0`.
+Use WeChat Developer Tools with Skyline support.
 `vp` manages Node and Bun `1.5.0`. A separate Bun installation is unnecessary.
 See [environment setup](docs/guides/miniapp_quickstart.md#prerequisites) for
 version checks and the optional Git-based source workflow.
@@ -54,8 +53,9 @@ After environment setup, run these commands outside an existing Moon workspace:
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.4.0
+moon install lampclaw/minimoon/cmd/minimoon@0.4.1
 minimoon --version
+# minimoon 0.4.1 (...)
 minimoon init my-app
 cd my-app
 moon update
@@ -73,8 +73,8 @@ Use a new or empty `my-app/`. Its `moon.mod` resolves core from Mooncakes;
 no checkout, `moon.work` or `--minimoon-root` is needed. `vp install` installs
 the style build tools.
 
-Confirm `minimoon --version` reports `0.4.0`; check PATH if another installed CLI
-is selected. See [fixed-version installation](docs/guides/miniapp_quickstart.md#install-a-specific-version)
+The output of `minimoon --version` should start with the name and version shown
+above. Check PATH if another CLI is selected. See [fixed-version installation](docs/guides/miniapp_quickstart.md#install-a-specific-version)
 and [upgrading an existing app](docs/reference/compatibility_and_upgrades.md#upgrade-procedure).
 To develop the framework or use unpublished changes, follow the separate
 [source workflow](docs/guides/miniapp_quickstart.md#create-from-the-current-source).
@@ -156,4 +156,4 @@ evidence are not prerequisites for writing your first application.
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 for licensing and Rabbita/RUI provenance.
 
-This checkout targets core 0.4.2. The registry example installs the previous release, 0.4.1. See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.
+See the [competition guide](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md) for the demo, measurements and replay scenarios.

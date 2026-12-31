@@ -183,6 +183,9 @@ Do not create version tags or a GitHub Release as part of this workflow.
 ## Repository validation reference
 
 These are framework-maintainer gates, separate from a user's application build.
+After updating the pinned CLI install command in the current published package
+section of project status, run `vp run docs:onboarding` to sync both README
+languages and the quickstart. Verify the generated examples with `vp run --no-cache check:docs`.
 `check:docs` validates links, mirrored READMEs, current facts, onboarding examples
 and generated reports; `check:api` locks the core 0.3 root/HTTP/resources surface,
 keeps additive core components/styles/testing snapshots, and compiles the frozen

@@ -38,10 +38,8 @@
 
 ## 开始之前
 
-下方安装的已发布 CLI 检查 `moon 0.1.20261126`／`moonc v1.0.0-rc1+3c0520448`，
-其 Starter 要求 Node `>=26.13.1`。使用当前源码时，准备
-`moon 0.1.20261218`／`moonc v1.0.0-rc3+59b6157b9`、Node `>=26.15.1` 和全局
-`vp 1.12.0`。预览应用需要支持 Skyline 的微信开发者工具。
+已发布 CLI 和当前源码均使用 `moon 0.1.20261218`／`moonc v1.0.0-rc3+59b6157b9`、
+Node `>=26.15.1` 和全局 `vp 1.12.0`。预览应用需要支持 Skyline 的微信开发者工具。
 `vp` 管理 Node 和内部使用的 Bun `1.5.0`，无需单独安装 Bun。
 [环境说明](docs/guides/miniapp_quickstart.md#prerequisites)（英文）包含版本检查与可选的 Git 源码流程。
 
@@ -51,8 +49,9 @@
 
 <!-- minimoon:onboarding:start -->
 ```bash
-moon install lampclaw/minimoon/cmd/minimoon@0.4.0
+moon install lampclaw/minimoon/cmd/minimoon@0.4.1
 minimoon --version
+# minimoon 0.4.1 (...)
 minimoon init my-app
 cd my-app
 moon update
@@ -70,7 +69,7 @@ minimoon verify . --candidate
 解析；无需 `moon.work` 或框架源码目录。此流程不传 `--minimoon-root`。
 `vp install` 安装应用的样式构建工具。
 
-确认 `minimoon --version` 输出 `0.4.0`；如有其他版本，检查 PATH 中的旧 CLI。
+`minimoon --version` 的输出应以上方注释中的名称和版本开头。如果版本不同，请检查 PATH 中的 CLI。
 参见[固定版本安装](docs/guides/miniapp_quickstart.md#install-a-specific-version)及
 [已有应用升级步骤](docs/reference/compatibility_and_upgrades.md#upgrade-procedure)。
 开发框架或使用尚未发布的改动时，使用单独的
@@ -150,4 +149,4 @@ UI 是可选依赖；业务后端、凭据和生产请求域名由应用自行�
 许可证与 Rabbita／RUI 来源见 [LICENSE](LICENSE) 和
 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-当前源码使用核心 0.4.2，注册表安装示例使用已发布的 0.4.1。参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。
+参赛演示、基准数据和可重放的中文交互见[评审指南](https://github.com/lucavance/minimoon/blob/main/docs/competition/README.md)。

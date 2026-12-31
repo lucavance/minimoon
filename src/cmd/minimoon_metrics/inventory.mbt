@@ -94,6 +94,13 @@ fn embedded_inventory(
         "src/cmd/minimoon_check/dev_regression.mbt", "fn:dev_regression_gate", "Generated artifact names used in watcher checks",
       ),
       (
+        "src/cmd/minimoon_docs/onboarding.mbt", "fn:render_onboarding", "Markdown installation example with shell commands",
+      ),
+      (
+        "src/cmd/minimoon_docs/onboarding_wbtest.mbt", "test:published CLI instructions reject matching stale guides and stale version output",
+        "Markdown release record and installation examples",
+      ),
+      (
         "src/tooling_minimoon_build/build.mbt", "fn:compile_styles", "Runs the separately inventoried Tailwind adapter",
       ),
       ("ui/src/resources/nova.mbt", "fn:nova_rules", "WXSS"),
