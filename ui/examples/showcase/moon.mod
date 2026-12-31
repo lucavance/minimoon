@@ -1,10 +1,10 @@
 name = "lampclaw/minimoon_ui_showcase"
 
-version = "0.1.0"
+version = "0.3.0"
 
 import {
-  "lampclaw/minimoon@0.4.2",
-  "lampclaw/minimoon_ui@0.2.1",
+  "lampclaw/minimoon@0.5.0",
+  "lampclaw/minimoon_ui@0.3.0",
 }
 
 source = "src"

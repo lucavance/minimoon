@@ -1,9 +1,9 @@
 name = "lampclaw/miniapp_draft_workbench"
 
-version = "0.2.0"
+version = "0.5.0"
 
 import {
-  "lampclaw/minimoon@0.4.2",
+  "lampclaw/minimoon@0.5.0",
   "moonbitlang/async@0.22.11",
 }
 

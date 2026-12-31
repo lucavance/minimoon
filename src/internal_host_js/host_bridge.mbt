@@ -157,6 +157,7 @@ pub fn shared_host_bridge(
     #|      else if (entry.kind === "subscription") raw = runtime.minimoon_runtime_subscription(this.__mmInstanceId, entry.key, "{}")
     #|      else if (entry.kind === "drain") { this._st.asyncDrains += 1; raw = runtime.minimoon_runtime_lifecycle(this.__mmInstanceId, "$minimoon:drain", JSON.stringify({ through: entry.through })) }
     #|      else if (entry.kind === "effect") { const stale = entry.measureRevision != null && entry.measureRevision !== this._rv; raw = runtime.minimoon_runtime_resolve_effect(this.__mmInstanceId, entry.requestId, stale ? "failure" : entry.phase, JSON.stringify(stale ? { error: "measurement superseded by a newer render" } : (entry.payload || {}))) }
+    #|      else if (entry.kind === "effect-progress") raw = runtime.minimoon_runtime_progress_effect(this.__mmInstanceId, entry.requestId, JSON.stringify(entry.payload || {}))
     #|      else throw new Error(`unknown scheduler entry: ${entry.kind}`)
     #|    } catch (error) { this._fc("runtime entry failed", error); return }
     #|    this._hr(raw, generation)

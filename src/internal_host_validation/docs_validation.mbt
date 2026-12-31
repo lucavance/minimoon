@@ -23,9 +23,10 @@ pub fn docs_check_source() -> String {
     #|  { name: "miniapp_draft_workbench", directory: "examples/miniapp_draft_workbench" },
     #|  { name: "minimoon_ui_showcase", directory: "ui/examples/showcase" },
     #|]
-    #|// The independently published UI module retains its reviewed core dependency.
-    #|const uiCoreDependency = "0.4.1"
-    #|const currentUiVersions = { "lampclaw/minimoon": uiCoreDependency, "lampclaw/minimoon_ui": "0.2.1" }
+    #|// The checked source pair is the candidate. Published archives remain immutable.
+    #|const sourceUiModuleVersion = fs.existsSync(absolute("ui/moon.mod")) ? (read("ui/moon.mod").match(/^version\s*=\s*"([^"]+)"/m)?.[1] ?? "0.3.0") : "0.3.0"
+    #|const uiCoreDependency = productVersion
+    #|const currentUiVersions = { "lampclaw/minimoon": uiCoreDependency, "lampclaw/minimoon_ui": sourceUiModuleVersion }
     #|
     #|function moduleVersionProblems(source, content, expected) {
     #|  const problems = []
@@ -563,9 +564,9 @@ pub fn docs_check_source() -> String {
     #|    ["historical deferred feature", currentReferenceProblems("docs/roadmap.md", `${historicalStart}\n## Deferred\n- Drawer edge gestures\n${historicalEnd}`, expected)],
     #|    ["completed and future features", currentReferenceProblems("docs/roadmap.md", "## Completed\n- Drawer edge gestures\n## Deferred\n- Markdown math/Mermaid engines\n", expected)],
     #|    ["historical dogfood version", currentReferenceProblems("docs/operations/dogfood.md", `${historicalStart}\ncore 0.0.1 and UI 0.0.1\n${historicalEnd}\ncore ${productVersion}`, expected)],
-    #|    ["current UI requires the fixed core", moduleVersionProblems("ui/moon.mod", 'import { "lampclaw/minimoon@0.4.1" }', { "lampclaw/minimoon": uiCoreDependency })],
-    #|    ["current UI documentation matches the reviewed pair", moduleVersionProblems("ui/README.mbt.md", `lampclaw/minimoon@${uiCoreDependency} and lampclaw/minimoon_ui@0.2.1`, currentUiVersions)],
-    #|    ["current core with independently versioned UI", moduleVersionProblems("README.mbt.md", `lampclaw/minimoon@${productVersion} and lampclaw/minimoon_ui@0.2.1`, { ...currentUiVersions, "lampclaw/minimoon": productVersion })],
+    #|    ["current UI requires the fixed core", moduleVersionProblems("ui/moon.mod", `import { "lampclaw/minimoon@${uiCoreDependency}" }`, { "lampclaw/minimoon": uiCoreDependency })],
+    #|    ["current UI documentation matches the reviewed pair", moduleVersionProblems("ui/README.mbt.md", `lampclaw/minimoon@${uiCoreDependency} and lampclaw/minimoon_ui@${currentUiVersions["lampclaw/minimoon_ui"]}`, currentUiVersions)],
+    #|    ["current core with independently versioned UI", moduleVersionProblems("README.mbt.md", `lampclaw/minimoon@${productVersion} and lampclaw/minimoon_ui@${currentUiVersions["lampclaw/minimoon_ui"]}`, { ...currentUiVersions, "lampclaw/minimoon": productVersion })],
     #|    ["current versions", versionReferenceProblems("fixture.md", `App Contract v${contractVersion}; ABI ${runtimeVersion}; renderer protocol \`${protocolVersion}\``, expected)],
     #|    ["current version table", versionReferenceProblems("fixture.md", `| App Contract | ${contractVersion} |\n| runtime ABI | \`${runtimeVersion}\` |\n| renderer protocol | ${protocolVersion} |`, expected)],
     #|    ["current colon versions", versionReferenceProblems("fixture.md", `App Contract schema: ${contractVersion}; runtime API/state ABI: ${runtimeVersion}; renderer protocol: ${protocolVersion}`, expected)],

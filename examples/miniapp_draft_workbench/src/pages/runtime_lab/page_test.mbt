@@ -396,7 +396,7 @@ test "lab delay probe uses a cancellable 600ms host timeout" {
 }
 
 ///|
-test "conformance lab uses ABI v13, shared WXML, and query isolation marker" {
+test "conformance lab uses ABI v14, shared WXML, and query isolation marker" {
   let runtime_app = @application.program().create_runtime()
   defer ignore(runtime_app.dispose())
   let runtime = runtime_app
@@ -409,7 +409,7 @@ test "conformance lab uses ABI v13, shared WXML, and query isolation marker" {
   let contract = @application.program().preview(deps => {
     @runtime_lab.program(deps).contract()
   })
-  inspect(contract.contains("\"runtimeApiVersion\":13"), content="true")
+  inspect(contract.contains("\"runtimeApiVersion\":14"), content="true")
   inspect(contract.contains("\"rendererProtocolVersion\":9"), content="true")
   let wxml = @application.program().preview(deps => {
     @runtime_lab.program(deps).wxml()

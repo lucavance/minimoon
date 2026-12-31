@@ -43,6 +43,7 @@ pub struct RunningComponent[Model, Msg] {
 ///|
 struct PendingHostEffect[Msg] {
   resolve : (HostEffectOutcome) -> Msg
+  progress : ((HostEffectOutcome) -> Msg)?
 }
 
 ///|
@@ -82,6 +83,10 @@ pub fn[ChildMsg, ParentMsg] map_cmd(
       })
     CmdHostEffect(request, resolve) =>
       CmdHostEffect(request, outcome => map(resolve(outcome)))
+    CmdHostEffectWithProgress(request, resolve, progress) =>
+      CmdHostEffectWithProgress(request, outcome => map(resolve(outcome)), outcome => {
+        map(progress(outcome))
+      })
     CmdNavigateTo(url) => CmdNavigateTo(url)
     CmdRedirectTo(url) => CmdRedirectTo(url)
     CmdSwitchTab(url) => CmdSwitchTab(url)
@@ -113,6 +118,15 @@ pub fn[Msg] host_effect(
   resolve : (HostEffectOutcome) -> Msg,
 ) -> Cmd[Msg] {
   CmdHostEffect(request, resolve)
+}
+
+///|
+pub fn[Msg] host_effect_with_progress(
+  request : HostEffectRequest,
+  resolve : (HostEffectOutcome) -> Msg,
+  progress : (HostEffectOutcome) -> Msg,
+) -> Cmd[Msg] {
+  CmdHostEffectWithProgress(request, resolve, progress)
 }
 
 ///|

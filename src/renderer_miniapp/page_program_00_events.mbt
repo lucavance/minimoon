@@ -11,6 +11,7 @@ pub enum MiniappCapability {
   ShowToast
   GetLocation
   ChooseMedia
+  UploadFile
   RequestPayment
   NavigateTo
   RedirectTo
@@ -29,6 +30,7 @@ pub fn miniapp_capability(name : String) -> MiniappCapability {
     "wx.showToast" => ShowToast
     "wx.getLocation" => GetLocation
     "wx.chooseMedia" => ChooseMedia
+    "wx.uploadFile" => UploadFile
     "wx.requestPayment" => RequestPayment
     "wx.navigateTo" => NavigateTo
     "wx.redirectTo" => RedirectTo
@@ -48,6 +50,7 @@ pub fn MiniappCapability::name(self : MiniappCapability) -> String {
     ShowToast => "wx.showToast"
     GetLocation => "wx.getLocation"
     ChooseMedia => "wx.chooseMedia"
+    UploadFile => "wx.uploadFile"
     RequestPayment => "wx.requestPayment"
     NavigateTo => "wx.navigateTo"
     RedirectTo => "wx.redirectTo"

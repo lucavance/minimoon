@@ -44,10 +44,8 @@ async fn validate_release_facts(root : String) -> Unit {
   guard ui_version == release_fact(root, "sourceUi") else {
     fail("ui/moon.mod does not match docs/release_facts.json sourceUi")
   }
-  guard ui.contains(
-    "lampclaw/minimoon@" + release_fact(root, "publishedUiCore"),
-  ) else {
-    fail("ui/moon.mod does not match docs/release_facts.json publishedUiCore")
+  guard ui.contains("lampclaw/minimoon@" + release_fact(root, "sourceUiCore")) else {
+    fail("ui/moon.mod does not match docs/release_facts.json sourceUiCore")
   }
 }
 

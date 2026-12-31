@@ -37,6 +37,42 @@ pub struct ChooseMediaResult {
 }
 
 ///|
+pub struct UploadFileRequest {
+  url : String
+  file_path : String
+  field_name : String
+  form_data : Map[String, String]
+  headers : Map[String, String]
+}
+
+///|
+pub fn UploadFileRequest::new(
+  url : String,
+  file_path : String,
+  field_name~ : String = "file",
+  form_data~ : Map[String, String] = Map([]),
+  headers~ : Map[String, String] = Map([]),
+) -> UploadFileRequest {
+  guard url.trim() != "" && file_path.trim() != "" && field_name.trim() != "" else {
+    abort("upload_file requires a non-empty URL, file path and field name")
+  }
+  { url, file_path, field_name, form_data, headers, }
+}
+
+///|
+pub struct UploadProgress {
+  loaded : Int32
+  total : Int32
+  percent : Int32
+}
+
+///|
+pub struct UploadFileResult {
+  status_code : Int32
+  data : String
+}
+
+///|
 pub struct PaymentParams {
   time_stamp : String
   nonce_str : String
@@ -66,6 +102,7 @@ pub(all) enum Capability {
   ShowToast
   GetLocation
   ChooseMedia
+  UploadFile
   RequestPayment
   NavigateTo
   RedirectTo
@@ -84,6 +121,7 @@ pub fn Capability::name(self : Capability) -> String {
     ShowToast => "wx.showToast"
     GetLocation => "wx.getLocation"
     ChooseMedia => "wx.chooseMedia"
+    UploadFile => "wx.uploadFile"
     RequestPayment => "wx.requestPayment"
     NavigateTo => "wx.navigateTo"
     RedirectTo => "wx.redirectTo"
@@ -195,6 +233,17 @@ fn[A] host_effect(
             Err(host_error(capability, error_kind(phase), message, value)),
           ).0
         }
+        @val.HostProgress(raw) =>
+          resolve(
+            Err(
+              host_error(
+                capability,
+                Failed,
+                "unexpected progress update for a non-progress capability",
+                raw_json(raw),
+              ),
+            ),
+          ).0
       }
     }),
   )
@@ -385,6 +434,73 @@ fn decode_media(value : Json) -> Result[ChooseMediaResult, HostError] {
 }
 
 ///|
+fn decode_upload_progress(value : Json) -> Result[UploadProgress, HostError] {
+  let capability = UploadFile
+  match object_result(capability, value) {
+    Err(error) => Err(error)
+    Ok(fields) =>
+      match (fields.get("loaded"), fields.get("total")) {
+        (Some(Number(loaded, ..)), Some(Number(total, ..))) => {
+          let loaded = host_int32(loaded)
+          let total = host_int32(total)
+          match (loaded, total) {
+            (Some(loaded), Some(total)) if total > 0 =>
+              Ok({ loaded, total, percent: (loaded * 100 / total).min(100), })
+            _ =>
+              Err(
+                invalid_payload(
+                  capability, "wx.uploadFile progress is malformed", value,
+                ),
+              )
+          }
+        }
+        _ =>
+          Err(
+            invalid_payload(
+              capability, "wx.uploadFile progress is missing loaded/total", value,
+            ),
+          )
+      }
+  }
+}
+
+///|
+fn decode_upload(value : Json) -> Result[UploadFileResult, HostError] {
+  let capability = UploadFile
+  match object_result(capability, value) {
+    Err(error) => Err(error)
+    Ok(fields) =>
+      match fields.get("statusCode") {
+        Some(Number(status_code, ..)) =>
+          match fields.get("data") {
+            Some(String(data)) =>
+              match host_int32(status_code) {
+                Some(status_code) => Ok({ status_code, data, })
+                None =>
+                  Err(
+                    invalid_payload(
+                      capability, "wx.uploadFile statusCode is malformed", value,
+                    ),
+                  )
+              }
+            _ =>
+              Err(
+                invalid_payload(
+                  capability, "wx.uploadFile result.data is missing", value,
+                ),
+              )
+          }
+        _ =>
+          Err(
+            invalid_payload(
+              capability, "wx.uploadFile result.statusCode is missing", value,
+            ),
+          )
+      }
+  }
+}
+
+///|
 fn decode_unit(_value : Json) -> Result[Unit, HostError] {
   Ok(())
 }
@@ -444,6 +560,103 @@ pub fn choose_media(
   resolve : Emit[Result[ChooseMediaResult, HostError]],
 ) -> Cmd {
   host_effect(ChooseMedia, Json::empty_object(), decode_media, resolve)
+}
+
+///|
+fn[A, B] host_effect_with_progress(
+  capability : Capability,
+  payload : Json,
+  decode : (Json) -> Result[A, HostError],
+  decode_progress : (Json) -> Result[B, HostError],
+  resolve : Emit[Result[A, HostError]],
+  progress : Emit[Result[B, HostError]],
+) -> Cmd {
+  Cmd(
+    @val.host_effect_with_progress(
+      capability.name(),
+      payload.stringify(),
+      outcome => {
+        match outcome {
+          @val.HostOk(raw) => {
+            let parsed : Json? = Some(@json.parse(raw)) catch { _ => None }
+            resolve(
+              match parsed {
+                Some(value) => decode(value)
+                None =>
+                  Err(
+                    invalid_payload(
+                      capability,
+                      "host success payload is not valid JSON",
+                      Json::string(raw),
+                    ),
+                  )
+              },
+            ).0
+          }
+          @val.HostErr(phase, message, raw) =>
+            resolve(
+              Err(
+                host_error(
+                  capability,
+                  error_kind(phase),
+                  message,
+                  raw_json(raw),
+                ),
+              ),
+            ).0
+          @val.HostProgress(_) => @val.none
+        }
+      },
+      outcome => {
+        match outcome {
+          @val.HostProgress(raw) => {
+            let parsed : Json? = Some(@json.parse(raw)) catch { _ => None }
+            progress(
+              match parsed {
+                Some(value) => decode_progress(value)
+                None =>
+                  Err(
+                    invalid_payload(
+                      capability,
+                      "host progress payload is not valid JSON",
+                      Json::string(raw),
+                    ),
+                  )
+              },
+            ).0
+          }
+          _ => @val.none
+        }
+      },
+    ),
+  )
+}
+
+///|
+pub fn upload_file(
+  request : UploadFileRequest,
+  resolve : Emit[Result[UploadFileResult, HostError]],
+  on_progress? : Emit[Result[UploadProgress, HostError]],
+) -> Cmd {
+  let progress = on_progress.unwrap_or_else(() => Emit(_ => none))
+  host_effect_with_progress(
+    UploadFile,
+    Json::object({
+      "url": Json::string(request.url),
+      "filePath": Json::string(request.file_path),
+      "name": Json::string(request.field_name),
+      "formData": Json::object(
+        request.form_data.map((_, value) => Json::string(value)),
+      ),
+      "header": Json::object(
+        request.headers.map((_, value) => Json::string(value)),
+      ),
+    }),
+    decode_upload,
+    decode_upload_progress,
+    resolve,
+    progress,
+  )
 }
 
 ///|

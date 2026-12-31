@@ -2,12 +2,14 @@
 
 ## Near-term priorities
 
-### MoonBit RC3 candidate for core 0.4.2 with UI 0.2.1
+### Phase 2 candidate for core 0.5.0 with UI 0.3.0
 
 The checkout targets `moon` / `moonrun 0.1.20261218` and
 `moonc v1.0.0-rc3+59b6157b9`. The new Starter requires Node `>=26.15.1`.
 UI Markdown uses cmark `0.4.20`, and documentation diagrams use Mermaid CLI
-`12.2.0`. See the [source and registry comparison](reference/compatibility_and_upgrades.md#toolchain-compatibility).
+`12.2.0`. Core now includes the typed form state machine, progress-aware upload
+effects, and the UI regression suite for message scrolling, calendar, pagination
+and data tables. See the [source and registry comparison](reference/compatibility_and_upgrades.md#toolchain-compatibility).
 Revalidate any changed fixture fingerprint before claiming Skyline acceptance.
 
 ### MoonBit 1.0 RC and dependency refresh (2026-11-27)
@@ -19,6 +21,7 @@ async `0.22.10` and x `0.5.8`. Its Starter uses Tailwind/CLI `4.3.5`,
 PostCSS `8.5.33` and weapp-tailwindcss `5.7.8`. Generated artifacts require
 regeneration and candidate validation under this toolchain.
 
+<!-- minimoon:historical:start -->
 ### Core 0.4.0 released
 
 Core `0.4.0` is published to Mooncakes as a core-only release. It carries the
@@ -28,6 +31,7 @@ UI archive remains immutable at `0.2.0` and declares core `0.3.0`. Current local
 host evidence is fingerprint-bound and Git-ignored, while tracked fixture
 reports remain reproducible candidate records.
 
+<!-- minimoon:historical:end -->
 ### Core 0.3.3 released
 
 Core `0.3.3` incorporates the current toolchain, Babel settings and internal
@@ -118,14 +122,16 @@ Keep registry-based Starter onboarding and English/Chinese documentation
 consistent. Application authors follow the
 [registry installation instructions](guides/miniapp_quickstart.md#registry-installation)
 to create a Starter. Source installation remains available for framework
-development and unpublished candidates. Current source is published core `0.4.2`
-with UI `0.2.1`. The published UI `0.2.1` retains its core `0.4.1` dependency.
+development and unpublished candidates. Current source is candidate core `0.5.0`
+with UI `0.3.0`. Published core `0.4.2` remains available, while published UI
+`0.2.1` retains its core `0.4.1` dependency.
 Previously published UI `0.2.0` declares core `0.3.0`.
 
 Implemented capabilities are described below. CI, registry availability and
 real-host acceptance remain distinct results. Deferred directions are not
 dated feature commitments.
 
+<!-- minimoon:historical:start -->
 ## RUI 0.3.6 follow-up: core 0.3.0 / UI 0.2.0 released
 
 The five planned follow-ups now have source implementations: the full pinned
@@ -146,6 +152,7 @@ local host evidence, archive review and fresh registry consumer checks.
 See [project status](project_status.md) for registry links and content hashes.
 Future optional transition APIs remain a separate product decision.
 
+<!-- minimoon:historical:end -->
 <!-- minimoon:historical:start -->
 ## Published release: core 0.2.7 / UI 0.1.5
 
@@ -265,7 +272,7 @@ are unchanged. See the [scoped release exception](operations/release_candidate_h
   support with an explicit lower-bound CI environment. No `.node-version`
   or local `vite-plus`, Vite or Vitest dependency is introduced.
 - Retain the MoonBit `0.10.14+7d59c7ec9` toolchain, reviewed dependencies,
-  public API and Contract `11` / ABI `13` / protocol `8`.
+  public API and Contract `11` / ABI `14` / protocol `8`.
 - Publish only core `0.2.3`; UI stays at the already published `0.1.1`.
   Validate new and upgraded Starters plus the combined registry consumer.
 
@@ -300,7 +307,7 @@ construction, explicit compile previews execute no commands, and the first
 Load renders revision 1 before later host work. App-aware tests cover shared
 queues and independent page disposal. See [API ergonomics](guides/api_ergonomics.md)
 and [typed HTTP](guides/http.md). The current technical boundaries are Contract
-`11`, runtime ABI `13`, and renderer protocol `9`; source schemas from previous
+`11`, runtime ABI `14`, and renderer protocol `9`; source schemas from previous
 iterations require migration rather than compatibility fallbacks.
 
 The current HTTP iteration adds typed methods, query/header/body encoding,
@@ -384,7 +391,7 @@ components and 3 feedback components.
 
 The independent `lampclaw/minimoon_ui` module has default, headless, theme and
 build-resource packages. Core 0.2 provides missing native controls and measurement.
-The current App Contract v11, runtime ABI v13 and renderer protocol v9 include
+The current App Contract v11, runtime ABI v14 and renderer protocol v9 include
 application ownership while preserving the CommonJS host boundary.
 Old components and minimal themes remain compatible; the starter does not gain
 an implicit UI dependency.

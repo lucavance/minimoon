@@ -37,6 +37,8 @@ pub fn every(String, Int32, Cmd) -> Sub
 
 pub fn host_effect(String, String, (HostOutcome) -> Cmd) -> Cmd
 
+pub fn host_effect_with_progress(String, String, (HostOutcome) -> Cmd, (HostOutcome) -> Cmd) -> Cmd
+
 pub fn lifecycle(String, (@json.Json) -> Result[Cmd, DecodeError]) -> Sub
 
 pub fn navigate_back(Int32) -> Cmd
@@ -91,6 +93,7 @@ pub(all) enum Cmd {
   CmdBatch(Array[Cmd])
   CmdEffect(((Cmd) -> Unit, () -> Unit) -> () -> Unit)
   CmdHostEffect(String, String, (HostOutcome) -> Cmd)
+  CmdHostEffectWithProgress(String, String, (HostOutcome) -> Cmd, (HostOutcome) -> Cmd)
   CmdNavigateTo(String)
   CmdRedirectTo(String)
   CmdSwitchTab(String)
@@ -151,6 +154,7 @@ pub fn GraphGeneration::not_equal(Self, Self) -> Bool
 pub(all) enum HostOutcome {
   HostOk(String)
   HostErr(String, String, String)
+  HostProgress(String)
 }
 
 pub struct Shared[T] {

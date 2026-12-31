@@ -1,0 +1,54 @@
+// Generated file, DON'T EDIT IT
+package "lampclaw/minimoon/form"
+
+import {
+  "lampclaw/minimoon",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn[Values : Eq, Output : Eq] create_form(Values, (Values) -> Result[Values, Map[String, String]], (Values, @minimoon.Emit[Result[Output, Error]]) -> @minimoon.Cmd) -> (@minimoon.Val[FormState[Values, Output]], @minimoon.Emit[FormAction[Values]])
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) enum FormAction[Values] {
+  SetValues(Values)
+  Submit
+  Cancel
+  Reset
+  Retry
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FormPhase {
+  Idle
+  Submitting
+  Succeeded
+  Failed
+  Cancelled
+}
+
+pub struct FormState[Values, Output] {
+  values : Values
+  field_errors : Map[String, String]
+  phase : FormPhase
+  result : Output?
+  error : Error?
+}
+pub fn[Values : Eq, Output : Eq] FormState::equal(Self[Values, Output], Self[Values, Output]) -> Bool
+pub fn[Values, Output] FormState::error(Self[Values, Output]) -> Error?
+pub fn[Values, Output] FormState::field_errors(Self[Values, Output]) -> Map[String, String]
+pub fn[Values : Eq, Output : Eq] FormState::not_equal(Self[Values, Output], Self[Values, Output]) -> Bool
+pub fn[Values, Output] FormState::phase(Self[Values, Output]) -> FormPhase
+pub fn[Values, Output] FormState::result(Self[Values, Output]) -> Output?
+pub fn[Values, Output] FormState::values(Self[Values, Output]) -> Values
+pub impl[Values : Eq, Output : Eq] Eq for FormState[Values, Output]
+
+// Type aliases
+pub type Submitter[Values, Output] = (Values, @minimoon.Emit[Result[Output, Error]]) -> @minimoon.Cmd
+
+pub type Validator[Values] = (Values) -> Result[Values, Map[String, String]]
+
+// Traits

@@ -123,6 +123,28 @@ pub fn[Model, Msg] RunningComponent::resolve_host_effect(
 }
 
 ///|
+pub fn[Model, Msg] RunningComponent::resolve_host_effect_progress(
+  self : RunningComponent[Model, Msg],
+  request_id : EffectRequestId,
+  outcome : HostEffectOutcome,
+) -> EffectResolveResult {
+  if self.context.is_disposed() {
+    return EffectContextDisposed
+  }
+  match self.pending_effects.get(request_id) {
+    Some(pending) =>
+      match pending.progress {
+        Some(progress) => {
+          let _ = self.dispatch(progress(outcome))
+          EffectResolved
+        }
+        None => EffectUnknownRequest
+      }
+    None => EffectUnknownRequest
+  }
+}
+
+///|
 pub fn[Model, Msg] RunningComponent::pending_effect_count(
   self : RunningComponent[Model, Msg],
 ) -> Int32 {
@@ -280,7 +302,28 @@ fn[Model, Msg] RunningComponent::run_cmd(
       let sequence = self.next_effect_request_id.val
       self.next_effect_request_id.val = sequence + 1
       let request_id = self.context.id + ":" + sequence.to_string()
-      self.pending_effects[request_id] = { resolve, }
+      self.pending_effects[request_id] = { resolve, progress: None, }
+      match
+        self.context.emit(
+          InvokeCapability(
+            self.context.id,
+            request_id,
+            request.capability,
+            request.payload,
+          ),
+        ) {
+        ContextDisposed => {
+          self.pending_effects.remove(request_id)
+          result.val = ContextDisposed
+        }
+        ContextWriteOk => ()
+      }
+    }
+    CmdHostEffectWithProgress(request, resolve, progress) => {
+      let sequence = self.next_effect_request_id.val
+      self.next_effect_request_id.val = sequence + 1
+      let request_id = self.context.id + ":" + sequence.to_string()
+      self.pending_effects[request_id] = { resolve, progress: Some(progress), }
       match
         self.context.emit(
           InvokeCapability(

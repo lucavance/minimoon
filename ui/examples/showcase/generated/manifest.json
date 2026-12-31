@@ -1,7 +1,7 @@
 {
   "schemaVersion": 11,
   "adapter": "page_program",
-  "runtimeApiVersion": 13,
+  "runtimeApiVersion": 14,
   "rendererProtocolVersion": 9,
   "rendererUpdateStrategy": "automatic-diff",
   "hostRegistration": "page-definition-api",
@@ -16,7 +16,7 @@
   "application": null,
   "tabBar": null,
   "runtimeBytes": {
-    "application": 821985
+    "application": 823701
   },
   "rendererPatchPolicy": {
     "minSavingsPercent": 25,
@@ -60,7 +60,7 @@
       "package": "lampclaw/minimoon_ui/resources",
       "features": [],
       "id": "lampclaw/minimoon_ui/native-v2",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "wxssBytes": 36136,
       "assets": [
         "assets/mmui/features.txt",
@@ -77,7 +77,7 @@
   "pages": [
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "ui_foundation",
       "route": "pages/foundation/foundation",
@@ -3682,7 +3682,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "ui_overlays",
       "route": "pages/overlays/overlays",
@@ -5962,7 +5962,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "ui_forms",
       "route": "pages/forms/forms",
@@ -8665,7 +8665,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "ui_data",
       "route": "pages/data/data",
@@ -15403,7 +15403,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "ui_layout",
       "route": "pages/layout/layout",
@@ -18265,7 +18265,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "ui_feedback",
       "route": "pages/feedback/feedback",

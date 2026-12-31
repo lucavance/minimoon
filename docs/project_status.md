@@ -1,5 +1,14 @@
 # Project status
 
+## Current source 0.5.0 / UI 0.3.0 candidate
+
+The second-stage source candidate is core `0.5.0` with UI `0.3.0`. It adds a
+typed form state machine, progress-aware `wx.uploadFile` commands, and complete
+showcase regressions for message scrolling, calendar, pagination and data
+tables. The runtime ABI is 14. This candidate is pushed for review and has not
+been published. Core `0.4.2` remains the latest published package. UI `0.3.0`
+is also a source candidate and declares core `0.5.0`.
+
 ## Core 0.4.2 publication
 
 Mooncakes published core `lampclaw/minimoon@0.4.2` on **2026-12-31**
@@ -17,6 +26,7 @@ Both maintained fixtures passed fingerprint-bound Developer Tools validation
 for the release artifacts. Public tracked reports were restored to
 `release: false` with Developer Tools `pending` after the release checks.
 
+<!-- minimoon:historical:start -->
 ## Core 0.4.1 and UI 0.2.1 publication
 
 Mooncakes published core `0.4.1` followed by UI `0.2.1` on **2026-12-29**
@@ -60,11 +70,10 @@ evidence. The evidence files are Git-ignored. Public tracked reports remain
 reproducible in the repository. The CI handoffs remain available for an
 independent Skyline validation checkout.
 
-## Current source 0.4.2 / UI 0.2.1
+## Core 0.4.2 release source snapshot / UI 0.2.1
 
-The published UI `0.2.1` depends on core `0.4.1`. This checkout carries the
-published core `0.4.2` while keeping the UI module at its published source
-version. The toolchain is
+The published UI `0.2.1` depends on core `0.4.1`. This section records the
+published core `0.4.2` source snapshot. The toolchain is
 `moon` / `moonrun 0.1.20261218`, `moonc v1.0.0-rc3+59b6157b9`, vp `1.12.0`,
 Node `>=26.15.1` and managed Bun `1.5.0`. CI pins Node `26.15.1`.
 Source builds use async `0.22.11`, x `0.5.10` and UI cmark `0.4.20` with
@@ -345,7 +354,6 @@ and [roadmap](roadmap.md#near-term-priorities) before choosing the next runtime
 optimization. Existing application APIs and protocol versions are unchanged;
 the new optional `/query` package adds scope-owned pagination, refresh and retry.
 
-<!-- minimoon:historical:start -->
 ## Published release: core 0.2.7 / UI 0.1.5
 
 The current source pair is **core `0.2.7` / UI `0.1.5`**, with UI declaring

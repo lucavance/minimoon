@@ -5,6 +5,7 @@ fn host_effect_invoker() -> String {
     #|    const generation = this._gn
     #|    const instanceId = this.__mmInstanceId
     #|    const finish = (phase, payload, measureRevision) => { if (generation !== this._gn || instanceId !== this.__mmInstanceId || !instanceId || this._cl || !this._ef.has(command.request_id)) return; this._ef.delete(command.request_id); this._en({ kind: "effect", requestId: command.request_id, phase, payload: payload || {}, measureRevision }) }
+    #|    const progress = (payload) => { if (generation !== this._gn || instanceId !== this.__mmInstanceId || !instanceId || this._cl || !this._ef.has(command.request_id)) return; this._en({ kind: "effect-progress", requestId: command.request_id, payload: payload || {} }) }
     #|    this._ef.set(command.request_id, () => {})
     #|    if (command.capability === "minimoon.timeout") {
     #|      const timeoutPayload = command.payload
@@ -36,7 +37,7 @@ fn host_effect_invoker() -> String {
     #|    if (method === "request" && !validRequestPayload(options)) { finish("invalid_payload", { error: "invalid request payload" }); return }
     #|    const fail = (error) => { error = error || {}; const message = String(error.errMsg || error.message || `${command.capability} failed`); finish("failure", { error: message, errCode: error.errCode == null ? null : error.errCode, errMsg: String(error.errMsg || error.message || "") }) }
     #|    let task
-    #|    try { task = wx[method]({ ...options, success: (result) => finish("success", this._ev(result)), fail }) }
+    #|    try { task = wx[method]({ ...options, success: (result) => finish("success", this._ev(result)), fail, ...(method === "uploadFile" ? { onProgressUpdate: progress } : {}) }) }
     #|    catch (error) { fail(error); return }
     #|    if (task && typeof task.abort === "function" && this._ef.has(command.request_id)) this._ef.set(command.request_id, () => task.abort())
     #|}

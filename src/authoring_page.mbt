@@ -188,8 +188,33 @@ fn collect_runtime_commands(
               @runtime.HostEffectOk(payload) => @val.HostOk(payload)
               @runtime.HostEffectErr(phase, message, payload) =>
                 @val.HostErr(phase, message, payload)
+              @runtime.HostEffectProgress(payload) => @val.HostProgress(payload)
             }
             GraphCommand(Cmd(resolve(converted)))
+          },
+        ),
+      )
+    @val.CmdHostEffectWithProgress(capability, payload, resolve, progress) =>
+      output.push(
+        @runtime.host_effect_with_progress(
+          @runtime.host_effect_request(capability, payload),
+          outcome => {
+            let converted = match outcome {
+              @runtime.HostEffectOk(payload) => @val.HostOk(payload)
+              @runtime.HostEffectErr(phase, message, payload) =>
+                @val.HostErr(phase, message, payload)
+              @runtime.HostEffectProgress(payload) => @val.HostProgress(payload)
+            }
+            GraphCommand(Cmd(resolve(converted)))
+          },
+          outcome => {
+            let converted = match outcome {
+              @runtime.HostEffectOk(payload) => @val.HostOk(payload)
+              @runtime.HostEffectErr(phase, message, payload) =>
+                @val.HostErr(phase, message, payload)
+              @runtime.HostEffectProgress(payload) => @val.HostProgress(payload)
+            }
+            GraphCommand(Cmd(progress(converted)))
           },
         ),
       )
@@ -500,6 +525,18 @@ pub fn PageRuntime::resolve_effect(
     return error
   }
   self.0.resolve_effect(request_id, phase, payload_json)
+}
+
+///|
+pub fn PageRuntime::progress_effect(
+  self : PageRuntime,
+  request_id : String,
+  payload_json : String,
+) -> String {
+  if self.entry_error() is Some(error) {
+    return error
+  }
+  self.0.progress_effect(request_id, payload_json)
 }
 
 ///|

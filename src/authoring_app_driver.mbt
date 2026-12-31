@@ -101,6 +101,15 @@ fn collect_app_commands(
         output,
         commands,
       )
+    @val.CmdHostEffectWithProgress(_, _, resolve, _) =>
+      collect_app_commands(
+        resolve(
+          @val.HostErr("failure", "progress effects require a page owner", "{}"),
+        ),
+        capabilities,
+        output,
+        commands,
+      )
     @val.CmdNavigateTo(_)
     | @val.CmdRedirectTo(_)
     | @val.CmdSwitchTab(_)

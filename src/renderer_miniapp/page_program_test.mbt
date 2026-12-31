@@ -122,8 +122,8 @@ test "host capability and event names round trip comprehensively" {
   for
     name in [
       "wx.login", "wx.getStorage", "wx.setStorage", "wx.request", "wx.showToast",
-      "wx.getLocation", "wx.chooseMedia", "wx.requestPayment", "wx.navigateTo", "wx.redirectTo",
-      "wx.navigateBack", "custom.echo",
+      "wx.getLocation", "wx.chooseMedia", "wx.uploadFile", "wx.requestPayment", "wx.navigateTo",
+      "wx.redirectTo", "wx.navigateBack", "custom.echo",
     ] {
     assert_eq(@renderer_miniapp.miniapp_capability(name).name(), name)
   }
@@ -172,7 +172,7 @@ test "typed page program owns route, dynamic tree, view, and capabilities" {
   match contract {
     Object(fields) => {
       assert_eq(fields["schemaVersion"], Json::number(11.0, repr="11"))
-      assert_eq(fields["runtimeApiVersion"], Json::number(13.0, repr="13"))
+      assert_eq(fields["runtimeApiVersion"], Json::number(14.0, repr="14"))
       assert_eq(fields["rendererProtocolVersion"], Json::number(9.0, repr="9"))
       assert_eq(fields["route"], Json::string("pages/profile/profile"))
       assert_eq(fields.contains("events"), false)
@@ -542,9 +542,9 @@ test "typed page lifecycle and query inputs decode to application messages" {
 }
 
 ///|
-test "ABI v13 page runtime mounts, dispatches, snapshots, and disposes one page" {
+test "ABI v14 page runtime mounts, dispatches, snapshots, and disposes one page" {
   let runtime = page_program_test_fixture().create_runtime()
-  assert_eq(@renderer_miniapp.runtime_api_version(), 13)
+  assert_eq(@renderer_miniapp.runtime_api_version(), 14)
   assert_eq(runtime.page_id(), "profile")
   assert_eq(
     runtime.mount(),
@@ -660,7 +660,7 @@ test "renderer v6 replaces when an otherwise safe patch exceeds 32 host writes" 
 }
 
 ///|
-test "ABI v13 rejects malformed payloads and unknown host inputs explicitly" {
+test "ABI v14 rejects malformed payloads and unknown host inputs explicitly" {
   let runtime = page_program_test_fixture().create_runtime()
   let initial = runtime.snapshot()
   assert_eq(
@@ -682,7 +682,7 @@ test "ABI v13 rejects malformed payloads and unknown host inputs explicitly" {
 }
 
 ///|
-test "ABI v13 rejects page input and lifecycle decode failures before Model update" {
+test "ABI v14 rejects page input and lifecycle decode failures before Model update" {
   let program = @renderer_miniapp.simple_page_program(
     id="decode_boundary",
     route="pages/decode-boundary/decode-boundary",
@@ -736,7 +736,7 @@ enum InvalidViewMsg {
 }
 
 ///|
-test "ABI v13 rolls back Model when the next dynamic view is invalid" {
+test "ABI v14 rolls back Model when the next dynamic view is invalid" {
   let program = @renderer_miniapp.simple_page_program(
     id="invalid_view",
     route="pages/invalid-view/invalid-view",
@@ -896,6 +896,8 @@ fn effect_runtime_program() -> @renderer_miniapp.PageProgram[
                 match outcome {
                   @runtime.HostEffectOk(value) => EffectSucceeded(value)
                   @runtime.HostEffectErr(_, error, _) => EffectFailed(error)
+                  @runtime.HostEffectProgress(_) =>
+                    EffectFailed("unexpected progress")
                 }
               },
             ),
@@ -965,7 +967,7 @@ extern "js" fn clear_runtime_wake_v12_for_test() -> Unit =
   #|() => { delete globalThis.__minimoonRuntimeWakeV12 }
 
 ///|
-test "ABI v13 internal drain publishes asynchronous local effect commands" {
+test "ABI v14 internal drain publishes asynchronous local effect commands" {
   let saved_emit : Ref[((LocalEffectRuntimeMsg) -> Unit)?] = Ref(None)
   let saved_finish : Ref[(() -> Unit)?] = Ref(None)
   let runtime = local_effect_runtime_program(saved_emit, saved_finish).create_runtime()
@@ -993,7 +995,7 @@ test "ABI v13 internal drain publishes asynchronous local effect commands" {
 
 ///|
 #cfg(target="js")
-test "ABI v13 captures one transient host wake for asynchronous local effects" {
+test "ABI v14 captures one transient host wake for asynchronous local effects" {
   let saved_emit : Ref[((LocalEffectRuntimeMsg) -> Unit)?] = Ref(None)
   let saved_finish : Ref[(() -> Unit)?] = Ref(None)
   let wakes : Ref[Array[Int32]] = Ref([])
@@ -1020,7 +1022,7 @@ test "ABI v13 captures one transient host wake for asynchronous local effects" {
 }
 
 ///|
-test "ABI v13 effect completion resolves the original request ID exactly once" {
+test "ABI v14 effect completion resolves the original request ID exactly once" {
   let runtime = effect_runtime_program().create_runtime()
   let _ = runtime.mount()
   let started = runtime.dispatch("StartEffect", "{}")
@@ -1039,7 +1041,7 @@ test "ABI v13 effect completion resolves the original request ID exactly once" {
 }
 
 ///|
-test "ABI v13 dispose cancels a pending effect before its context" {
+test "ABI v14 dispose cancels a pending effect before its context" {
   let runtime = effect_runtime_program().create_runtime()
   let _ = runtime.mount()
   let _ = runtime.dispatch("StartEffect", "{}")

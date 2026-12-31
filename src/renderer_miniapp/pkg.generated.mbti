@@ -109,6 +109,7 @@ pub enum MiniappCapability {
   ShowToast
   GetLocation
   ChooseMedia
+  UploadFile
   RequestPayment
   NavigateTo
   RedirectTo
@@ -231,6 +232,7 @@ pub struct PageRuntime {
   dispatch_batch : (String) -> String
   lifecycle : (String, String) -> String
   resolve_effect : (String, String, String) -> String
+  progress_effect : (String, String) -> String
   subscription : (String, String) -> String
   snapshot : () -> String
   dispose : () -> String
@@ -246,6 +248,7 @@ pub fn PageRuntime::has_ready_work(Self) -> Bool
 pub fn PageRuntime::lifecycle(Self, String, String) -> String
 pub fn PageRuntime::mount(Self) -> String
 pub fn PageRuntime::page_id(Self) -> String
+pub fn PageRuntime::progress_effect(Self, String, String) -> String
 pub fn PageRuntime::refresh(Self) -> String
 pub fn PageRuntime::resolve_effect(Self, String, String, String) -> String
 pub fn PageRuntime::snapshot(Self) -> String

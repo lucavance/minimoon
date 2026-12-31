@@ -1,0 +1,38 @@
+// Generated file, DON'T EDIT IT
+package "lampclaw/minimoon/http"
+
+import {
+  "lampclaw/minimoon",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn delete(String, query? : Array[@minimoon.Query], headers? : Map[String, String], timeout_ms? : Int32) -> Request
+
+pub fn get(String, query? : Array[@minimoon.Query], headers? : Map[String, String], timeout_ms? : Int32) -> Request
+
+pub fn post(String, query? : Array[@minimoon.Query], headers? : Map[String, String], timeout_ms? : Int32) -> RequestWithBody
+
+pub fn put(String, query? : Array[@minimoon.Query], headers? : Map[String, String], timeout_ms? : Int32) -> RequestWithBody
+
+// Errors
+pub(all) suberror HttpError {
+  RequestError(@minimoon.HostError)
+  BadStatus(@minimoon.RequestResult)
+}
+pub fn HttpError::output(Self, &Logger) -> Unit
+pub fn HttpError::to_string(Self) -> String
+pub impl Show for HttpError
+
+// Types and methods
+type Request
+pub fn[T : @json.FromJson] Request::expect_json(Self, @minimoon.Emit[Result[T, Error]]) -> @minimoon.Cmd
+
+type RequestWithBody
+pub fn[T : @json.FromJson] RequestWithBody::expect_json(Self, @minimoon.Emit[Result[T, Error]]) -> @minimoon.Cmd
+pub fn[T : @json.ToJson] RequestWithBody::with_json(Self, T) -> Request
+pub fn RequestWithBody::with_text(Self, String) -> Request
+
+// Type aliases
+
+// Traits

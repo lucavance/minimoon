@@ -3,7 +3,7 @@
 [中文](README.zh-CN.md)
 
 Native, touch-first Skyline components for Minimoon. Module
-`lampclaw/minimoon_ui 0.2.1` declares core `lampclaw/minimoon 0.4.1`.
+`lampclaw/minimoon_ui 0.3.0` declares core `lampclaw/minimoon 0.5.0`.
 Registry availability and release receipts are recorded in
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md).
 Current source has its own toolchain pins; published archives remain immutable.
@@ -51,8 +51,8 @@ Add both modules to the application's TOML-style `moon.mod`:
 
 ```moonbit
 import {
-  "lampclaw/minimoon@0.4.1",
-  "lampclaw/minimoon_ui@0.2.1",
+  "lampclaw/minimoon@0.5.0",
+  "lampclaw/minimoon_ui@0.3.0",
 }
 ```
 
@@ -91,7 +91,7 @@ resource dependencies. Unknown features fail the build. The native provider
 exports WXSS and SVG assets; it is not imported into application JavaScript.
 Core has no dependency on this UI module.
 Schema `8`, `9` and `10` configurations must migrate to `11`;
-generated artifacts use Contract v11/runtime ABI v13. To combine UI
+generated artifacts use Contract v11/runtime ABI v14. To combine UI
 with shared state, opt into the core [App setup](https://github.com/lucavance/minimoon/blob/main/docs/guides/shared_state.md)
 and make page factories take `Deps`; UI roots still belong to individual pages.
 

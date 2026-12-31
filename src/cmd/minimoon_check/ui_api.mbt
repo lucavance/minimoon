@@ -2,7 +2,7 @@
 async fn ui_api_suite(root : String) -> Unit {
   let version = ui_package_version(root)
   guard api_product_series(version) is Some(series) &&
-    (series == "0.1" || series == "0.2") else {
+    (series == "0.1" || series == "0.2" || series == "0.3") else {
     abort("UI version requires a separately reviewed API baseline: " + version)
   }
   let baseline = "src/cmd/minimoon_check/fixtures/api/ui/" + series + "/"
@@ -12,14 +12,14 @@ async fn ui_api_suite(root : String) -> Unit {
     ("theme", "ui/src/theme/pkg.generated.mbti"),
     ("resources", "ui/src/resources/pkg.generated.mbti"),
   ]
-  if series == "0.2" {
+  if series == "0.2" || series == "0.3" {
     entries.push(("markdown", "ui/src/markdown/pkg.generated.mbti"))
   }
   for entry in entries {
     let snapshot = baseline + entry.0 + ".mbti"
     require_file(root, snapshot)
     require_file(root, entry.1)
-    let violations = if series == "0.2" {
+    let violations = if series == "0.2" || series == "0.3" {
       api_compatibility_violations(
         @fs.read_file(join(root, snapshot)).text(),
         @fs.read_file(join(root, entry.1)).text(),

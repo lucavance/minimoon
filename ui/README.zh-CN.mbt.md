@@ -2,8 +2,8 @@
 
 [English](README.md)
 
-面向 Minimoon 的原生触控 Skyline 组件。模块 `lampclaw/minimoon_ui 0.2.1`
-声明核心依赖 `lampclaw/minimoon 0.4.1`。
+面向 Minimoon 的原生触控 Skyline 组件。模块 `lampclaw/minimoon_ui 0.3.0`
+声明核心依赖 `lampclaw/minimoon 0.5.0`。
 注册表可用性和发布记录见[项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)。
 当前源码有独立的工具链固定版本；已发布归档保持不可变。
 现有调用继续受支持，Nova 是默认视觉方案；使用 `theme(preset=VegaV1)` 保留旧方案。
@@ -41,8 +41,8 @@
 
 ```moonbit
 import {
-  "lampclaw/minimoon@0.4.1",
-  "lampclaw/minimoon_ui@0.2.1",
+  "lampclaw/minimoon@0.5.0",
+  "lampclaw/minimoon_ui@0.3.0",
 }
 ```
 
@@ -75,7 +75,7 @@ import {
 空特性列表包含完整资源包；非空列表如 `["button", "dialog", "slider"]` 只选择指定组件
 及其资源依赖。未知特性会使构建失败。原生资源提供器导出 WXSS/SVG，不导入应用 JavaScript。
 核心不依赖 UI 模块。schema `8`、`9`、`10` 需迁移到 `11`；生成产物使用
-Contract v11/runtime ABI v13。结合共享状态时，按[App 设置](https://github.com/lucavance/minimoon/blob/main/docs/guides/shared_state.md)（英文）
+Contract v11/runtime ABI v14。结合共享状态时，按[App 设置](https://github.com/lucavance/minimoon/blob/main/docs/guides/shared_state.md)（英文）
 启用应用根并让页面工厂接收 `Deps`；UI 根仍归页面所有。
 
 特性选择控制资源组，不做逐组件 CSS tree shaking：基础／复合样式和六个主题图标共享，
@@ -83,7 +83,7 @@ Contract v11/runtime ABI v13。结合共享状态时，按[App 设置](https://g
 
 ## 升级现有 UI 应用
 
-将 CLI 与直接核心依赖升级至 `0.4.1`，UI 升级至 `0.2.1`。
+将 CLI 与直接核心依赖升级至 `0.4.1`，UI 升级至 `0.3.0`。
 使用当前源码构建时，在 `devEngines.runtime` 中设置 Node `26`，`engines.node` 设为 `">=26.15.1"`，
 `devEngines.packageManager` 中设置 Bun `1.5.0`。现有样式 `package.json` 使用
 weapp-tailwindcss `5.8.3`、Tailwind `4.3.5` 和 PostCSS `8.5.35` 及对应 override。

@@ -20,6 +20,8 @@ pub fn[Msg] host_effect(HostEffectRequest, (HostEffectOutcome) -> Msg) -> Cmd[Ms
 
 pub fn host_effect_request(String, String) -> HostEffectRequest
 
+pub fn[Msg] host_effect_with_progress(HostEffectRequest, (HostEffectOutcome) -> Msg, (HostEffectOutcome) -> Msg) -> Cmd[Msg]
+
 pub fn[Msg] local_effect(((Msg) -> Unit, () -> Unit) -> () -> Unit) -> Cmd[Msg]
 
 pub fn[ChildMsg, ParentMsg] map_cmd(Cmd[ChildMsg], (ChildMsg) -> ParentMsg) -> Cmd[ParentMsg]
@@ -89,6 +91,7 @@ pub enum Cmd[Msg] {
   CmdBatch(Array[Cmd[Msg]])
   CmdLocalEffect(((Msg) -> Unit, () -> Unit) -> () -> Unit)
   CmdHostEffect(HostEffectRequest, (HostEffectOutcome) -> Msg)
+  CmdHostEffectWithProgress(HostEffectRequest, (HostEffectOutcome) -> Msg, (HostEffectOutcome) -> Msg)
   CmdNavigateTo(String)
   CmdRedirectTo(String)
   CmdSwitchTab(String)
@@ -156,6 +159,7 @@ pub fn EffectResolveResult::to_repr(Self) -> @debug.Repr
 pub(all) enum HostEffectOutcome {
   HostEffectOk(String)
   HostEffectErr(String, String, String)
+  HostEffectProgress(String)
 }
 pub fn HostEffectOutcome::equal(Self, Self) -> Bool
 pub fn HostEffectOutcome::not_equal(Self, Self) -> Bool
@@ -197,6 +201,7 @@ pub fn[Model, Msg] RunningComponent::pending_local_message_count(Self[Model, Msg
 pub fn[Model, Msg] RunningComponent::render(Self[Model, Msg]) -> @ui_dsl.Node
 pub fn[Model, Msg] RunningComponent::render_to_string(Self[Model, Msg]) -> String
 pub fn[Model, Msg] RunningComponent::resolve_host_effect(Self[Model, Msg], String, HostEffectOutcome) -> EffectResolveResult
+pub fn[Model, Msg] RunningComponent::resolve_host_effect_progress(Self[Model, Msg], String, HostEffectOutcome) -> EffectResolveResult
 pub fn[Model, Msg] RunningComponent::transition(Self[Model, Msg], (Model) -> Model) -> ContextWriteResult
 
 pub enum RuntimeCommand {

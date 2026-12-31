@@ -21,6 +21,7 @@ pub fn DecodeError::message(self : DecodeError) -> String {
 pub(all) enum HostOutcome {
   HostOk(String)
   HostErr(String, String, String)
+  HostProgress(String)
 }
 
 ///|
@@ -30,6 +31,12 @@ pub(all) enum Cmd {
   CmdBatch(Array[Cmd])
   CmdEffect(((Cmd) -> Unit, () -> Unit) -> () -> Unit)
   CmdHostEffect(String, String, (HostOutcome) -> Cmd)
+  CmdHostEffectWithProgress(
+    String,
+    String,
+    (HostOutcome) -> Cmd,
+    (HostOutcome) -> Cmd,
+  )
   CmdNavigateTo(String)
   CmdRedirectTo(String)
   CmdSwitchTab(String)
@@ -65,6 +72,16 @@ pub fn host_effect(
   resolve : (HostOutcome) -> Cmd,
 ) -> Cmd {
   CmdHostEffect(capability, payload, resolve)
+}
+
+///|
+pub fn host_effect_with_progress(
+  capability : String,
+  payload : String,
+  resolve : (HostOutcome) -> Cmd,
+  progress : (HostOutcome) -> Cmd,
+) -> Cmd {
+  CmdHostEffectWithProgress(capability, payload, resolve, progress)
 }
 
 ///|

@@ -81,7 +81,7 @@ name is retained only as historical terminology for the core acceptance role.
 
 Automated validation must pass before handoff. A host-acceptance claim requires
 fingerprint-matching real-host evidence for the exact App Contract v11, runtime
-ABI v13 and renderer protocol v9 Draft Workbench and UI showcase bytes. That
+ABI v14 and renderer protocol v9 Draft Workbench and UI showcase bytes. That
 evidence is a local input and never part of repository or CI state. The
 [release procedure](https://github.com/lucavance/minimoon/blob/main/docs/operations/release_candidate_handoff.md#ordered-local-registry-publication)
 requires complete local checks, all four CI checks and fingerprint-matched host

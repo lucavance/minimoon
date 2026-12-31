@@ -1,7 +1,7 @@
 {
   "schemaVersion": 11,
   "adapter": "page_program",
-  "runtimeApiVersion": 13,
+  "runtimeApiVersion": 14,
   "rendererProtocolVersion": 9,
   "rendererUpdateStrategy": "automatic-diff",
   "hostRegistration": "page-definition-api",
@@ -51,7 +51,7 @@
     ]
   },
   "runtimeBytes": {
-    "application": 488638
+    "application": 490597
   },
   "rendererPatchPolicy": {
     "minSavingsPercent": 25,
@@ -118,7 +118,7 @@
   "pages": [
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "workbench",
       "route": "pages/workbench/workbench",
@@ -522,7 +522,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "drafts",
       "route": "pages/drafts/drafts",
@@ -851,7 +851,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "online",
       "route": "pages/online/online",
@@ -1229,7 +1229,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "more",
       "route": "pages/more/more",
@@ -1773,7 +1773,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "interaction",
       "route": "pages/interaction/interaction",
@@ -3495,7 +3495,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "platform",
       "route": "pages/platform/platform",
@@ -4448,7 +4448,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "request_lifecycle",
       "route": "pages/request_lifecycle/request_lifecycle",
@@ -5090,7 +5090,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "runtime_lab",
       "route": "pages/runtime_lab/runtime_lab",
@@ -7126,7 +7126,7 @@
     },
     {
       "schemaVersion": 11,
-      "runtimeApiVersion": 13,
+      "runtimeApiVersion": 14,
       "rendererProtocolVersion": 9,
       "id": "draft_editor",
       "route": "pages/draft_editor/draft_editor",

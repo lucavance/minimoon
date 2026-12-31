@@ -1,9 +1,9 @@
 name = "lampclaw/minimoon_ui"
 
-version = "0.2.1"
+version = "0.3.0"
 
 import {
-  "lampclaw/minimoon@0.4.1",
+  "lampclaw/minimoon@0.5.0",
   "moonbit-community/cmark@0.4.20",
 }
 

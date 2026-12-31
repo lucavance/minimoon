@@ -38,7 +38,7 @@ Static edge taps follow `close_on_overlay`. Closed panels have no edge opener.
 
 Core adds opaque `Inline`, `inline_text`, `inline_image` and `inline` for native
 span/text/image flow. Generic `span` retains its previous block behavior.
-Regenerate the entire host: Contract 11 and runtime ABI 13 stay fixed, but
+Regenerate the entire host: Contract 11 and runtime ABI 14 stay fixed, but
 renderer protocol is now 9. Old protocol 8 artifacts must not be mixed with
 these new nodes. Both fixtures have changed and need fresh, exact-fingerprint
 Developer Tools acceptance. Public tracked summaries remain pending.

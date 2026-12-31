@@ -8,7 +8,7 @@ or `setData` is needed.
 
 ## Project status
 
-Core `lampclaw/minimoon 0.4.2` and optional `lampclaw/minimoon_ui 0.2.1`
+Core `lampclaw/minimoon 0.5.0` and optional `lampclaw/minimoon_ui 0.3.0`
 are pre-1.0. See
 [project status](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 for registry availability and release evidence.

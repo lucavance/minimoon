@@ -27,6 +27,13 @@ fn ci_handoff_check_source() -> String {
     #|  ["examples/miniapp_draft_workbench", "miniapp_draft_workbench", "core"],
     #|  ["ui/examples/showcase", "minimoon_ui_showcase", "ui"],
     #|]
+    #|const moduleVersion = (relative) => fs.readFileSync(path.join(root, relative), "utf8").match(/^version\s*=\s*"([^"]+)"/m)?.[1]
+    #|const sourceCoreVersion = moduleVersion("moon.mod")
+    #|const sourceUiVersion = moduleVersion("ui/moon.mod")
+    #|const sourceManifest = JSON.parse(fs.readFileSync(path.join(root, fixtures[0][0], "generated/manifest.json"), "utf8"))
+    #|const sourceContractVersion = sourceManifest.schemaVersion
+    #|const sourceRuntimeVersion = sourceManifest.runtimeApiVersion
+    #|const sourceProtocolVersion = sourceManifest.rendererProtocolVersion
     #|const write = (base, relative, contents) => {
     #|  const target = path.join(base, relative)
     #|  fs.mkdirSync(path.dirname(target), { recursive: true })
@@ -47,7 +54,7 @@ fn ci_handoff_check_source() -> String {
     #|function sandbox(label) {
     #|  const directory = path.join(temporary, label)
     #|  fs.mkdirSync(directory)
-    #|  for (const file of ["moon.mod", "ui/moon.mod", "package.json", "docs/operations/miniapp_devtools_validation.md"]) {
+    #|  for (const file of ["moon.mod", "ui/moon.mod", "package.json", "docs/release_facts.json", "docs/operations/miniapp_devtools_validation.md"]) {
     #|    write(directory, file, fs.readFileSync(path.join(root, file)))
     #|  }
     #|  for (const [fixture, name] of fixtures) {
@@ -67,7 +74,7 @@ fn ci_handoff_check_source() -> String {
     #|      checks: [{ name: "synthetic packaging control", status: "passed" }],
     #|    }))
     #|    write(directory, `${fixture}/generated/release_summary.json`, JSON.stringify({
-    #|      name, schemaVersion: 11, runtimeApiVersion: 13, rendererProtocolVersion: 9, mode: "release",
+    #|      name, schemaVersion: sourceContractVersion, runtimeApiVersion: sourceRuntimeVersion, rendererProtocolVersion: sourceProtocolVersion, mode: "release",
     #|      automated: { status: "passed", pageCount: name === "miniapp_draft_workbench" ? 9 : 6, artifactFingerprint: fingerprint },
     #|      devtools: { status: "pending", evidence: null },
     #|    }))
@@ -105,9 +112,9 @@ fn ci_handoff_check_source() -> String {
     #|}
     #|function assertTechnicalVersions(handoff, manifest, summary, checklist) {
     #|  for (const [field, sourceField, expected] of [
-    #|    ["appContract", "schemaVersion", 11],
-    #|    ["runtimeAbi", "runtimeApiVersion", 13],
-    #|    ["rendererProtocol", "rendererProtocolVersion", 9],
+    #|    ["appContract", "schemaVersion", sourceContractVersion],
+    #|    ["runtimeAbi", "runtimeApiVersion", sourceRuntimeVersion],
+    #|    ["rendererProtocol", "rendererProtocolVersion", sourceProtocolVersion],
     #|  ]) {
     #|    assert.equal(handoff.versions[field], expected, `handoff ${field} must use the current version`)
     #|    for (const source of [manifest, summary, ...manifest.pages]) {
@@ -138,8 +145,8 @@ fn ci_handoff_check_source() -> String {
     #|    assert.equal(handoff.appDirectory, fixture)
     #|    assert.equal(handoff.fixture, name)
     #|    assert.equal(handoff.commit, commit)
-    #|    assert.equal(handoff.versions.minimoon, "0.4.2")
-    #|    assert.equal(handoff.versions.minimoonUi, "0.2.1")
+    #|    assert.equal(handoff.versions.minimoon, sourceCoreVersion)
+    #|    assert.equal(handoff.versions.minimoonUi, sourceUiVersion)
     #|    assert.equal(handoff.projectSettings.swc, false)
     #|    assert.equal(handoff.projectSettings.disableSWC, true)
     #|    const manifest = JSON.parse(fs.readFileSync(path.join(base, "manifest.json"), "utf8"))
@@ -209,9 +216,9 @@ fn ci_handoff_check_source() -> String {
     #|    reject(`${bundle}-untracked-dist`, (dir) => write(dir, `${fixture}/dist/unreviewed.txt`, "unreviewed"), /committed dist files only/)
     #|    reject(`${bundle}-symlink`, (dir) => fs.symlinkSync("app.js", path.join(dir, fixture, "dist/linked.js")), /symlinks/)
     #|  }
-    #|  reject("wrong-pair", (dir) => write(dir, "ui/moon.mod", 'version = "0.1.0"\nimport { "lampclaw/minimoon@0.3.0" }\n'), /reviewed core/)
-    #|  reject("old-ui-core-dependency", (dir) => write(dir, "ui/moon.mod", 'version = "0.2.1"\nimport { "lampclaw/minimoon@0.2.5" }\n'), /UI core 0.4.1 dependency/)
-    #|  reject("wrong-core-version", (dir) => write(dir, "moon.mod", 'version = "0.2.0"\n'), /reviewed core/)
+    #|  reject("wrong-pair", (dir) => write(dir, "ui/moon.mod", 'version = "0.1.0"\nimport { "lampclaw/minimoon@0.3.0" }\n'), /source core/)
+    #|  reject("old-ui-core-dependency", (dir) => write(dir, "ui/moon.mod", 'version = "0.2.1"\nimport { "lampclaw/minimoon@0.2.5" }\n'), /source core/)
+    #|  reject("wrong-core-version", (dir) => write(dir, "moon.mod", 'version = "0.2.0"\n'), /source core/)
     #|  for (const [fixture, , bundle] of fixtures) {
     #|    reject(`${bundle}-old-core-dependency`, (dir) => write(dir, `${fixture}/moon.mod`, 'import { "lampclaw/minimoon@0.2.0" }\n'), /reviewed core dependency/)
     #|  }

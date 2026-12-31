@@ -1,8 +1,9 @@
 # Release candidate handoff
 
-The MoonBit 1.0.0-rc3 candidate is core `0.4.2` with the published UI `0.2.1`.
-Publish core first and verify fresh consumers. The independently extracted UI
-remains the immutable `0.2.1` package with its core `0.4.1` dependency.
+The Phase 2 source candidate is core `0.5.0` with UI `0.3.0` and runtime ABI 14.
+It remains unpublished. Core `0.4.2` is the latest published package and UI `0.2.1`
+remains immutable with its core `0.4.1` dependency. Publish only after the candidate
+checks, exact host evidence and fresh consumers are complete.
 Local validation evidence
 for both maintained fixtures is fingerprint-bound and Git-ignored. Public
 reports are restored to candidate state before a branch is handed off.
@@ -13,6 +14,7 @@ local candidate and release gates, archive parity and registry consumers passed.
 The registry consumer paired core `0.3.3` with published UI `0.2.0`, which
 declares core `0.3.0`. See the [publication receipt](../project_status.md#core-033-publication).
 
+<!-- minimoon:historical:start -->
 The explicitly authorized core-only `0.3.2` publication completed on 2026-10-29
 from frozen commit `0b0b2f22258319d017bc3f38d105f06171b982d5`, after Test CI,
 local candidate/release gates, archive parity and fresh registry consumers passed.
@@ -30,6 +32,8 @@ declaration and was not republished. The core archive is
 the reviewed ZIP. See project status for the publication receipt. Future
 publications require separate authorization and all gates below.
 
+<!-- minimoon:historical:end -->
+<!-- minimoon:historical:start -->
 This workflow keeps deterministic Linux validation, real Skyline acceptance
 and explicit local registry publication distinct. The previous published pair
 was core `lampclaw/minimoon@0.3.0` and UI `lampclaw/minimoon_ui@0.2.0`;
@@ -58,6 +62,7 @@ The procedure below records this completed publication. Occupied versions
 remain immutable, and future publication requires separate authorization and
 all release gates. The previous core `0.2.6` / UI `0.1.4` publication is complete.
 
+<!-- minimoon:historical:end -->
 Run `vp run --no-cache check:audit` separately from candidate validation. Its
 [source audit policy](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md#source-dependency-audit-policy)
 documents the current no-exception policy and the historical braces advisory

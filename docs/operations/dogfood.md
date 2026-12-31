@@ -44,14 +44,13 @@ three host paths:
 
 The canonical nine-route Draft Workbench fixture owns core release evidence; the
 independent six-page `ui/examples/showcase` owns UI release evidence. A paired
-core/UI host-acceptance claim requires both. The current source is core
-`0.4.2` with UI `0.2.1` under the
+core/UI host-acceptance claim requires both. The current source candidate is core `0.5.0` with UI `0.3.0` under the
 [release procedure](release_candidate_handoff.md#ordered-local-registry-publication).
-The published UI dependency points to the prior core release, `0.4.1`.
-Dogfood results are application feedback, and
+Published package `0.4.2` and UI package `0.2.1` remain immutable, and the
+published UI dependency points to the prior core package `0.4.1`. Dogfood results are application feedback, and
 must never be copied into or used to edit their evidence JSON manually. Record
-whether the dogfood consumer resolves core `0.4.2` alone or the core `0.4.2` /
-UI `0.2.1` pair, including any development workspace override. Candidate
+whether the dogfood consumer resolves core `0.5.0` alone or the core `0.5.0` /
+UI `0.3.0` pair, including any development workspace override. Candidate
 changes require recording the checkout commit as well as the module version.
 
 ## Observation record

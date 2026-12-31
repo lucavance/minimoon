@@ -158,6 +158,8 @@ pub fn textarea(name? : String, value~ : String, on_input~ : Emit[String], input
 
 pub fn[C : IsChildren] touch_view(on_tap? : Cmd, on_long_press? : Emit[TouchDetail], on_touch_start? : Emit[TouchDetail], on_touch_move? : Emit[TouchDetail], on_touch_end? : Emit[TouchDetail], on_touch_cancel? : Emit[TouchDetail], catch_move? : Bool, event_key? : String, id? : String, class? : String, style? : String, data_section? : String, semantics? : Semantics, C) -> Node
 
+pub fn upload_file(UploadFileRequest, Emit[Result[UploadFileResult, HostError]], on_progress? : Emit[Result[UploadProgress, HostError]]) -> Cmd
+
 pub fn[Model] with_cmd(Model, Cmd) -> (Model, Cmd)
 
 pub fn[Model] with_cmds(Model, Array[Cmd]) -> (Model, Cmd)
@@ -209,6 +211,7 @@ pub(all) enum Capability {
   ShowToast
   GetLocation
   ChooseMedia
+  UploadFile
   RequestPayment
   NavigateTo
   RedirectTo
@@ -443,6 +446,7 @@ pub fn PageRuntime::has_ready_work(Self) -> Bool
 pub fn PageRuntime::lifecycle(Self, String, String) -> String
 pub fn PageRuntime::mount(Self) -> String
 pub fn PageRuntime::page_id(Self) -> String
+pub fn PageRuntime::progress_effect(Self, String, String) -> String
 pub fn PageRuntime::refresh(Self) -> String
 pub fn PageRuntime::resolve_effect(Self, String, String, String) -> String
 pub fn PageRuntime::snapshot(Self) -> String
@@ -587,6 +591,26 @@ pub struct TouchPoint {
 pub fn TouchPoint::equal(Self, Self) -> Bool
 pub fn TouchPoint::not_equal(Self, Self) -> Bool
 pub fn TouchPoint::to_repr(Self) -> @debug.Repr
+
+pub struct UploadFileRequest {
+  url : String
+  file_path : String
+  field_name : String
+  form_data : Map[String, String]
+  headers : Map[String, String]
+}
+pub fn UploadFileRequest::new(String, String, field_name? : String, form_data? : Map[String, String], headers? : Map[String, String]) -> Self
+
+pub struct UploadFileResult {
+  status_code : Int32
+  data : String
+}
+
+pub struct UploadProgress {
+  loaded : Int32
+  total : Int32
+  percent : Int32
+}
 
 type Val[A]
 pub fn[K : Hash + Eq, V : Eq, C : Eq] Val::assoc(Self[@vector.Vector[(K, V)]], (K, Self[V]) -> Self[C]) -> Self[@vector.Vector[C]]

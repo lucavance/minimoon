@@ -24,7 +24,7 @@ test "page bridge uses the application runtime and gates navigation" {
   assert_true(page.contains("require(\"../../minimoon.host.js\")"))
   assert_true(page.contains("require(\"../../minimoon.initial.js\")"))
   assert_true(page.contains("minimoonInitialTree(0)"))
-  assert_true(bridge.contains("Minimoon runtime ABI v13 required"))
+  assert_true(bridge.contains("Minimoon runtime ABI v14 required"))
   assert_false(bridge.contains("runtime ABI v9"))
   assert_true(bridge.contains("__minimoonRuntimeWakeV12"))
   assert_true(bridge.contains("Promise.resolve().then"))
@@ -212,13 +212,13 @@ test "release metadata declares every renderer statistic" {
 }
 
 ///|
-test "generated runtime exports ABI v13 page-aware creation and batch dispatch" {
+test "generated runtime exports ABI v14 page-aware creation and batch dispatch" {
   let source = app_runtime_package_source(
     [Json::object({ "package": Json::string("src/pages/home") })],
     [Json::object({ "id": Json::string("home") })],
   )
   assert_true(
-    source.contains("minimoon_runtime_state_abi_version() -> Int { 13 }"),
+    source.contains("minimoon_runtime_state_abi_version() -> Int { 14 }"),
   )
   assert_false(
     source.contains("minimoon_runtime_state_abi_version() -> Int { 9 }"),

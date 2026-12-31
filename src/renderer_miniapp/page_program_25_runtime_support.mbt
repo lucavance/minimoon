@@ -8,6 +8,7 @@ pub struct PageRuntime {
   dispatch_batch : (String) -> String
   lifecycle : (String, String) -> String
   resolve_effect : (String, String, String) -> String
+  progress_effect : (String, String) -> String
   subscription : (String, String) -> String
   snapshot : () -> String
   dispose : () -> String
@@ -76,6 +77,15 @@ pub fn PageRuntime::resolve_effect(
   payload_json : String,
 ) -> String {
   (self.resolve_effect)(request_id, phase, payload_json)
+}
+
+///|
+pub fn PageRuntime::progress_effect(
+  self : PageRuntime,
+  request_id : String,
+  payload_json : String,
+) -> String {
+  (self.progress_effect)(request_id, payload_json)
 }
 
 ///|
@@ -195,6 +205,46 @@ fn host_effect_value(payload : Json, payload_json : String) -> String {
         None => payload_json
       }
     _ => payload_json
+  }
+}
+
+///|
+fn[Model, Msg] page_progress_effect(
+  page_id : String,
+  running : @runtime.RunningComponent[Model, Msg],
+  request_id : String,
+  payload_json : String,
+  sync_subscriptions : () -> Unit,
+  take_commands : () -> String,
+) -> String {
+  match parse_host_json(payload_json) {
+    HostJsonError(error) =>
+      runtime_error_json(page_id, "invalid_host_payload", error)
+    HostJsonOk(payload) => {
+      let _ = running.resolve_host_effect_progress(
+        request_id,
+        @runtime.HostEffectProgress(host_effect_value(payload, payload_json)),
+      )
+      sync_subscriptions()
+      take_commands()
+    }
+  }
+}
+
+///|
+fn[Model, Msg] progress_fn(
+  context : (
+    String,
+    @runtime.RunningComponent[Model, Msg],
+    () -> Unit,
+    () -> String,
+  ),
+) -> (String, String) -> String {
+  let (page_id, running, sync_subscriptions, take_commands) = context
+  fn(request_id, payload_json) {
+    page_progress_effect(
+      page_id, running, request_id, payload_json, sync_subscriptions, take_commands,
+    )
   }
 }
 

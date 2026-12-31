@@ -1,6 +1,6 @@
 ///|
 pub fn product_version() -> String {
-  "0.4.2"
+  "0.5.0"
 }
 
 ///|
@@ -10,7 +10,7 @@ pub fn app_contract_version() -> Int32 {
 
 ///|
 pub fn runtime_api_version() -> Int32 {
-  13
+  14
 }
 
 ///|

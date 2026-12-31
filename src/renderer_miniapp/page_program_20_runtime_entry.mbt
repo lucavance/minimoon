@@ -141,6 +141,7 @@ pub fn[Model, Msg] PageProgram::create_runtime(
     }
     @runtime.runtime_commands_json(batch)
   }
+  let progress_context = (self.id, running, sync_subscriptions, take_commands)
   {
     page_id: self.id,
     mount: fn() {
@@ -403,6 +404,7 @@ pub fn[Model, Msg] PageProgram::create_runtime(
       }
       take_commands()
     },
+    progress_effect: progress_fn(progress_context),
     subscription: fn(key, _payload_json) {
       match subscription_messages.get(key) {
         Some(msg) => {

@@ -7,7 +7,7 @@
 
 ## 项目状态
 
-核心 `lampclaw/minimoon 0.4.2` 与可选的 `lampclaw/minimoon_ui 0.2.1`
+核心 `lampclaw/minimoon 0.5.0` 与可选的 `lampclaw/minimoon_ui 0.3.0`
 仍处于 1.0 之前的阶段。
 [项目状态](https://github.com/lucavance/minimoon/blob/main/docs/project_status.md)
 记录注册表可用性与发布证据。

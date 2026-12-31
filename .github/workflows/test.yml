@@ -149,12 +149,18 @@ jobs:
       - name: Prepare WeChat Developer Tools handoffs
         run: |
           set -euo pipefail
-          core_version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' moon.mod)"
-          ui_version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' ui/moon.mod)"
-          # Require the core candidate and the independently published UI.
-          if [ "$core_version" != "0.4.2" ] || [ "$ui_version" != "0.2.1" ] ||
-             ! grep -Fq '"lampclaw/minimoon@0.4.1"' ui/moon.mod; then
-            echo "CI handoff requires reviewed core 0.4.2, UI 0.2.1, and the published UI core 0.4.1 dependency" >&2
+          core_version="$(sed -n 's/^version = "\([^"\]*\)"$/\1/p' moon.mod)"
+          ui_version="$(sed -n 's/^version = "\([^"\]*\)"$/\1/p' ui/moon.mod)"
+          source_core_version="$(jq -er '.sourceCore' docs/release_facts.json)"
+          source_ui_version="$(jq -er '.sourceUi' docs/release_facts.json)"
+          source_ui_core="$(jq -er '.sourceUiCore' docs/release_facts.json)"
+          contract_version="$(jq -er '.contract' docs/release_facts.json)"
+          runtime_version="$(jq -er '.runtimeAbi' docs/release_facts.json)"
+          protocol_version="$(jq -er '.rendererProtocol' docs/release_facts.json)"
+          # Require the reviewed source candidate pair and its shared version facts.
+          if [ "$core_version" != "$source_core_version" ] || [ "$ui_version" != "$source_ui_version" ] ||
+             ! grep -Fq '"lampclaw/minimoon@'"$source_ui_core"'"' ui/moon.mod; then
+            echo "CI handoff requires source core $source_core_version, UI $source_ui_version, and UI core $source_ui_core" >&2
             exit 1
           fi
           moon_version="$(moon version --all)"
@@ -181,22 +187,23 @@ jobs:
               exit 1
             }
             fingerprint="$(jq -er '.artifactFingerprint | select(type == "string" and test("^fnv1a64-relpath-v2:[0-9a-f]{1,16}$"))' "$report")"
-            jq -e --arg name "$name" --arg fingerprint "$fingerprint" --arg ui_version "$ui_version" --arg bundle "$bundle" --argjson page_count "$page_count" \
+            jq -e --arg name "$name" --arg fingerprint "$fingerprint" --arg ui_version "$ui_version" --arg bundle "$bundle" \
+              --argjson contract_version "$contract_version" --argjson runtime_version "$runtime_version" --argjson protocol_version "$protocol_version" --argjson page_count "$page_count" \
               --slurpfile manifest "$fixture/generated/manifest.json" \
               --slurpfile app_config "$fixture/dist/app.json" \
               --slurpfile checklist "$fixture/generated/smoke_checklist.json" \
-              '.mode == "release" and .name == $name and .schemaVersion == 11 and .runtimeApiVersion == 13 and .rendererProtocolVersion == 9 and
+              '.mode == "release" and .name == $name and .schemaVersion == $contract_version and .runtimeApiVersion == $runtime_version and .rendererProtocolVersion == $protocol_version and
                .automated.status == "passed" and .automated.pageCount == $page_count and .automated.artifactFingerprint == $fingerprint and
                .devtools.status == "pending" and .devtools.evidence == null and .devtools.artifactFingerprint == null and (.devtools | keys) == ["evidence", "status"] and
-               $manifest[0].name == $name and $manifest[0].schemaVersion == 11 and $manifest[0].runtimeApiVersion == 13 and $manifest[0].rendererProtocolVersion == 9 and
+               $manifest[0].name == $name and $manifest[0].schemaVersion == $contract_version and $manifest[0].runtimeApiVersion == $runtime_version and $manifest[0].rendererProtocolVersion == $protocol_version and
                $manifest[0].pageBridgeEncoding == "shared-compact-node-v1" and
-               ($manifest[0].pages | length) == $page_count and all($manifest[0].pages[]; .schemaVersion == 11 and .runtimeApiVersion == 13 and .rendererProtocolVersion == 9) and
+               ($manifest[0].pages | length) == $page_count and all($manifest[0].pages[]; .schemaVersion == $contract_version and .runtimeApiVersion == $runtime_version and .rendererProtocolVersion == $protocol_version) and
                ($bundle != "core" or (
                  [$manifest[0].pages[].route] == ["pages/workbench/workbench", "pages/drafts/drafts", "pages/online/online", "pages/more/more", "pages/interaction/interaction", "pages/platform/platform", "pages/request_lifecycle/request_lifecycle", "pages/runtime_lab/runtime_lab", "pages/draft_editor/draft_editor"] and
                  [$manifest[0].tabBar.list[].pagePath] == ["pages/workbench/workbench", "pages/drafts/drafts", "pages/online/online", "pages/more/more"] and
                  $manifest[0].tabBar == $app_config[0].tabBar)) and
                ($bundle != "ui" or any($manifest[0].resources[]; .package == "lampclaw/minimoon_ui/resources" and .version == $ui_version)) and
-               $checklist[0].runtimeApiVersion == 13 and $checklist[0].rendererProtocolVersion == 9 and
+               $checklist[0].runtimeApiVersion == $runtime_version and $checklist[0].rendererProtocolVersion == $protocol_version and
                $checklist[0].pages == [$manifest[0].pages[].route] and ($checklist[0].checks | length > 0)' \
               "$fixture/generated/release_summary.json" >/dev/null || {
               echo "CI handoff requires matching versions, pages, fingerprints, and pending private-evidence-free summaries" >&2

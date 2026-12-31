@@ -13,12 +13,12 @@ async test "published CLI instructions reject matching stale guides and stale ve
   write(join(root, "docs/project_status.md"), status)
   write(
     join(root, "docs/release_facts.json"),
-    "{\"sourceCore\":\"0.4.2\",\"sourceUi\":\"0.2.1\",\"publishedUiCore\":\"0.4.1\",\"publishedCli\":\"0.4.1\"}",
+    "{\"sourceCore\":\"0.5.0\",\"sourceUi\":\"0.3.0\",\"sourceUiCore\":\"0.5.0\",\"publishedUiCore\":\"0.4.1\",\"publishedCli\":\"0.4.2\"}",
   )
-  write(join(root, "moon.mod"), "version = \"0.4.2\"\n")
+  write(join(root, "moon.mod"), "version = \"0.5.0\"\n")
   write(
     join(root, "ui/moon.mod"),
-    "version = \"0.2.1\"\nimport { \"lampclaw/minimoon@0.4.1\" }\n",
+    "version = \"0.3.0\"\nimport { \"lampclaw/minimoon@0.5.0\" }\n",
   )
   let template = "intro\n<!-- minimoon:onboarding:start -->\n<!-- minimoon:onboarding:end -->\nend\n"
   let stale = render_onboarding("fixture", template, "0.4.0")
@@ -41,10 +41,10 @@ async test "published CLI instructions reject matching stale guides and stale ve
   let current = @fs.read_file(path).text()
   assert_true(
     current.contains(
-      "minimoon@0.4.1\nminimoon --version\n# minimoon 0.4.1 (...)",
+      "minimoon@0.4.2\nminimoon --version\n# minimoon 0.4.2 (...)",
     ),
   )
-  write(path, current.replace(old="# minimoon 0.4.1", new="# minimoon 0.4.0"))
+  write(path, current.replace(old="# minimoon 0.4.2", new="# minimoon 0.4.0"))
   let output_result = Ok(onboarding_docs(root, check=true)) catch {
     err => Err(err)
   }

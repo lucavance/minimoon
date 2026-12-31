@@ -45,6 +45,7 @@ pub struct HostEffectRequest {
 pub(all) enum HostEffectOutcome {
   HostEffectOk(HostPayload)
   HostEffectErr(String, String, HostPayload)
+  HostEffectProgress(HostPayload)
 }
 
 ///|
@@ -63,6 +64,11 @@ pub enum Cmd[Msg] {
   CmdBatch(Array[Cmd[Msg]])
   CmdLocalEffect(((Msg) -> Unit, () -> Unit) -> () -> Unit)
   CmdHostEffect(HostEffectRequest, (HostEffectOutcome) -> Msg)
+  CmdHostEffectWithProgress(
+    HostEffectRequest,
+    (HostEffectOutcome) -> Msg,
+    (HostEffectOutcome) -> Msg,
+  )
   CmdNavigateTo(String)
   CmdRedirectTo(String)
   CmdSwitchTab(String)

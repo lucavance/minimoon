@@ -176,7 +176,7 @@ Each mounted page owns one scheduler:
 5. A batch warns once at 256 entries and fails closed before accepting an entry
    beyond 2048.
 
-Runtime ABI v13 installs an internal, generation-bound wake closure during the
+Runtime ABI v14 installs an internal, generation-bound wake closure during the
 synchronous runtime-creation entry. The created page runtime captures that
 closure, and a suspended local effect requests a sequence-bounded `drain`
 scheduler entry after it emits. Same-turn wakes and adjacent tail drains may
@@ -225,7 +225,7 @@ scope cannot drift behind a still-valid evidence record.
 
 App Contract v11 and renderer protocol v9 retain native form/image/slider/progress
 controls, precise touch payloads, and build-resource descriptors to the v7
-focus/blur/confirm and dialog/menu baseline. Runtime ABI v13 retains the
+focus/blur/confirm and dialog/menu baseline. Runtime ABI v14 retains the
 page-owned local-effect wake/drain contract
 independently of the source-level authoring API. `minimal-v1` retains its exact
 bytes;
