@@ -16,7 +16,10 @@ async test "published CLI instructions reject matching stale guides and stale ve
     "{\"sourceCore\":\"0.4.2\",\"sourceUi\":\"0.2.1\",\"publishedUiCore\":\"0.4.1\",\"publishedCli\":\"0.4.1\"}",
   )
   write(join(root, "moon.mod"), "version = \"0.4.2\"\n")
-  write(join(root, "ui/moon.mod"), "version = \"0.2.1\"\nimport { \"lampclaw/minimoon@0.4.1\" }\n")
+  write(
+    join(root, "ui/moon.mod"),
+    "version = \"0.2.1\"\nimport { \"lampclaw/minimoon@0.4.1\" }\n",
+  )
   let template = "intro\n<!-- minimoon:onboarding:start -->\n<!-- minimoon:onboarding:end -->\nend\n"
   let stale = render_onboarding("fixture", template, "0.4.0")
   for

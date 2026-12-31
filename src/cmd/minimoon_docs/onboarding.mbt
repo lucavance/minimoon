@@ -2,7 +2,7 @@
 const InstallCli = "moon install lampclaw/minimoon/cmd/minimoon@"
 
 ///|
-async fn release_fact(root : String, key : String) -> String raise {
+async fn release_fact(root : String, key : String) -> String {
   let path = join(root, "docs/release_facts.json")
   guard @fs.exists(path) else { fail("missing docs/release_facts.json") }
   let value = @json.parse(@fs.read_file(path).text()) catch {
@@ -19,7 +19,7 @@ async fn release_fact(root : String, key : String) -> String raise {
 }
 
 ///|
-async fn module_version(path : String) -> String raise {
+async fn module_version(path : String) -> String {
   let lines = @fs.read_file(path).text().split("\n").collect()
   for line in lines {
     if line.trim().has_prefix("version = \"") {
@@ -34,17 +34,19 @@ async fn module_version(path : String) -> String raise {
 }
 
 ///|
-async fn validate_release_facts(root : String) -> Unit raise {
+async fn validate_release_facts(root : String) -> Unit {
   let ui = @fs.read_file(join(root, "ui/moon.mod")).text()
   let source_version = module_version(join(root, "moon.mod"))
   let ui_version = module_version(join(root, "ui/moon.mod"))
-  guard source_version == (release_fact(root, "sourceCore")) else {
+  guard source_version == release_fact(root, "sourceCore") else {
     fail("moon.mod does not match docs/release_facts.json sourceCore")
   }
-  guard ui_version == (release_fact(root, "sourceUi")) else {
+  guard ui_version == release_fact(root, "sourceUi") else {
     fail("ui/moon.mod does not match docs/release_facts.json sourceUi")
   }
-  guard ui.contains("lampclaw/minimoon@" + (release_fact(root, "publishedUiCore"))) else {
+  guard ui.contains(
+    "lampclaw/minimoon@" + release_fact(root, "publishedUiCore"),
+  ) else {
     fail("ui/moon.mod does not match docs/release_facts.json publishedUiCore")
   }
 }

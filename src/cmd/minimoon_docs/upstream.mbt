@@ -19,23 +19,19 @@ fn json_string(value : Json, key : String) -> String raise {
 }
 
 ///|
-async fn upstream_facts(root : String) -> Array[(String, String, String)] raise {
+async fn upstream_facts(root : String) -> Array[(String, String, String)] {
   let path = join(root, "docs/reference/upstream_facts.json")
   let document = @json.parse(@fs.read_file(path).text()) catch {
     _ => fail(path + " is not valid JSON")
   }
   ["rabbita", "xilem"].map(provider => {
     let record = json_field(document, provider)
-    (
-      provider,
-      json_string(record, "remote"),
-      json_string(record, "commit"),
-    )
+    (provider, json_string(record, "remote"), json_string(record, "commit"))
   })
 }
 
 ///|
-async fn check_upstream(root : String) -> Unit raise {
+async fn check_upstream(root : String) -> Unit {
   for (provider, remote, expected) in upstream_facts(root) {
     let (code, stdout, stderr) = @toolchain.collect_output(
       "git",
@@ -44,12 +40,15 @@ async fn check_upstream(root : String) -> Unit raise {
     )
     guard code == 0 else {
       fail(
-        provider +
-        " upstream lookup failed: " +
-        stderr.text().trim().to_owned(),
+        provider + " upstream lookup failed: " + stderr.text().trim().to_owned(),
       )
     }
-    let actual = stdout.text().trim().split_once("\t").map(pair => pair.0.to_owned()).unwrap_or("")
+    let actual = stdout
+      .text()
+      .trim()
+      .split_once("\t")
+      .map(pair => pair.0.to_owned())
+      .unwrap_or("")
     guard actual == expected else {
       fail(
         provider +
