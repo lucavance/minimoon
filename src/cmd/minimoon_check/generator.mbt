@@ -259,7 +259,8 @@ let registry_documentation_files : Array[String] = [
   "docs/guides/subscription_scope.md", "docs/guides/testing_and_components.md", "docs/mvp.md",
   "docs/operations/miniapp_devtools_validation.md", "docs/operations/miniapp_javascript_compatibility.md",
   "docs/positioning.md", "docs/reference/compatibility_and_upgrades.md", "docs/reference/miniapp_fixture_matrix.md",
-  "docs/reference/miniapp_host_capabilities.md",
+  "docs/reference/miniapp_host_capabilities.md", "docs/reference/upstream_facts.json",
+  "docs/release_facts.json",
 ]
 
 ///|
