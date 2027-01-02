@@ -133,6 +133,12 @@ repository without an explicit request and a license/provenance review. Do not
 push commits, create tags, publish packages, or record real-host evidence unless
 the user explicitly authorizes that action.
 
+For routine development, commits, authorized pushes and CI, proceed with
+candidate checks without requesting or waiting for macOS validation of either
+fixture. Request manual checks only when the user asks for them. Leave Developer
+Tools status pending without an actual run. Keep manual results, notes, tool
+versions and timestamps out of Git, including historical release notes.
+
 ## Project Tooling Notes
 
 - This project uses the current TOML-style `moon.mod` and `moon.pkg` files; do
@@ -176,9 +182,9 @@ the user explicitly authorizes that action.
   deprecated by this compiler. Keep generated sources on the same syntax.
   The aggregate gate requires `moon check` to be warning-free.
 
-- The current source is core `0.4.2` with UI `0.2.1`. The published UI
-  retains its `0.4.1` core dependency. Both use Contract 11,
-  runtime ABI 14 and renderer protocol 9. Registry availability is recorded
+- The current source is core `0.5.0` with UI `0.3.0`, Contract 11,
+  runtime ABI 14 and renderer protocol 9. Published UI `0.2.1` retains
+  its core `0.4.1` dependency. Registry availability is recorded
   in [project status](docs/project_status.md#current-published-package-availability).
   Current source uses async `0.22.11`, x `0.5.10` and UI cmark `0.4.20`
   with transitive unicode `0.7.1`. Keep `moonx` on PATH for cmark.
@@ -282,32 +288,30 @@ separate authorization and all release gates.
 The explicitly authorized core-only `0.3.1` publication completed on 2026-10-20
 from frozen commit `bd6a465cef1e8ef57ad708a9e054e214e4f0b504`. Both CI jobs, local candidate
 and release gates, archive comparisons and fresh registry consumers passed. UI
-remains `0.2.0` with its original core `0.3.0` dependency. Source changes preserved
-both accepted fingerprints; evidence remains local and Git-ignored. Future
-publications require separate authorization and all release gates.
+remains `0.2.0` with its original core `0.3.0` dependency. Both artifact
+fingerprints stayed unchanged. Future publications require separate
+authorization and all release gates.
 
 The explicitly authorized core `0.3.0` / UI `0.2.0` publication completed on
 2026-10-16 from frozen commit `7d54538aa5c373413ece96a82db8212a339ce982`, merged
 and pushed to `main`. Both CI jobs, local candidate and release gates, exact
 archive comparisons and fresh registry consumers passed. Core was published
 first, followed by the independently extracted UI with its registry core
-`0.3.0` dependency. Published packages are immutable; actual host evidence
-remains local and fingerprint-bound. Future publications need separate
-authorization and all release gates.
+`0.3.0` dependency. Published packages are immutable. Future publications
+need separate authorization and all release gates.
 
 The previously authorized core `0.2.7` / UI `0.1.5` publication completed on
 2026-10-15 from frozen commit `a74eb76b0b55d571cea263608793d79298fc95a2`, including
 the Rabbita/property-reset/package-governance follow-up. Complete local candidate,
 `check:all` and `check:mvp` gates, both CI jobs, archive review and fresh registry
-consumers passed. Host evidence remains local and fingerprint-bound; changed
-artifacts require renewed WeChat Developer Tools validation. Future publication
-requires separate authorization and all release gates. At that release, the
+consumers passed. Future publication requires separate authorization and
+all release gates. At that release, the
 exact braces `3.0.3` exception was approved until `2026-11-23T00:00:00Z`.
 That historical approval is superseded by the current no-exception
 [source audit policy](docs/project_status.md#source-dependency-audit-policy).
 
 The previously authorized core `0.2.6` / UI `0.1.4` publication completed on
-2026-10-08 after local checks, both CI jobs and exact-fingerprint host validation.
+2026-10-08 after local checks and both CI jobs.
 Keep tracked reports at `release: false` and Developer Tools status `pending`;
 never record an unperformed host pass or weaken `verify --release`, `check:all`,
 or `check:mvp`. Historical release procedures are documented in

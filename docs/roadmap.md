@@ -27,9 +27,8 @@ regeneration and candidate validation under this toolchain.
 Core `0.4.0` is published to Mooncakes as a core-only release. It carries the
 MoonBit 1.0.0-rc1 toolchain, refreshed MoonBit and JavaScript dependencies, and
 the existing Contract 11, runtime ABI 13 and renderer protocol 9. The optional
-UI archive remains immutable at `0.2.0` and declares core `0.3.0`. Current local
-host evidence is fingerprint-bound and Git-ignored, while tracked fixture
-reports remain reproducible candidate records.
+UI archive remains immutable at `0.2.0` and declares core `0.3.0`. Tracked
+fixture reports remain reproducible candidate records.
 
 <!-- minimoon:historical:end -->
 ### Core 0.3.3 released
@@ -94,9 +93,11 @@ The API is additive, with no Contract, ABI or renderer protocol change;
 existing registry archives remain immutable. New fixture bytes require fresh
 Developer Tools evidence. See [query behavior](guides/resource_state_design.md#paginated-queries-since-031).
 
-The next functional rounds are form state/validation/submission, followed by
-media selection/upload/progress/recovery. Detail and accept each round separately;
-application-wide query caches and automatic search debounce remain outside this round.
+The current form candidate validates edited values on `Submit` and reuses the
+last validated submission on `Retry`. `Cancel` and `Reset` discard late results.
+Cancelling the form does not abort the submitter's underlying request.
+Upload progress comes from `UploadTask.onProgressUpdate`. Application-wide
+query caches and automatic search debounce remain outside this round.
 
 ### Maintenance and performance observations (core 0.3.1 released)
 
@@ -147,8 +148,8 @@ math/Mermaid engines or clipboard controls. Edge gestures are off by default
 and do not open a closed Drawer.
 
 The authorized publication completed on 2026-10-16 from frozen commit
-`7d54538` after local candidate/release gates, both main CI jobs, matching
-local host evidence, archive review and fresh registry consumer checks.
+`7d54538` after local candidate checks, both main CI jobs, archive review
+and fresh registry consumer checks.
 See [project status](project_status.md) for registry links and content hashes.
 Future optional transition APIs remain a separate product decision.
 
@@ -169,9 +170,8 @@ async `0.22.4`, x `0.5.5`, Tailwind/CLI `4.3.3`, Acorn `8.19.0`, eslint-scope
 `9.1.2` and source-map-js override `1.2.2`. Use weapp's default JavaScript kernel.
 
 The separately authorized publication completed on 2026-10-15 from frozen
-commit `a74eb76`, after local candidate and release gates, archive review,
-both CI jobs and fingerprint-matched local evidence. Core was published first;
-fresh registry consumers passed before UI publication, and the final pair
+commit `a74eb76`, after local candidate checks, archive review and both CI
+jobs. Fresh registry consumers passed before UI publication, and the final pair
 passed new and upgraded consumer checks. Registry CLI `0.2.7` now delivers the
 refreshed Starter. See [project status](project_status.md) for archive hashes
 and availability. At that release, the exact braces `3.0.3` exception was
@@ -259,9 +259,8 @@ archives remain immutable. The public MoonBit APIs are unchanged.
 
 The historical authorization allowed both patch publications after complete local candidate checks
 and both CI jobs on the frozen commit, without waiting for new host validation.
-Notify the user of CI success and continue publication. Both CI handoff bundles
-remain pending for the user's validation on another machine; evidence gates
-are unchanged. See the [scoped release exception](operations/release_candidate_handoff.md#scoped-publication-exception).
+The evidence gates are unchanged. See the
+[scoped release exception](operations/release_candidate_handoff.md#scoped-publication-exception).
 
 ## Core 0.2.3 vp migration (completed)
 

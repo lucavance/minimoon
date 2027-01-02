@@ -22,9 +22,7 @@ The reviewed archive is
 with 196 files in 1,084,294 bytes and SHA-256
 `9a56dc06372f8b02310745313c7a368e891102d4626da30e0a6f5017a9eedad8`.
 The immutable UI `0.2.1` package remains available and declares core `0.4.1`.
-Both maintained fixtures passed fingerprint-bound Developer Tools validation
-for the release artifacts. Public tracked reports were restored to
-`release: false` with Developer Tools `pending` after the release checks.
+Public reports retain `release: false` and Developer Tools `pending`.
 
 <!-- minimoon:historical:start -->
 ## Core 0.4.1 and UI 0.2.1 publication
@@ -64,8 +62,7 @@ with 194 files in 343,725 bytes and SHA-256
 The optional UI archive remains the immutable `0.2.0` package, which declares
 core `0.3.0`; it was not republished because this release changed core tooling
 and dependencies without changing the UI package API or source module version.
-Both maintained fixtures have current local, fingerprint-bound Developer Tools
-evidence. The evidence files are Git-ignored. Public tracked reports remain
+Public tracked reports remain
 `release: false` with Developer Tools `pending` so candidate artifacts stay
 reproducible in the repository. The CI handoffs remain available for an
 independent Skyline validation checkout.
@@ -96,9 +93,8 @@ Core `lampclaw/minimoon@0.3.3` was published to Mooncakes on **2026-11-19
 [`34649c41239dbf6566fdd3acccae39d733673d06`](https://github.com/lucavance/minimoon/commit/34649c41239dbf6566fdd3acccae39d733673d06).
 The [Test CI job](https://github.com/lucavance/minimoon/actions/runs/44477178047),
 native and JS tests, coverage, dependency audit, candidate checks, and local
-`check:all` and `check:mvp` passed. Both fixture fingerprints matched the local
-Developer Tools evidence. Public reports use `release: false` and Developer
-Tools `pending`.
+`check:all` and `check:mvp` passed. Public reports use `release: false` and
+Developer Tools `pending`.
 
 Core `0.3.3` includes the toolchain and dependency refresh below, Babel
 configuration for WeChat Developer Tools, and the internal page and component
@@ -210,10 +206,9 @@ Read-only checks use `--no-mbti`; `moon info` owns canonical interfaces.
 Public APIs, Contract 11 / ABI 13 / renderer protocol 9 and reviewed budgets
 are unchanged. The prior 1 KiB Starter calibration remains documented in the
 performance baseline. Published archives retain their original contents.
-Native/JS tests, coverage, candidate checks, fingerprint-bound local
-`check:all` and `check:mvp` gates passed. Final candidate restoration passed;
-public reports retain `release: false` and Developer Tools `pending`. Actual
-host evidence remains local and Git-ignored.
+Native/JS tests, coverage, candidate checks, `check:all`, `check:mvp` and
+final candidate restoration passed. Public reports retain `release: false`
+and Developer Tools `pending`.
 
 The downloaded [core archive](https://download.mooncakes.io/user/lampclaw/minimoon/0.3.2.zip)
 matches the reviewed frozen candidate: **327,382 bytes / 188 files**, with
@@ -251,10 +246,9 @@ protocol 9 are preserved. Repository performance observations remain advisory.
 
 Native/JS tests, coverage, dependency audit under the existing policy, candidate
 checks, both fixture release verifications, `check:all` and `check:mvp` passed.
-Existing local evidence matched both unchanged artifact fingerprints after
-version synchronization. Final candidate restoration passed; public reports
-keep `release: false` and Developer Tools `pending`. Actual evidence is
-local and Git-ignored.
+Both artifact fingerprints remained unchanged after version synchronization.
+Final candidate restoration passed. Public reports keep `release: false` and
+Developer Tools `pending`.
 
 The downloaded [core archive](https://download.mooncakes.io/user/lampclaw/minimoon/0.3.1.zip)
 matches the reviewed archive, complete inventory and source bytes: **327569 bytes / 188 files**, SHA-256 `ca6b2874556aa4bfba503d643b3cf44b0c2a97819544340d53fb488fde6f5af6`.
@@ -292,9 +286,8 @@ Applications upgrading from protocol 8 must regenerate the full host output
 and validate their changed artifacts.
 
 Both fixture release verifications, `check:all`, `check:mvp` and final
-`check:candidate` restoration passed with matching developer-local host
-evidence, unchanged fingerprints and a clean worktree. Tracked reports retain
-`release: false` and Developer Tools `pending`; actual evidence remains local.
+`check:candidate` restoration passed with unchanged fingerprints and a clean
+worktree. Tracked reports retain `release: false` and Developer Tools `pending`.
 Future publications require separate authorization and all release gates.
 
 Core was published first. Fresh registry consumers passed before UI was
@@ -494,7 +487,7 @@ Both CI jobs [passed for that exact commit](https://github.com/lucavance/minimoo
 Before upload, both fixture release verifications, `check:all`, `check:mvp`
 and final `check:candidate` restoration passed with unchanged fingerprints,
 package contents and a clean worktree. Tracked reports retain `release: false`
-and Developer Tools `pending`; fingerprint-bound host evidence stays local.
+and Developer Tools `pending`.
 
 Core was published first, followed by UI only after core registry consumers
 and independently extracted UI production/consumer checks passed. Both actual
@@ -547,8 +540,7 @@ Both the primary Test job and Node 24 LTS compatibility job
 Complete local candidate checks, `check:all`, `check:mvp` and final candidate
 restoration passed before publication. Reviewed package contents and fixture
 fingerprints remained unchanged through upload, with a clean worktree.
-Tracked reports retain `release: false` and Developer Tools `pending`;
-developer-local host evidence remains Git-ignored.
+Tracked reports retain `release: false` and Developer Tools `pending`.
 
 Core was published first, followed by UI after independent production and
 consumer checks against registry core `0.2.6`. Both actual downloaded ZIPs,
@@ -591,9 +583,7 @@ Earlier publication records below retain their original versions and evidence.
 
 Core `0.2.5` and UI `0.1.3` were published to Mooncakes on **2026-09-30
 (Asia/Shanghai)**. UI declares core `0.2.5`. Both packages and fresh registry
-consumers passed the authorized automated publication checks. The user
-validated both exact candidate artifacts in WeChat Developer Tools; the local
-fingerprint-bound evidence is recorded below. Tracked reports intentionally
+consumers passed the authorized automated publication checks. Tracked reports
 retain `release: false` and Developer Tools `pending`.
 
 ## Core 0.2.5 and UI 0.1.3 publication
@@ -643,18 +633,6 @@ Fresh registry consumers passed the publication checks:
   `0.2.5` and UI `0.1.3`. Its business source, MiniApp configuration, source
   styles and private configuration stayed unchanged; its two JS tests passed,
   and candidate output rebuilt deterministically.
-
-The two user-reported WeChat Developer Tools passes were recorded locally at
-`2026-09-30T08:17:52Z` with `Stable 2.02.2608070`:
-
-| Fixture | Result |
-| --- | --- |
-| Draft Workbench | Passed |
-| UI Showcase | Passed |
-
-The local ignored evidence remains bound to the frozen artifact fingerprints.
-Tracked verification reports remain `release: false` with Developer Tools
-`pending`; no host pass is written into a committed report.
 
 The dated review below records the versions and evidence for the immutable
 previously published archives; newer source dependencies do not rewrite those

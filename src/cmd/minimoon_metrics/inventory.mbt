@@ -328,6 +328,8 @@ fn embedded_inventory(
         (" + ':' + value", 1),
         ("const mode = ", 1),
         ("\n", 1),
+        ("module.exports = {}", 1),
+        ("exports.minimoon_runtime_progress_effect", 1),
         ("App({ onHide()", 1),
         ("require('./minimoon.app.js')", 1),
       ]),

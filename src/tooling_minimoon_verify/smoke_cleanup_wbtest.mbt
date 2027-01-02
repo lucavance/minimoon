@@ -2,7 +2,10 @@
 async test "host smoke drains Hide and cleans every App on success or failure" {
   let root = @fs.tmpdir(prefix="minimoon-smoke-cleanup")
   defer @fs.rmdir(root, recursive=true)
-  for mode in ["success", "launch", "page", "unload", "dispose", "plain"] {
+  for
+    mode in [
+      "success", "launch", "page", "unload", "dispose", "plain", "missing-progress",
+    ] {
     let current = join(root, mode)
     let events = join(current, "events")
     let files : Array[String] = []
@@ -19,6 +22,14 @@ async test "host smoke drains Hide and cleans every App on success or failure" {
         (name == "first").to_string() +
         "\n"
       write(join(directory, "app.wxss"), "")
+      write(
+        join(directory, "minimoon.runtime.js"),
+        if mode == "missing-progress" && name == "second" {
+          "module.exports = {}"
+        } else {
+          "exports.minimoon_runtime_progress_effect = () => '[]'"
+        },
+      )
       if mode == "plain" {
         write(
           join(directory, "app.js"),
@@ -80,6 +91,12 @@ async test "host smoke drains Hide and cleans every App on success or failure" {
     }
     if mode != "plain" {
       assert_true(trace.contains("first:dispose"), msg=trace)
+      if mode == "missing-progress" {
+        assert_true(
+          detail.contains("missing minimoon_runtime_progress_effect export"),
+          msg=detail,
+        )
+      }
       if mode != "launch" {
         assert_true(trace.contains("second:dispose"), msg=trace)
       }

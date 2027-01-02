@@ -36,7 +36,7 @@ test "page bridge uses the application runtime and gates navigation" {
   assert_true(bridge.contains("this._st.asyncDrains += 1"))
   assert_true(bridge.contains("this._dw !== token"))
   assert_true(bridge.contains("JSON.stringify({ through: entry.through })"))
-  assert_true(bridge.contains("instanceId !== this.__mmInstanceId"))
+  assert_true(bridge.contains("instanceId === this.__mmInstanceId"))
   assert_true(bridge.contains("this._sb.get(command.key) === handle"))
   assert_true(bridge.contains("exactKeys(timeoutPayload, [\"ms\"])"))
   assert_false(
@@ -74,11 +74,9 @@ test "page bridge uses the application runtime and gates navigation" {
       "success: (result) => finish(\"success\", this._ev(result))",
     ),
   )
-  assert_true(
-    bridge.contains(
-      "typeof task.abort === \"function\" && this._ef.has(command.request_id)",
-    ),
-  )
+  assert_true(bridge.contains("typeof task.abort === \"function\""))
+  assert_true(bridge.contains("task.onProgressUpdate(progress)"))
+  assert_false(bridge.contains("onProgressUpdate: progress"))
   assert_false(
     bridge.contains("success: (result) => finish(\"success\", { value:"),
   )

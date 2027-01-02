@@ -1,5 +1,5 @@
 ///|
-test "ABI v13 host captures, merges, and drains asynchronous runtime wakes" {
+test "host captures, merges, and drains asynchronous runtime wakes" {
   let host = shared_host_bridge()
   let protocol = shared_protocol_bridge()
   assert_true(host.contains("__minimoonRuntimeWakeV12"))
@@ -15,7 +15,8 @@ test "ABI v13 host captures, merges, and drains asynchronous runtime wakes" {
     ),
   )
   assert_true(host.contains("this._st.asyncDrains += 1"))
-  assert_true(host.contains("instanceId !== this.__mmInstanceId"))
+  assert_true(host.contains("instanceId === this.__mmInstanceId"))
+  assert_true(host.contains("this._ef.get(command.request_id) === cancel"))
   assert_true(host.contains("this._sb.get(command.key) === handle"))
   assert_true(host.contains("exactKeys(timeoutPayload, [\"ms\"])"))
   assert_true(host.contains("Number.isInteger(timeoutPayload.ms)"))

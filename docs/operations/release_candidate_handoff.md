@@ -39,8 +39,8 @@ and explicit local registry publication distinct. The previous published pair
 was core `lampclaw/minimoon@0.3.0` and UI `lampclaw/minimoon_ui@0.2.0`;
 UI declares core `0.3.0`. It uses Contract 11 / ABI 13 / renderer protocol 9.
 The user-authorized publication completed on 2026-10-16 from frozen commit
-`7d54538`, merged and pushed to `main`, after both CI jobs, local release gates,
-matching local host evidence and archive review passed. Core was published
+`7d54538`, merged and pushed to `main`, after both CI jobs, local candidate
+checks and archive review passed. Core was published
 first, its fresh registry consumers passed, and UI was published from the
 independent reviewed extraction. Final pair consumers and archive comparisons
 passed. Changed fingerprints require renewed Developer Tools validation;
@@ -55,9 +55,8 @@ acceptance of changed artifacts.
 The separately authorized core `0.2.7` / UI `0.1.5` publication, including the
 Rabbita/property-reset/package-governance follow-up, completed on 2026-10-15
 from frozen commit `a74eb76`. Both CI jobs, local release gates, reviewed
-archives and fresh registry consumers passed. Actual host evidence stays local
-and is valid only for its exact fingerprint; unchanged fixtures retain matching
-evidence, while changed bytes need renewed WeChat Developer Tools validation.
+archives and fresh registry consumers passed. Changed bytes require renewed
+WeChat Developer Tools validation.
 The procedure below records this completed publication. Occupied versions
 remain immutable, and future publication requires separate authorization and
 all release gates. The previous core `0.2.6` / UI `0.1.4` publication is complete.
@@ -75,8 +74,7 @@ complete local candidate checks, push the frozen candidate to `main`, wait for
 both CI jobs on that exact commit, notify the user of their success, then
 publish the authorized package versions without waiting for new WeChat host
 validation. Publish core first, validate registry consumers, then publish UI
-with its core `0.2.4` dependency. The user will validate both exact CI handoff
-artifacts on another machine.
+with its core `0.2.4` dependency.
 The notification does not require another approval before the already
 authorized publication.
 
@@ -93,16 +91,10 @@ Skyline acceptance; future publications need their own authorization.
 
 Completed on 2026-09-30; this authorization excludes later source changes.
 
-The user explicitly authorized publication of core `0.2.5` followed by UI
-`0.1.3` after the complete local candidate, both CI jobs for the frozen commit,
-package archive review and fresh registry-consumer checks pass. The user has
-reported successful WeChat Developer Tools validation for both
-dependency-update fixture fingerprints, and the tool version and user-reported
-results are recorded only in the local Git-ignored evidence files. Compare
-those fingerprints with the versioned release candidate; changed output requires
-renewed host validation. The regular `verify --release`,
-`check:all` and `check:mvp` gates still apply; this authorization waives no
-validation requirement.
+Core `0.2.5` was published before UI `0.1.3`. The release included local
+candidate checks, both CI jobs for the frozen commit, package archive review
+and fresh registry-consumer checks. The regular `verify --release`,
+`check:all` and `check:mvp` gates still apply.
 
 ## Freeze documentation and produce candidates
 
@@ -391,9 +383,9 @@ UI `0.1.3` application to the new pair, preserving business source and private
 6. Only after both publications and all fresh consumers pass, record the actual source SHA,
    publication date, CI result, registry links and package content checks in
    repository-only `docs/project_status.md`. Keep generated reports in candidate
-   state and describe the local fingerprint-bound host evidence accurately.
-   Commit and push the status
-   update and require its CI to pass. Do not modify already published contents.
+   state. Keep all manual validation details in ignored local evidence, including
+   for historical releases. Commit and push the status update and require its CI
+   to pass. Do not modify already published contents.
 
 If a publication or consumer check fails, report the exact partial state.
 Query the registry before retrying an ambiguous upload. Do not automatically

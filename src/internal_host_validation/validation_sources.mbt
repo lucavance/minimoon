@@ -47,6 +47,7 @@ pub fn scheduler_host_smoke_source() -> String {
     #|const dispatchBatches = []
     #|const drainCalls = []
     #|const effectResolutions = []
+    #|const progressEvents = []
     #|const subscriptionCalls = []
     #|let nextInstance = 1
     #|let throwDuringCreate = false
@@ -100,6 +101,7 @@ pub fn scheduler_host_smoke_source() -> String {
     #|  },
     #|  minimoon_runtime_mount: () => "[]",
     #|  minimoon_runtime_subscription(id, key) { subscriptionCalls.push({ id, key }); return "[]" },
+    #|  minimoon_runtime_progress_effect(id, requestId, raw) { progressEvents.push({ id, requestId, payload: JSON.parse(raw) }); return "[]" },
     #|  minimoon_runtime_resolve_effect(id, requestId, phase, payload) { effectResolutions.push({ id, requestId, phase, payload }); const state = states.get(id); if (state && state.pendingEffect === requestId) state.pendingEffect = null; return "[]" },
     #|  minimoon_runtime_snapshot(id) {
     #|    const state = states.get(id)
@@ -108,7 +110,7 @@ pub fn scheduler_host_smoke_source() -> String {
     #|  minimoon_runtime_dispose(id) { const state = states.get(id); states.delete(id); return state && state.pendingEffect ? JSON.stringify([{ type: "CancelEffect", component_id: "scheduler", request_id: state.pendingEffect }]) : "[]" },
     #|}
     #|const { registerMinimoonPage } = require(path.resolve(hostFile))
-    #|registerMinimoonPage(runtime, "scheduler", initialTree, ["wx.throwNow", "wx.callbackThenThrow", "wx.acknowledgementProbe", "minimoon.measureNodes"])
+    #|registerMinimoonPage(runtime, "scheduler", initialTree, ["wx.throwNow", "wx.callbackThenThrow", "wx.acknowledgementProbe", "minimoon.measureNodes", "wx.uploadFile"])
     #|if (!definition) throw new Error("scheduler page was not registered")
     #|const resolve = (root, tokens) => { let value = root; for (const token of tokens) value = value[token]; return value }
     #|const assign = (root, tokens, value) => { const parent = resolve(root, tokens.slice(0, -1)); parent[tokens[tokens.length - 1]] = value }
@@ -360,6 +362,60 @@ pub fn scheduler_host_smoke_source() -> String {
     #|definition.onUnload.call(measuring)
     #|queries[4].callback(rectangles)
     #|if (effectResolutions.length !== cancelledMeasureStart) throw new Error("measurement completed after page unload")
+    #|
+    #|const uploadCommand = { type: "InvokeCapability", component_id: "scheduler", request_id: "upload", capability: "wx.uploadFile", payload: { name: "file" } }
+    #|const uploadResult = { statusCode: 201, data: "ok" }
+    #|const uploadProgress = progress => ({ progress, totalBytesSent: progress * 1000000, totalBytesExpectedToSend: 100000000 })
+    #|for (const end of ["success", "failure", "cancel", "unload"]) {
+    #|  const host = makeHost()
+    #|  const start = effectResolutions.length
+    #|  const before = progressEvents.length
+    #|  let options, listener, aborts = 0, detached = 0
+    #|  wx.uploadFile = input => {
+    #|    options = input
+    #|    return {
+    #|      onProgressUpdate(callback) { listener = callback },
+    #|      offProgressUpdate(callback) { if (callback === listener) detached++ },
+    #|      abort() { aborts++; options.fail({ errMsg: "aborted" }) },
+    #|    }
+    #|  }
+    #|  host._iv(uploadCommand)
+    #|  if ("onProgressUpdate" in options || typeof listener !== "function") throw new Error("expected an UploadTask progress listener")
+    #|  listener(uploadProgress(30))
+    #|  listener(uploadProgress(75))
+    #|  const events = progressEvents.slice(before)
+    #|  if (events.length !== 2 || events.some((event, index) => event.id !== host.__mmInstanceId || event.requestId !== "upload" || JSON.stringify(event.payload) !== JSON.stringify(uploadProgress([30, 75][index])))) throw new Error("upload progress lost its payload, order or owner")
+    #|  if (end === "success") options.success(uploadResult)
+    #|  if (end === "failure") options.fail({ errMsg: "failed" })
+    #|  if (end === "cancel") host._ce({ type: "CancelEffect", component_id: "scheduler", request_id: "upload" })
+    #|  if (end === "unload") definition.onUnload.call(host)
+    #|  const terminal = end === "success" || end === "failure"
+    #|  if (aborts !== (terminal ? 0 : 1) || detached !== 1 || host._ef.size) throw new Error("upload task cleanup failed on " + end)
+    #|  const late = listener, oldOptions = options
+    #|  if (end !== "unload") host._iv(uploadCommand)
+    #|  late(uploadProgress(100))
+    #|  oldOptions.success(uploadResult)
+    #|  oldOptions.fail({ errMsg: "late" })
+    #|  const results = effectResolutions.slice(start)
+    #|  if (progressEvents.length !== before + 2 || results.length !== (terminal ? 1 : 0) || (terminal && results[0].phase !== end)) throw new Error("late upload callback crossed " + end)
+    #|  if (end !== "unload") definition.onUnload.call(host)
+    #|}
+    #|for (const mode of ["synchronous", "unsupported", "throws"]) {
+    #|  const host = makeHost()
+    #|  const start = effectResolutions.length
+    #|  let options, registrations = 0, aborts = 0
+    #|  wx.uploadFile = input => {
+    #|    options = input
+    #|    if (mode === "unsupported") return {}
+    #|    if (mode === "synchronous") input.success(uploadResult)
+    #|    return { onProgressUpdate() { registrations++; throw new Error("listener error") }, abort() { aborts++ } }
+    #|  }
+    #|  host._iv(uploadCommand)
+    #|  options.success(uploadResult)
+    #|  const failed = mode === "throws"
+    #|  if (registrations !== Number(failed) || aborts !== Number(failed) || host._ef.size || effectResolutions.length !== start + 1 || effectResolutions[start].phase !== (failed ? "failure" : "success")) throw new Error("unexpected upload state for " + mode)
+    #|  definition.onUnload.call(host)
+    #|}
     #|
     #|const timeout = makeHost()
     #|const timeoutState = states.get(timeout.__mmInstanceId)

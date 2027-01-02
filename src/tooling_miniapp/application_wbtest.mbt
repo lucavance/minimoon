@@ -35,8 +35,8 @@ test "application generation imports typed deps and exports the separate owner l
     for
       suffix in [
         "version", "state_abi_version", "create_app", "mount", "update_layout", "dispatch",
-        "dispatch_batch", "lifecycle", "resolve_effect", "subscription", "snapshot",
-        "dispose",
+        "dispatch_batch", "lifecycle", "resolve_effect", "progress_effect", "subscription",
+        "snapshot", "dispose",
       ] {
       assert_true(
         runtime.contains("#export_name(\"minimoon_runtime_\{suffix}\")"),

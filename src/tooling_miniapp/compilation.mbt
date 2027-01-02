@@ -67,6 +67,11 @@ fn runtime_registry_source(
     [("request_id", "String"), ("phase", "String"), ("payload_json", "String")],
   ) +
   runtime_proxy_function(
+    "progress_effect",
+    "instance.progress_effect(request_id, payload_json)",
+    [("request_id", "String"), ("payload_json", "String")],
+  ) +
+  runtime_proxy_function(
     "subscription",
     "instance.subscription(key, payload_json)",
     [("key", "String"), ("payload_json", "String")],

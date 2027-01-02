@@ -436,32 +436,38 @@ fn decode_media(value : Json) -> Result[ChooseMediaResult, HostError] {
 ///|
 fn decode_upload_progress(value : Json) -> Result[UploadProgress, HostError] {
   let capability = UploadFile
-  match object_result(capability, value) {
-    Err(error) => Err(error)
-    Ok(fields) =>
-      match (fields.get("loaded"), fields.get("total")) {
-        (Some(Number(loaded, ..)), Some(Number(total, ..))) => {
-          let loaded = host_int32(loaded)
-          let total = host_int32(total)
-          match (loaded, total) {
-            (Some(loaded), Some(total)) if total > 0 =>
-              Ok({ loaded, total, percent: (loaded * 100 / total).min(100), })
-            _ =>
-              Err(
-                invalid_payload(
-                  capability, "wx.uploadFile progress is malformed", value,
-                ),
-              )
-          }
-        }
-        _ =>
-          Err(
-            invalid_payload(
-              capability, "wx.uploadFile progress is missing loaded/total", value,
-            ),
-          )
-      }
+  let fields = match object_result(capability, value) {
+    Err(error) => return Err(error)
+    Ok(fields) => fields
   }
+  let bytes = match
+    (fields.get("totalBytesSent"), fields.get("totalBytesExpectedToSend")) {
+    (None, None) => (fields.get("loaded"), fields.get("total"))
+    native_bytes => native_bytes
+  }
+  guard bytes is (Some(Number(sent, ..)), Some(Number(expected, ..))) &&
+    host_int32(sent) is Some(loaded) &&
+    host_int32(expected) is Some(total) &&
+    total > 0 &&
+    loaded <= total else {
+    return Err(
+      invalid_payload(
+        capability, "wx.uploadFile byte counts are malformed", value,
+      ),
+    )
+  }
+  let percent = match fields.get("progress") {
+    Some(Number(number, ..)) if host_int32(number) is Some(percent) &&
+      percent <= 100 => percent
+    None => (loaded.to_int64() * 100L / total.to_int64()).to_int()
+    _ =>
+      return Err(
+        invalid_payload(
+          capability, "wx.uploadFile percentage is malformed", value,
+        ),
+      )
+  }
+  Ok({ loaded, total, percent, })
 }
 
 ///|

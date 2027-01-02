@@ -36,7 +36,7 @@ fn embedded_fixture_inventory(entries : Array[EmbeddedInventoryEntry]) -> Unit {
         "src/cmd/minimoon_check/static_quality_wbtest.mbt", "Moon source boundary rejects the deprecated StringBuilder constructor",
       ),
       (
-        "src/internal_host_js/host_bridge_wbtest.mbt", "ABI v13 host captures, merges, and drains asynchronous runtime wakes",
+        "src/internal_host_js/host_bridge_wbtest.mbt", "host captures, merges, and drains asynchronous runtime wakes",
       ),
       (
         "src/tooling_miniapp/layout_wbtest.mbt", "layout ABI creation and updates keep their decoder separate from route inputs",

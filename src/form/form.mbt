@@ -54,14 +54,17 @@ fn[Values, Output] update(
         },
       })
     }
-    Action(Submit) | Action(Retry) => {
+    Action(Retry) => {
+      guard model.state.phase != Submitting && model.last_values is Some(values) else {
+        return @minimoon.no_cmd(model)
+      }
+      start(model, values, emit, submit)
+    }
+    Action(Submit) => {
       if model.state.phase == Submitting {
         return @minimoon.no_cmd(model)
       }
-      let values = match model.last_values {
-        Some(values) => values
-        None => model.state.values
-      }
+      let values = model.state.values
       match validate(values) {
         Ok(values) => start(model, values, emit, submit)
         Err(field_errors) =>

@@ -19,6 +19,11 @@ pub fn host_smoke_source(
   "globalThis.wx = { navigateTo() {}, redirectTo() {} }\n" +
   ";(async () => {\nconst activePages = new Map()\ntry {\n" +
   "for (const file of pageFiles) { bootApplication(file); require(file) }\n" +
+  "for (const directory of bootedApplications.keys()) {\n" +
+  "  const runtime = require(require('node:path').join(directory, 'minimoon.runtime.js'))\n" +
+  "  if (typeof runtime.minimoon_runtime_progress_effect !== 'function') throw new Error('missing minimoon_runtime_progress_effect export')\n" +
+  "  if (runtime.minimoon_runtime_progress_effect('$missing', '$upload', '{}') !== '[]') throw new Error('upload progress reached an unknown page')\n" +
+  "}\n" +
   "await flushApplicationTasks()\n" +
   "if (definitions.length !== " +
   page_files.length().to_string() +
